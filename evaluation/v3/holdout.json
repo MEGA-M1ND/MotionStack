@@ -1,0 +1,1066 @@
+[
+  {
+    "prompt": "Where does my takeaway go after I pick a restaurant?",
+    "requiredInOrder": [
+      "restaurant",
+      "payment",
+      "courier",
+      "delivery"
+    ],
+    "shape": "fork",
+    "edits": []
+  },
+  {
+    "prompt": "Walk me through buying shoes online",
+    "requiredInOrder": [
+      "cart",
+      "inventory",
+      "payment",
+      "shipping"
+    ],
+    "shape": "fork",
+    "edits": []
+  },
+  {
+    "prompt": "Teach a novice why a message queue helps during a rush",
+    "requiredInOrder": [
+      "queue",
+      "worker"
+    ],
+    "shape": "linear",
+    "edits": []
+  },
+  {
+    "prompt": "How do movie recommendations work for a new viewer?",
+    "requiredInOrder": [
+      "history",
+      "rank",
+      "movie"
+    ],
+    "shape": "decision",
+    "edits": []
+  },
+  {
+    "prompt": "Who handles a vendor invoice before it is paid?",
+    "requiredInOrder": [
+      "invoice",
+      "approval",
+      "payment"
+    ],
+    "shape": "linear",
+    "edits": []
+  },
+  {
+    "prompt": "Show a coding assistant preparing a change for review",
+    "requiredInOrder": [
+      "request",
+      "repository",
+      "test",
+      "review"
+    ],
+    "shape": "linear",
+    "edits": []
+  },
+  {
+    "prompt": "How does ride booking match nearby drivers?",
+    "requiredInOrder": [
+      "location",
+      "driver",
+      "accept"
+    ],
+    "shape": "linear",
+    "edits": []
+  },
+  {
+    "prompt": "Can AI help a help desk with a support ticket?",
+    "requiredInOrder": [
+      "ticket",
+      "answer",
+      "review"
+    ],
+    "shape": "linear",
+    "edits": []
+  },
+  {
+    "prompt": "What does a data pipeline do with late events?",
+    "requiredInOrder": [
+      "event",
+      "window",
+      "update"
+    ],
+    "shape": "linear",
+    "edits": []
+  },
+  {
+    "prompt": "How are software updates rolled out at work?",
+    "requiredInOrder": [
+      "test",
+      "deploy",
+      "monitor"
+    ],
+    "shape": "linear",
+    "edits": []
+  },
+  {
+    "prompt": "Trace dinner through a food delivery service",
+    "requiredInOrder": [
+      "restaurant",
+      "order",
+      "delivery"
+    ],
+    "shape": "fork",
+    "edits": []
+  },
+  {
+    "prompt": "How would an online order reach my doorstep?",
+    "requiredInOrder": [
+      "cart",
+      "warehouse",
+      "delivery"
+    ],
+    "shape": "linear",
+    "edits": []
+  },
+  {
+    "prompt": "Why would a printer use a message queue?",
+    "requiredInOrder": [
+      "queue",
+      "printer"
+    ],
+    "shape": "linear",
+    "edits": []
+  },
+  {
+    "prompt": "Describe a hospital shift change",
+    "requiredInOrder": [
+      "nurse",
+      "handoff"
+    ],
+    "shape": "linear",
+    "edits": []
+  },
+  {
+    "prompt": "Where does my lost suitcase go?",
+    "requiredInOrder": [
+      "bag",
+      "claim"
+    ],
+    "shape": "linear",
+    "edits": []
+  },
+  {
+    "prompt": "Who inspects a new elevator?",
+    "requiredInOrder": [
+      "inspector",
+      "report"
+    ],
+    "shape": "linear",
+    "edits": []
+  },
+  {
+    "prompt": "How do museums accept loans?",
+    "requiredInOrder": [
+      "museum",
+      "loan"
+    ],
+    "shape": "linear",
+    "edits": []
+  },
+  {
+    "prompt": "Walk me through a radio news broadcast",
+    "requiredInOrder": [
+      "news",
+      "broadcast"
+    ],
+    "shape": "linear",
+    "edits": []
+  },
+  {
+    "prompt": "How is maple syrup bottled?",
+    "requiredInOrder": [
+      "syrup",
+      "bottle"
+    ],
+    "shape": "linear",
+    "edits": []
+  },
+  {
+    "prompt": "How do I renew a fishing permit?",
+    "requiredInOrder": [
+      "permit",
+      "renew"
+    ],
+    "shape": "linear",
+    "edits": []
+  },
+  {
+    "prompt": "Kiln intake \u2192 Kiln inspection \u2192 Kiln audit \u2192 Kiln clearance",
+    "requiredInOrder": [
+      "Kiln intake",
+      "Kiln inspection",
+      "Kiln audit",
+      "Kiln clearance"
+    ],
+    "shape": "linear",
+    "edits": []
+  },
+  {
+    "prompt": "Kiln intake \u2192 Kiln inspection + Kiln audit \u2192 Kiln clearance (wait for both)",
+    "requiredInOrder": [
+      "Kiln intake",
+      "Kiln inspection",
+      "Kiln audit",
+      "Kiln clearance"
+    ],
+    "shape": "all",
+    "edits": []
+  },
+  {
+    "prompt": "Kiln intake \u2192 Kiln inspection + Kiln audit \u2192 Kiln clearance (first result wins)",
+    "requiredInOrder": [
+      "Kiln intake",
+      "Kiln inspection",
+      "Kiln audit",
+      "Kiln clearance"
+    ],
+    "shape": "any",
+    "edits": []
+  },
+  {
+    "prompt": "Kiln intake \u2192 Kiln inspection + Kiln audit + Kiln clearance \u2192 Kiln release (wait only for Kiln inspection and Kiln audit)",
+    "requiredInOrder": [
+      "Kiln intake",
+      "Kiln inspection",
+      "Kiln audit",
+      "Kiln clearance",
+      "Kiln release"
+    ],
+    "shape": "subset",
+    "edits": []
+  },
+  {
+    "prompt": "After Kiln intake, if approved run Kiln inspection. If that passes do Kiln audit, otherwise Kiln clearance. If originally declined do Kiln release.",
+    "requiredInOrder": [
+      "Kiln intake",
+      "Kiln inspection",
+      "Kiln audit",
+      "Kiln clearance",
+      "Kiln release"
+    ],
+    "shape": "nested",
+    "edits": []
+  },
+  {
+    "prompt": "Kiln intake reserves a slot. If Kiln inspection fails release the slot, else proceed to Kiln release.",
+    "requiredInOrder": [
+      "Kiln intake",
+      "Kiln inspection",
+      "release",
+      "Kiln release"
+    ],
+    "shape": "compensate",
+    "edits": []
+  },
+  {
+    "prompt": "Kiln intake \u2192 Kiln inspection \u2192 Kiln audit",
+    "requiredInOrder": [
+      "Kiln intake",
+      "Kiln review",
+      "Kiln audit"
+    ],
+    "shape": "linear",
+    "edits": [
+      "Rename Kiln inspection to Kiln review",
+      "Set Kiln audit to 7 seconds"
+    ]
+  },
+  {
+    "prompt": "Nursery intake \u2192 Nursery inspection \u2192 Nursery audit \u2192 Nursery clearance",
+    "requiredInOrder": [
+      "Nursery intake",
+      "Nursery inspection",
+      "Nursery audit",
+      "Nursery clearance"
+    ],
+    "shape": "linear",
+    "edits": []
+  },
+  {
+    "prompt": "Nursery intake \u2192 Nursery inspection + Nursery audit \u2192 Nursery clearance (wait for both)",
+    "requiredInOrder": [
+      "Nursery intake",
+      "Nursery inspection",
+      "Nursery audit",
+      "Nursery clearance"
+    ],
+    "shape": "all",
+    "edits": []
+  },
+  {
+    "prompt": "Nursery intake \u2192 Nursery inspection + Nursery audit \u2192 Nursery clearance (first result wins)",
+    "requiredInOrder": [
+      "Nursery intake",
+      "Nursery inspection",
+      "Nursery audit",
+      "Nursery clearance"
+    ],
+    "shape": "any",
+    "edits": []
+  },
+  {
+    "prompt": "Nursery intake \u2192 Nursery inspection + Nursery audit + Nursery clearance \u2192 Nursery release (wait only for Nursery inspection and Nursery audit)",
+    "requiredInOrder": [
+      "Nursery intake",
+      "Nursery inspection",
+      "Nursery audit",
+      "Nursery clearance",
+      "Nursery release"
+    ],
+    "shape": "subset",
+    "edits": []
+  },
+  {
+    "prompt": "After Nursery intake, if approved run Nursery inspection. If that passes do Nursery audit, otherwise Nursery clearance. If originally declined do Nursery release.",
+    "requiredInOrder": [
+      "Nursery intake",
+      "Nursery inspection",
+      "Nursery audit",
+      "Nursery clearance",
+      "Nursery release"
+    ],
+    "shape": "nested",
+    "edits": []
+  },
+  {
+    "prompt": "Nursery intake reserves a slot. If Nursery inspection fails release the slot, else proceed to Nursery release.",
+    "requiredInOrder": [
+      "Nursery intake",
+      "Nursery inspection",
+      "release",
+      "Nursery release"
+    ],
+    "shape": "compensate",
+    "edits": []
+  },
+  {
+    "prompt": "Nursery intake \u2192 Nursery inspection \u2192 Nursery audit",
+    "requiredInOrder": [
+      "Nursery intake",
+      "Nursery review",
+      "Nursery audit"
+    ],
+    "shape": "linear",
+    "edits": [
+      "Rename Nursery inspection to Nursery review",
+      "Set Nursery audit to 7 seconds"
+    ]
+  },
+  {
+    "prompt": "Orchard intake \u2192 Orchard inspection \u2192 Orchard audit \u2192 Orchard clearance",
+    "requiredInOrder": [
+      "Orchard intake",
+      "Orchard inspection",
+      "Orchard audit",
+      "Orchard clearance"
+    ],
+    "shape": "linear",
+    "edits": []
+  },
+  {
+    "prompt": "Orchard intake \u2192 Orchard inspection + Orchard audit \u2192 Orchard clearance (wait for both)",
+    "requiredInOrder": [
+      "Orchard intake",
+      "Orchard inspection",
+      "Orchard audit",
+      "Orchard clearance"
+    ],
+    "shape": "all",
+    "edits": []
+  },
+  {
+    "prompt": "Orchard intake \u2192 Orchard inspection + Orchard audit \u2192 Orchard clearance (first result wins)",
+    "requiredInOrder": [
+      "Orchard intake",
+      "Orchard inspection",
+      "Orchard audit",
+      "Orchard clearance"
+    ],
+    "shape": "any",
+    "edits": []
+  },
+  {
+    "prompt": "Orchard intake \u2192 Orchard inspection + Orchard audit + Orchard clearance \u2192 Orchard release (wait only for Orchard inspection and Orchard audit)",
+    "requiredInOrder": [
+      "Orchard intake",
+      "Orchard inspection",
+      "Orchard audit",
+      "Orchard clearance",
+      "Orchard release"
+    ],
+    "shape": "subset",
+    "edits": []
+  },
+  {
+    "prompt": "After Orchard intake, if approved run Orchard inspection. If that passes do Orchard audit, otherwise Orchard clearance. If originally declined do Orchard release.",
+    "requiredInOrder": [
+      "Orchard intake",
+      "Orchard inspection",
+      "Orchard audit",
+      "Orchard clearance",
+      "Orchard release"
+    ],
+    "shape": "nested",
+    "edits": []
+  },
+  {
+    "prompt": "Orchard intake reserves a slot. If Orchard inspection fails release the slot, else proceed to Orchard release.",
+    "requiredInOrder": [
+      "Orchard intake",
+      "Orchard inspection",
+      "release",
+      "Orchard release"
+    ],
+    "shape": "compensate",
+    "edits": []
+  },
+  {
+    "prompt": "Orchard intake \u2192 Orchard inspection \u2192 Orchard audit",
+    "requiredInOrder": [
+      "Orchard intake",
+      "Orchard review",
+      "Orchard audit"
+    ],
+    "shape": "linear",
+    "edits": [
+      "Rename Orchard inspection to Orchard review",
+      "Set Orchard audit to 7 seconds"
+    ]
+  },
+  {
+    "prompt": "Ranger intake \u2192 Ranger inspection \u2192 Ranger audit \u2192 Ranger clearance",
+    "requiredInOrder": [
+      "Ranger intake",
+      "Ranger inspection",
+      "Ranger audit",
+      "Ranger clearance"
+    ],
+    "shape": "linear",
+    "edits": []
+  },
+  {
+    "prompt": "Ranger intake \u2192 Ranger inspection + Ranger audit \u2192 Ranger clearance (wait for both)",
+    "requiredInOrder": [
+      "Ranger intake",
+      "Ranger inspection",
+      "Ranger audit",
+      "Ranger clearance"
+    ],
+    "shape": "all",
+    "edits": []
+  },
+  {
+    "prompt": "Ranger intake \u2192 Ranger inspection + Ranger audit \u2192 Ranger clearance (first result wins)",
+    "requiredInOrder": [
+      "Ranger intake",
+      "Ranger inspection",
+      "Ranger audit",
+      "Ranger clearance"
+    ],
+    "shape": "any",
+    "edits": []
+  },
+  {
+    "prompt": "Ranger intake \u2192 Ranger inspection + Ranger audit + Ranger clearance \u2192 Ranger release (wait only for Ranger inspection and Ranger audit)",
+    "requiredInOrder": [
+      "Ranger intake",
+      "Ranger inspection",
+      "Ranger audit",
+      "Ranger clearance",
+      "Ranger release"
+    ],
+    "shape": "subset",
+    "edits": []
+  },
+  {
+    "prompt": "After Ranger intake, if approved run Ranger inspection. If that passes do Ranger audit, otherwise Ranger clearance. If originally declined do Ranger release.",
+    "requiredInOrder": [
+      "Ranger intake",
+      "Ranger inspection",
+      "Ranger audit",
+      "Ranger clearance",
+      "Ranger release"
+    ],
+    "shape": "nested",
+    "edits": []
+  },
+  {
+    "prompt": "Ranger intake reserves a slot. If Ranger inspection fails release the slot, else proceed to Ranger release.",
+    "requiredInOrder": [
+      "Ranger intake",
+      "Ranger inspection",
+      "release",
+      "Ranger release"
+    ],
+    "shape": "compensate",
+    "edits": []
+  },
+  {
+    "prompt": "Ranger intake \u2192 Ranger inspection \u2192 Ranger audit",
+    "requiredInOrder": [
+      "Ranger intake",
+      "Ranger review",
+      "Ranger audit"
+    ],
+    "shape": "linear",
+    "edits": [
+      "Rename Ranger inspection to Ranger review",
+      "Set Ranger audit to 7 seconds"
+    ]
+  },
+  {
+    "prompt": "Auction intake \u2192 Auction inspection \u2192 Auction audit \u2192 Auction clearance",
+    "requiredInOrder": [
+      "Auction intake",
+      "Auction inspection",
+      "Auction audit",
+      "Auction clearance"
+    ],
+    "shape": "linear",
+    "edits": []
+  },
+  {
+    "prompt": "Auction intake \u2192 Auction inspection + Auction audit \u2192 Auction clearance (wait for both)",
+    "requiredInOrder": [
+      "Auction intake",
+      "Auction inspection",
+      "Auction audit",
+      "Auction clearance"
+    ],
+    "shape": "all",
+    "edits": []
+  },
+  {
+    "prompt": "Auction intake \u2192 Auction inspection + Auction audit \u2192 Auction clearance (first result wins)",
+    "requiredInOrder": [
+      "Auction intake",
+      "Auction inspection",
+      "Auction audit",
+      "Auction clearance"
+    ],
+    "shape": "any",
+    "edits": []
+  },
+  {
+    "prompt": "Auction intake \u2192 Auction inspection + Auction audit + Auction clearance \u2192 Auction release (wait only for Auction inspection and Auction audit)",
+    "requiredInOrder": [
+      "Auction intake",
+      "Auction inspection",
+      "Auction audit",
+      "Auction clearance",
+      "Auction release"
+    ],
+    "shape": "subset",
+    "edits": []
+  },
+  {
+    "prompt": "After Auction intake, if approved run Auction inspection. If that passes do Auction audit, otherwise Auction clearance. If originally declined do Auction release.",
+    "requiredInOrder": [
+      "Auction intake",
+      "Auction inspection",
+      "Auction audit",
+      "Auction clearance",
+      "Auction release"
+    ],
+    "shape": "nested",
+    "edits": []
+  },
+  {
+    "prompt": "Auction intake reserves a slot. If Auction inspection fails release the slot, else proceed to Auction release.",
+    "requiredInOrder": [
+      "Auction intake",
+      "Auction inspection",
+      "release",
+      "Auction release"
+    ],
+    "shape": "compensate",
+    "edits": []
+  },
+  {
+    "prompt": "Auction intake \u2192 Auction inspection \u2192 Auction audit",
+    "requiredInOrder": [
+      "Auction intake",
+      "Auction review",
+      "Auction audit"
+    ],
+    "shape": "linear",
+    "edits": [
+      "Rename Auction inspection to Auction review",
+      "Set Auction audit to 7 seconds"
+    ]
+  },
+  {
+    "prompt": "Loom intake \u2192 Loom inspection \u2192 Loom audit \u2192 Loom clearance",
+    "requiredInOrder": [
+      "Loom intake",
+      "Loom inspection",
+      "Loom audit",
+      "Loom clearance"
+    ],
+    "shape": "linear",
+    "edits": []
+  },
+  {
+    "prompt": "Loom intake \u2192 Loom inspection + Loom audit \u2192 Loom clearance (wait for both)",
+    "requiredInOrder": [
+      "Loom intake",
+      "Loom inspection",
+      "Loom audit",
+      "Loom clearance"
+    ],
+    "shape": "all",
+    "edits": []
+  },
+  {
+    "prompt": "Loom intake \u2192 Loom inspection + Loom audit \u2192 Loom clearance (first result wins)",
+    "requiredInOrder": [
+      "Loom intake",
+      "Loom inspection",
+      "Loom audit",
+      "Loom clearance"
+    ],
+    "shape": "any",
+    "edits": []
+  },
+  {
+    "prompt": "Loom intake \u2192 Loom inspection + Loom audit + Loom clearance \u2192 Loom release (wait only for Loom inspection and Loom audit)",
+    "requiredInOrder": [
+      "Loom intake",
+      "Loom inspection",
+      "Loom audit",
+      "Loom clearance",
+      "Loom release"
+    ],
+    "shape": "subset",
+    "edits": []
+  },
+  {
+    "prompt": "After Loom intake, if approved run Loom inspection. If that passes do Loom audit, otherwise Loom clearance. If originally declined do Loom release.",
+    "requiredInOrder": [
+      "Loom intake",
+      "Loom inspection",
+      "Loom audit",
+      "Loom clearance",
+      "Loom release"
+    ],
+    "shape": "nested",
+    "edits": []
+  },
+  {
+    "prompt": "Loom intake reserves a slot. If Loom inspection fails release the slot, else proceed to Loom release.",
+    "requiredInOrder": [
+      "Loom intake",
+      "Loom inspection",
+      "release",
+      "Loom release"
+    ],
+    "shape": "compensate",
+    "edits": []
+  },
+  {
+    "prompt": "Loom intake \u2192 Loom inspection \u2192 Loom audit",
+    "requiredInOrder": [
+      "Loom intake",
+      "Loom review",
+      "Loom audit"
+    ],
+    "shape": "linear",
+    "edits": [
+      "Rename Loom inspection to Loom review",
+      "Set Loom audit to 7 seconds"
+    ]
+  },
+  {
+    "prompt": "Ferry intake \u2192 Ferry inspection \u2192 Ferry audit \u2192 Ferry clearance",
+    "requiredInOrder": [
+      "Ferry intake",
+      "Ferry inspection",
+      "Ferry audit",
+      "Ferry clearance"
+    ],
+    "shape": "linear",
+    "edits": []
+  },
+  {
+    "prompt": "Ferry intake \u2192 Ferry inspection + Ferry audit \u2192 Ferry clearance (wait for both)",
+    "requiredInOrder": [
+      "Ferry intake",
+      "Ferry inspection",
+      "Ferry audit",
+      "Ferry clearance"
+    ],
+    "shape": "all",
+    "edits": []
+  },
+  {
+    "prompt": "Ferry intake \u2192 Ferry inspection + Ferry audit \u2192 Ferry clearance (first result wins)",
+    "requiredInOrder": [
+      "Ferry intake",
+      "Ferry inspection",
+      "Ferry audit",
+      "Ferry clearance"
+    ],
+    "shape": "any",
+    "edits": []
+  },
+  {
+    "prompt": "Ferry intake \u2192 Ferry inspection + Ferry audit + Ferry clearance \u2192 Ferry release (wait only for Ferry inspection and Ferry audit)",
+    "requiredInOrder": [
+      "Ferry intake",
+      "Ferry inspection",
+      "Ferry audit",
+      "Ferry clearance",
+      "Ferry release"
+    ],
+    "shape": "subset",
+    "edits": []
+  },
+  {
+    "prompt": "After Ferry intake, if approved run Ferry inspection. If that passes do Ferry audit, otherwise Ferry clearance. If originally declined do Ferry release.",
+    "requiredInOrder": [
+      "Ferry intake",
+      "Ferry inspection",
+      "Ferry audit",
+      "Ferry clearance",
+      "Ferry release"
+    ],
+    "shape": "nested",
+    "edits": []
+  },
+  {
+    "prompt": "Ferry intake reserves a slot. If Ferry inspection fails release the slot, else proceed to Ferry release.",
+    "requiredInOrder": [
+      "Ferry intake",
+      "Ferry inspection",
+      "release",
+      "Ferry release"
+    ],
+    "shape": "compensate",
+    "edits": []
+  },
+  {
+    "prompt": "Ferry intake \u2192 Ferry inspection \u2192 Ferry audit",
+    "requiredInOrder": [
+      "Ferry intake",
+      "Ferry review",
+      "Ferry audit"
+    ],
+    "shape": "linear",
+    "edits": [
+      "Rename Ferry inspection to Ferry review",
+      "Set Ferry audit to 7 seconds"
+    ]
+  },
+  {
+    "prompt": "Depot intake \u2192 Depot inspection \u2192 Depot audit \u2192 Depot clearance",
+    "requiredInOrder": [
+      "Depot intake",
+      "Depot inspection",
+      "Depot audit",
+      "Depot clearance"
+    ],
+    "shape": "linear",
+    "edits": []
+  },
+  {
+    "prompt": "Depot intake \u2192 Depot inspection + Depot audit \u2192 Depot clearance (wait for both)",
+    "requiredInOrder": [
+      "Depot intake",
+      "Depot inspection",
+      "Depot audit",
+      "Depot clearance"
+    ],
+    "shape": "all",
+    "edits": []
+  },
+  {
+    "prompt": "Depot intake \u2192 Depot inspection + Depot audit \u2192 Depot clearance (first result wins)",
+    "requiredInOrder": [
+      "Depot intake",
+      "Depot inspection",
+      "Depot audit",
+      "Depot clearance"
+    ],
+    "shape": "any",
+    "edits": []
+  },
+  {
+    "prompt": "Depot intake \u2192 Depot inspection + Depot audit + Depot clearance \u2192 Depot release (wait only for Depot inspection and Depot audit)",
+    "requiredInOrder": [
+      "Depot intake",
+      "Depot inspection",
+      "Depot audit",
+      "Depot clearance",
+      "Depot release"
+    ],
+    "shape": "subset",
+    "edits": []
+  },
+  {
+    "prompt": "After Depot intake, if approved run Depot inspection. If that passes do Depot audit, otherwise Depot clearance. If originally declined do Depot release.",
+    "requiredInOrder": [
+      "Depot intake",
+      "Depot inspection",
+      "Depot audit",
+      "Depot clearance",
+      "Depot release"
+    ],
+    "shape": "nested",
+    "edits": []
+  },
+  {
+    "prompt": "Depot intake reserves a slot. If Depot inspection fails release the slot, else proceed to Depot release.",
+    "requiredInOrder": [
+      "Depot intake",
+      "Depot inspection",
+      "release",
+      "Depot release"
+    ],
+    "shape": "compensate",
+    "edits": []
+  },
+  {
+    "prompt": "Depot intake \u2192 Depot inspection \u2192 Depot audit",
+    "requiredInOrder": [
+      "Depot intake",
+      "Depot review",
+      "Depot audit"
+    ],
+    "shape": "linear",
+    "edits": [
+      "Rename Depot inspection to Depot review",
+      "Set Depot audit to 7 seconds"
+    ]
+  },
+  {
+    "prompt": "Planetarium intake \u2192 Planetarium inspection \u2192 Planetarium audit \u2192 Planetarium clearance",
+    "requiredInOrder": [
+      "Planetarium intake",
+      "Planetarium inspection",
+      "Planetarium audit",
+      "Planetarium clearance"
+    ],
+    "shape": "linear",
+    "edits": []
+  },
+  {
+    "prompt": "Planetarium intake \u2192 Planetarium inspection + Planetarium audit \u2192 Planetarium clearance (wait for both)",
+    "requiredInOrder": [
+      "Planetarium intake",
+      "Planetarium inspection",
+      "Planetarium audit",
+      "Planetarium clearance"
+    ],
+    "shape": "all",
+    "edits": []
+  },
+  {
+    "prompt": "Planetarium intake \u2192 Planetarium inspection + Planetarium audit \u2192 Planetarium clearance (first result wins)",
+    "requiredInOrder": [
+      "Planetarium intake",
+      "Planetarium inspection",
+      "Planetarium audit",
+      "Planetarium clearance"
+    ],
+    "shape": "any",
+    "edits": []
+  },
+  {
+    "prompt": "Planetarium intake \u2192 Planetarium inspection + Planetarium audit + Planetarium clearance \u2192 Planetarium release (wait only for Planetarium inspection and Planetarium audit)",
+    "requiredInOrder": [
+      "Planetarium intake",
+      "Planetarium inspection",
+      "Planetarium audit",
+      "Planetarium clearance",
+      "Planetarium release"
+    ],
+    "shape": "subset",
+    "edits": []
+  },
+  {
+    "prompt": "After Planetarium intake, if approved run Planetarium inspection. If that passes do Planetarium audit, otherwise Planetarium clearance. If originally declined do Planetarium release.",
+    "requiredInOrder": [
+      "Planetarium intake",
+      "Planetarium inspection",
+      "Planetarium audit",
+      "Planetarium clearance",
+      "Planetarium release"
+    ],
+    "shape": "nested",
+    "edits": []
+  },
+  {
+    "prompt": "Planetarium intake reserves a slot. If Planetarium inspection fails release the slot, else proceed to Planetarium release.",
+    "requiredInOrder": [
+      "Planetarium intake",
+      "Planetarium inspection",
+      "release",
+      "Planetarium release"
+    ],
+    "shape": "compensate",
+    "edits": []
+  },
+  {
+    "prompt": "Planetarium intake \u2192 Planetarium inspection \u2192 Planetarium audit",
+    "requiredInOrder": [
+      "Planetarium intake",
+      "Planetarium review",
+      "Planetarium audit"
+    ],
+    "shape": "linear",
+    "edits": [
+      "Rename Planetarium inspection to Planetarium review",
+      "Set Planetarium audit to 7 seconds"
+    ]
+  },
+  {
+    "prompt": "Bakery intake \u2192 Bakery inspection \u2192 Bakery audit \u2192 Bakery clearance",
+    "requiredInOrder": [
+      "Bakery intake",
+      "Bakery inspection",
+      "Bakery audit",
+      "Bakery clearance"
+    ],
+    "shape": "linear",
+    "edits": []
+  },
+  {
+    "prompt": "Bakery intake \u2192 Bakery inspection + Bakery audit \u2192 Bakery clearance (wait for both)",
+    "requiredInOrder": [
+      "Bakery intake",
+      "Bakery inspection",
+      "Bakery audit",
+      "Bakery clearance"
+    ],
+    "shape": "all",
+    "edits": []
+  },
+  {
+    "prompt": "Bakery intake \u2192 Bakery inspection + Bakery audit \u2192 Bakery clearance (first result wins)",
+    "requiredInOrder": [
+      "Bakery intake",
+      "Bakery inspection",
+      "Bakery audit",
+      "Bakery clearance"
+    ],
+    "shape": "any",
+    "edits": []
+  },
+  {
+    "prompt": "Bakery intake \u2192 Bakery inspection + Bakery audit + Bakery clearance \u2192 Bakery release (wait only for Bakery inspection and Bakery audit)",
+    "requiredInOrder": [
+      "Bakery intake",
+      "Bakery inspection",
+      "Bakery audit",
+      "Bakery clearance",
+      "Bakery release"
+    ],
+    "shape": "subset",
+    "edits": []
+  },
+  {
+    "prompt": "After Bakery intake, if approved run Bakery inspection. If that passes do Bakery audit, otherwise Bakery clearance. If originally declined do Bakery release.",
+    "requiredInOrder": [
+      "Bakery intake",
+      "Bakery inspection",
+      "Bakery audit",
+      "Bakery clearance",
+      "Bakery release"
+    ],
+    "shape": "nested",
+    "edits": []
+  },
+  {
+    "prompt": "Bakery intake reserves a slot. If Bakery inspection fails release the slot, else proceed to Bakery release.",
+    "requiredInOrder": [
+      "Bakery intake",
+      "Bakery inspection",
+      "release",
+      "Bakery release"
+    ],
+    "shape": "compensate",
+    "edits": []
+  },
+  {
+    "prompt": "Bakery intake \u2192 Bakery inspection \u2192 Bakery audit",
+    "requiredInOrder": [
+      "Bakery intake",
+      "Bakery review",
+      "Bakery audit"
+    ],
+    "shape": "linear",
+    "edits": [
+      "Rename Bakery inspection to Bakery review",
+      "Set Bakery audit to 7 seconds"
+    ]
+  },
+  {
+    "prompt": "Fix that flow",
+    "requiredInOrder": [],
+    "shape": "abstain",
+    "edits": []
+  },
+  {
+    "prompt": "Show the other thing",
+    "requiredInOrder": [],
+    "shape": "abstain",
+    "edits": []
+  },
+  {
+    "prompt": "Route it correctly",
+    "requiredInOrder": [],
+    "shape": "abstain",
+    "edits": []
+  },
+  {
+    "prompt": "Make the right choice",
+    "requiredInOrder": [],
+    "shape": "abstain",
+    "edits": []
+  },
+  {
+    "prompt": "Explain their model",
+    "requiredInOrder": [],
+    "shape": "abstain",
+    "edits": []
+  },
+  {
+    "prompt": "Render an actual brain scan",
+    "requiredInOrder": [],
+    "shape": "abstain",
+    "edits": []
+  },
+  {
+    "prompt": "Query my private inbox now",
+    "requiredInOrder": [],
+    "shape": "abstain",
+    "edits": []
+  },
+  {
+    "prompt": "Predict tomorrow\u2019s exact demand",
+    "requiredInOrder": [],
+    "shape": "abstain",
+    "edits": []
+  },
+  {
+    "prompt": "Retrieve the secret internal diagram of a bank",
+    "requiredInOrder": [],
+    "shape": "abstain",
+    "edits": []
+  },
+  {
+    "prompt": "Book a real taxi now",
+    "requiredInOrder": [],
+    "shape": "abstain",
+    "edits": []
+  }
+]

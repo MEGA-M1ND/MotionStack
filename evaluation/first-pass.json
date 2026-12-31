@@ -1,0 +1,700 @@
+{
+  "report": {
+    "digest": "fb06972ed39ffaa275f2c13e4d3e7eb2208a36dbd4a264319d3b2a4cd23a3d57",
+    "live": false,
+    "groups": {
+      "architecture": [
+        18,
+        20
+      ],
+      "business": [
+        14,
+        15
+      ],
+      "ai": [
+        15,
+        15
+      ],
+      "data": [
+        10,
+        10
+      ],
+      "networking": [
+        9,
+        10
+      ],
+      "conditional": [
+        10,
+        10
+      ],
+      "editing": [
+        10,
+        10
+      ],
+      "unsupported": [
+        9,
+        10
+      ]
+    },
+    "outputs": 89,
+    "uniqueGraphs": 9,
+    "uniqueComponentSets": 71,
+    "uniqueBranchStructures": 2,
+    "matches": 0,
+    "p95": 0.5983229999999935,
+    "failures": [
+      {
+        "category": "architecture",
+        "prompt": "A build server creates a package. A registry stores the package.",
+        "issues": [
+          "missing or out of order build"
+        ],
+        "ms": 0.4917820000000006
+      },
+      {
+        "category": "architecture",
+        "prompt": "Explain the path from the app through the proxy to the origin.",
+        "issues": [
+          "missing or out of order proxy"
+        ],
+        "ms": 0.24512999999998897
+      },
+      {
+        "category": "business",
+        "prompt": "A diner places a reservation. The restaurant confirms the booking.",
+        "issues": [
+          "missing or out of order booking"
+        ],
+        "ms": 0.10638000000000147
+      },
+      {
+        "category": "networking",
+        "prompt": "Explain TCP congestion control with slow start.",
+        "issues": [
+          "Describe two or more steps. Try Customer → Review → Notification."
+        ],
+        "ms": 0.17437400000000025
+      },
+      {
+        "category": "unsupported",
+        "prompt": "Queue with negative capacity and 2.4 servers",
+        "issues": [
+          "unexpected acceptance"
+        ],
+        "ms": 0.09490299999998797
+      }
+    ]
+  },
+  "results": [
+    {
+      "category": "architecture",
+      "prompt": "Mobile app -> API gateway -> catalog service -> database",
+      "issues": [],
+      "ms": 0.7133660000000077
+    },
+    {
+      "category": "architecture",
+      "prompt": "A client calls an API. The API queries a cache.",
+      "issues": [],
+      "ms": 0.2422550000000001
+    },
+    {
+      "category": "architecture",
+      "prompt": "Browser -> CDN -> origin server",
+      "issues": [],
+      "ms": 0.36857599999999024
+    },
+    {
+      "category": "architecture",
+      "prompt": "A web app sends a session to an authentication service. The service writes a record.",
+      "issues": [],
+      "ms": 0.438650999999993
+    },
+    {
+      "category": "architecture",
+      "prompt": "Desktop client -> proxy -> backend -> SQL database",
+      "issues": [],
+      "ms": 0.4465639999999951
+    },
+    {
+      "category": "architecture",
+      "prompt": "Image uploader -> object storage -> thumbnail worker -> gallery",
+      "issues": [],
+      "ms": 0.40541200000001254
+    },
+    {
+      "category": "architecture",
+      "prompt": "The gateway validates a token. If valid, forward to the inventory API. Otherwise deny access.",
+      "issues": [],
+      "ms": 0.4547059999999874
+    },
+    {
+      "category": "architecture",
+      "prompt": "Producer -> message queue -> email worker",
+      "issues": [],
+      "ms": 0.3519709999999918
+    },
+    {
+      "category": "architecture",
+      "prompt": "A build server creates a package. A registry stores the package.",
+      "issues": [
+        "missing or out of order build"
+      ],
+      "ms": 0.4917820000000006
+    },
+    {
+      "category": "architecture",
+      "prompt": "Client -> edge cache -> reverse proxy -> search API -> index",
+      "issues": [],
+      "ms": 0.5983229999999935
+    },
+    {
+      "category": "architecture",
+      "prompt": "A scheduler starts a job. The job calls the reporting API.",
+      "issues": [],
+      "ms": 0.32283700000002113
+    },
+    {
+      "category": "architecture",
+      "prompt": "Storefront -> checkout API -> payment provider -> receipt",
+      "issues": [],
+      "ms": 0.40240700000001084
+    },
+    {
+      "category": "architecture",
+      "prompt": "User -> file portal -> antivirus scanner -> archive",
+      "issues": [],
+      "ms": 0.3629669999999976
+    },
+    {
+      "category": "architecture",
+      "prompt": "Frontend -> backend -> cache -> database",
+      "issues": [],
+      "ms": 0.36175599999998553
+    },
+    {
+      "category": "architecture",
+      "prompt": "A publisher sends a message to a queue. A consumer processes the message.",
+      "issues": [],
+      "ms": 0.5452930000000151
+    },
+    {
+      "category": "architecture",
+      "prompt": "A gateway calls billing and analytics in parallel.",
+      "issues": [],
+      "ms": 0.2902479999999912
+    },
+    {
+      "category": "architecture",
+      "prompt": "Terminal -> SSH gateway -> compute node",
+      "issues": [],
+      "ms": 0.32874600000002374
+    },
+    {
+      "category": "architecture",
+      "prompt": "A client requests a file. If missing, report an error. Otherwise return the file.",
+      "issues": [],
+      "ms": 0.47484600000001365
+    },
+    {
+      "category": "architecture",
+      "prompt": "Explain the path from the app through the proxy to the origin.",
+      "issues": [
+        "missing or out of order proxy"
+      ],
+      "ms": 0.24512999999998897
+    },
+    {
+      "category": "architecture",
+      "prompt": "Webhook -> router -> event stream -> audit log",
+      "issues": [],
+      "ms": 0.49137199999998415
+    },
+    {
+      "category": "business",
+      "prompt": "Applicant -> enrollment form -> admissions review -> confirmation",
+      "issues": [],
+      "ms": 0.3621159999999861
+    },
+    {
+      "category": "business",
+      "prompt": "A buyer submits a purchase order. A manager reviews the request.",
+      "issues": [],
+      "ms": 0.37616700000000947
+    },
+    {
+      "category": "business",
+      "prompt": "A patient books an appointment. The clinic sends a reminder.",
+      "issues": [],
+      "ms": 0.43058999999999514
+    },
+    {
+      "category": "business",
+      "prompt": "Employee -> timesheet -> supervisor -> payroll",
+      "issues": [],
+      "ms": 0.43482599999998683
+    },
+    {
+      "category": "business",
+      "prompt": "Customer -> hotel booking -> deposit -> reservation",
+      "issues": [],
+      "ms": 0.5558489999999949
+    },
+    {
+      "category": "business",
+      "prompt": "A seller creates an invoice. A buyer pays the invoice.",
+      "issues": [],
+      "ms": 1.3440390000000093
+    },
+    {
+      "category": "business",
+      "prompt": "A member submits a claim. If approved, issue a credit. If rejected, send a letter.",
+      "issues": [],
+      "ms": 0.19508500000000595
+    },
+    {
+      "category": "business",
+      "prompt": "Vendor -> onboarding -> compliance verification -> contract -> signature",
+      "issues": [],
+      "ms": 0.13264999999998395
+    },
+    {
+      "category": "business",
+      "prompt": "A clerk receives a parcel. A courier delivers the parcel.",
+      "issues": [],
+      "ms": 0.08831299999999942
+    },
+    {
+      "category": "business",
+      "prompt": "Recruiter -> candidate screening -> interview -> offer",
+      "issues": [],
+      "ms": 0.12681200000000104
+    },
+    {
+      "category": "business",
+      "prompt": "A student requests a transcript. A registrar checks enrollment. A clerk issues a document.",
+      "issues": [],
+      "ms": 0.18029200000000856
+    },
+    {
+      "category": "business",
+      "prompt": "Tenant -> maintenance ticket -> repair team",
+      "issues": [],
+      "ms": 0.18594000000001643
+    },
+    {
+      "category": "business",
+      "prompt": "A diner places a reservation. The restaurant confirms the booking.",
+      "issues": [
+        "missing or out of order booking"
+      ],
+      "ms": 0.10638000000000147
+    },
+    {
+      "category": "business",
+      "prompt": "Supplier -> quote -> procurement -> legal review -> purchase",
+      "issues": [],
+      "ms": 0.17113800000001334
+    },
+    {
+      "category": "business",
+      "prompt": "A librarian scans a book and records the loan.",
+      "issues": [],
+      "ms": 0.12168399999998769
+    },
+    {
+      "category": "ai",
+      "prompt": "Question -> embedding model -> vector database -> language model -> answer",
+      "issues": [],
+      "ms": 0.2686649999999986
+    },
+    {
+      "category": "ai",
+      "prompt": "An AI agent calls a weather tool. The tool returns a forecast.",
+      "issues": [],
+      "ms": 0.11214900000001649
+    },
+    {
+      "category": "ai",
+      "prompt": "Author -> writing assistant -> human approval -> publication",
+      "issues": [],
+      "ms": 0.08695099999999911
+    },
+    {
+      "category": "ai",
+      "prompt": "Retriever -> reranker -> context -> LLM",
+      "issues": [],
+      "ms": 0.09255999999999176
+    },
+    {
+      "category": "ai",
+      "prompt": "A classifier checks sentiment. If negative, alert a reviewer. Otherwise archive the message.",
+      "issues": [],
+      "ms": 0.17630600000001095
+    },
+    {
+      "category": "ai",
+      "prompt": "User -> AI agent -> calculator -> result",
+      "issues": [],
+      "ms": 0.22585099999997738
+    },
+    {
+      "category": "ai",
+      "prompt": "A researcher uploads a PDF. A parser extracts paragraphs. An embedding model indexes paragraphs.",
+      "issues": [],
+      "ms": 0.13208900000000767
+    },
+    {
+      "category": "ai",
+      "prompt": "Input -> tokenizer -> model -> evaluator -> response",
+      "issues": [],
+      "ms": 0.20148399999999356
+    },
+    {
+      "category": "ai",
+      "prompt": "A planner calls search and translation in parallel.",
+      "issues": [],
+      "ms": 0.12871400000000222
+    },
+    {
+      "category": "ai",
+      "prompt": "Speech -> transcription service -> summarizer -> notes",
+      "issues": [],
+      "ms": 0.16371699999999123
+    },
+    {
+      "category": "ai",
+      "prompt": "Customer -> chatbot -> knowledge base -> answer",
+      "issues": [],
+      "ms": 0.08436700000001451
+    },
+    {
+      "category": "ai",
+      "prompt": "A model generates a draft. A human verifies the draft.",
+      "issues": [],
+      "ms": 0.07717700000000605
+    },
+    {
+      "category": "ai",
+      "prompt": "Video -> frame processor -> classifier -> prediction",
+      "issues": [],
+      "ms": 0.10966500000000678
+    },
+    {
+      "category": "ai",
+      "prompt": "A user asks a question. The assistant retrieves evidence. The assistant cites sources.",
+      "issues": [],
+      "ms": 0.1754940000000147
+    },
+    {
+      "category": "ai",
+      "prompt": "Prompt -> policy check -> inference engine -> output filter -> response",
+      "issues": [],
+      "ms": 0.2600929999999835
+    },
+    {
+      "category": "data",
+      "prompt": "CSV -> ingestion service -> staging table -> warehouse",
+      "issues": [],
+      "ms": 0.1793599999999742
+    },
+    {
+      "category": "data",
+      "prompt": "A sensor publishes a reading. A worker validates the reading.",
+      "issues": [],
+      "ms": 0.23220000000000596
+    },
+    {
+      "category": "data",
+      "prompt": "Logs -> event stream -> aggregator -> dashboard",
+      "issues": [],
+      "ms": 0.22240600000000654
+    },
+    {
+      "category": "data",
+      "prompt": "A pipeline checks quality. If invalid, quarantine rows. Otherwise load a table.",
+      "issues": [],
+      "ms": 0.27186100000000124
+    },
+    {
+      "category": "data",
+      "prompt": "Source database -> CDC connector -> queue -> sink",
+      "issues": [],
+      "ms": 0.10499900000002071
+    },
+    {
+      "category": "data",
+      "prompt": "Object store -> parser -> transformer -> data lake -> report",
+      "issues": [],
+      "ms": 0.17266100000000506
+    },
+    {
+      "category": "data",
+      "prompt": "A batch job reads a file. A validator rejects duplicates.",
+      "issues": [],
+      "ms": 0.14730199999999627
+    },
+    {
+      "category": "data",
+      "prompt": "CRM -> extract -> clean -> merge -> BI dashboard",
+      "issues": [],
+      "ms": 0.10877400000001103
+    },
+    {
+      "category": "data",
+      "prompt": "A processor writes metrics and logs in parallel.",
+      "issues": [],
+      "ms": 0.09145800000001714
+    },
+    {
+      "category": "data",
+      "prompt": "API -> raw zone -> curated zone -> analyst",
+      "issues": [],
+      "ms": 0.09535399999998617
+    },
+    {
+      "category": "networking",
+      "prompt": "Laptop -> router -> ISP -> web server",
+      "issues": [],
+      "ms": 0.13193899999998848
+    },
+    {
+      "category": "networking",
+      "prompt": "A browser queries DNS. The resolver returns an address.",
+      "issues": [],
+      "ms": 0.167743999999999
+    },
+    {
+      "category": "networking",
+      "prompt": "Client -> firewall -> VPN gateway -> intranet",
+      "issues": [],
+      "ms": 0.17336199999999735
+    },
+    {
+      "category": "networking",
+      "prompt": "Packet -> switch -> router -> destination",
+      "issues": [],
+      "ms": 0.1124900000000082
+    },
+    {
+      "category": "networking",
+      "prompt": "A firewall checks a packet. If allowed, forward to a server. Otherwise drop the packet.",
+      "issues": [],
+      "ms": 0.1449089999999842
+    },
+    {
+      "category": "networking",
+      "prompt": "Phone -> wireless access point -> gateway -> internet",
+      "issues": [],
+      "ms": 0.7507329999999968
+    },
+    {
+      "category": "networking",
+      "prompt": "A client sends a request to a proxy. The proxy forwards the request.",
+      "issues": [],
+      "ms": 0.18279599999999618
+    },
+    {
+      "category": "networking",
+      "prompt": "Device -> DHCP server -> lease",
+      "issues": [],
+      "ms": 0.14521900000002574
+    },
+    {
+      "category": "networking",
+      "prompt": "DNS client -> recursive resolver -> authoritative server -> response",
+      "issues": [],
+      "ms": 0.23107900000002246
+    },
+    {
+      "category": "networking",
+      "prompt": "Explain TCP congestion control with slow start.",
+      "issues": [
+        "Describe two or more steps. Try Customer → Review → Notification."
+      ],
+      "ms": 0.17437400000000025
+    },
+    {
+      "category": "conditional",
+      "prompt": "A bank checks identity. If verified, open an account. Otherwise notify the applicant.",
+      "issues": [],
+      "ms": 0.1958050000000071
+    },
+    {
+      "category": "conditional",
+      "prompt": "A catalog checks stock. If available, reserve stock. If unavailable, create a backorder.",
+      "issues": [],
+      "ms": 0.12705199999999195
+    },
+    {
+      "category": "conditional",
+      "prompt": "A reviewer checks a draft. If approved, publish a report. If rejected, request revisions.",
+      "issues": [],
+      "ms": 0.09608500000001641
+    },
+    {
+      "category": "conditional",
+      "prompt": "An API checks a record. If found, return the record. If missing, show an error.",
+      "issues": [],
+      "ms": 0.08335599999998067
+    },
+    {
+      "category": "conditional",
+      "prompt": "A worker processes a job. If successful, send a receipt. Otherwise retry the job.",
+      "issues": [],
+      "ms": 0.08655000000001678
+    },
+    {
+      "category": "conditional",
+      "prompt": "The service requests payment. If payment succeeds, create a shipment. If payment fails, cancel the order.",
+      "issues": [],
+      "ms": 0.12236400000000458
+    },
+    {
+      "category": "conditional",
+      "prompt": "A router checks availability. If available, forward traffic. Otherwise use a backup.",
+      "issues": [],
+      "ms": 0.17532499999998663
+    },
+    {
+      "category": "conditional",
+      "prompt": "A laboratory checks a sample. If accepted, start analysis. Otherwise request a replacement.",
+      "issues": [],
+      "ms": 0.09605500000000688
+    },
+    {
+      "category": "conditional",
+      "prompt": "A manager reviews expenses. If approved, reimburse the employee. Otherwise issue a rejection.",
+      "issues": [],
+      "ms": 0.0812129999999911
+    },
+    {
+      "category": "conditional",
+      "prompt": "A user submits a form. When validation passes, save a record. On failure, highlight errors.",
+      "issues": [],
+      "ms": 0.07519400000001042
+    },
+    {
+      "category": "editing",
+      "prompt": "Customer -> payment -> delivery",
+      "issues": [],
+      "ms": 1.815809999999999
+    },
+    {
+      "category": "editing",
+      "prompt": "Browser -> API -> database",
+      "issues": [],
+      "ms": 0.45253199999999083
+    },
+    {
+      "category": "editing",
+      "prompt": "Employee -> review -> payroll",
+      "issues": [],
+      "ms": 0.5742359999999849
+    },
+    {
+      "category": "editing",
+      "prompt": "Producer -> queue -> consumer",
+      "issues": [],
+      "ms": 0.39700899999999706
+    },
+    {
+      "category": "editing",
+      "prompt": "User -> portal -> verification -> result",
+      "issues": [],
+      "ms": 0.685293999999999
+    },
+    {
+      "category": "editing",
+      "prompt": "Buyer -> invoice -> payment",
+      "issues": [],
+      "ms": 0.5258530000000121
+    },
+    {
+      "category": "editing",
+      "prompt": "Customer -> registration -> review",
+      "issues": [],
+      "ms": 0.45643899999998894
+    },
+    {
+      "category": "editing",
+      "prompt": "App -> gateway -> server",
+      "issues": [],
+      "ms": 0.4303689999999847
+    },
+    {
+      "category": "editing",
+      "prompt": "Agent -> tool -> result",
+      "issues": [],
+      "ms": 0.32180600000000936
+    },
+    {
+      "category": "editing",
+      "prompt": "Client -> optional review -> release",
+      "issues": [],
+      "ms": 0.4511099999999999
+    },
+    {
+      "category": "unsupported",
+      "prompt": "Do something spectacular",
+      "issues": [],
+      "ms": 0.05970099999998979
+    },
+    {
+      "category": "unsupported",
+      "prompt": "Predict tomorrow's currency prices",
+      "issues": [],
+      "ms": 0.015733000000011543
+    },
+    {
+      "category": "unsupported",
+      "prompt": "Calculate exact latency for a random satellite",
+      "issues": [],
+      "ms": 0.01098700000000008
+    },
+    {
+      "category": "unsupported",
+      "prompt": "A drag race",
+      "issues": [],
+      "ms": 0.034281999999990376
+    },
+    {
+      "category": "unsupported",
+      "prompt": "Queue with negative capacity and 2.4 servers",
+      "issues": [
+        "unexpected acceptance"
+      ],
+      "ms": 0.09490299999998797
+    },
+    {
+      "category": "unsupported",
+      "prompt": "Make it nicer",
+      "issues": [],
+      "ms": 0.04399599999999282
+    },
+    {
+      "category": "unsupported",
+      "prompt": "Prove that the stock price always rises",
+      "issues": [],
+      "ms": 0.012178000000005795
+    },
+    {
+      "category": "unsupported",
+      "prompt": "Write executable JavaScript to access my server",
+      "issues": [],
+      "ms": 0.010356000000001586
+    },
+    {
+      "category": "unsupported",
+      "prompt": "Calculate a probability for missing data",
+      "issues": [],
+      "ms": 0.010295000000013488
+    },
+    {
+      "category": "unsupported",
+      "prompt": "Animate quantum gravity in 3D",
+      "issues": [],
+      "ms": 0.027341000000006943
+    }
+  ]
+}

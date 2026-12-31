@@ -1,0 +1,1 @@
+Extracted pilot passed all three movie loads, project creations, local reloads and JSON exports. Loopback requests only.

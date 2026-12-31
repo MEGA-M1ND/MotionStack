@@ -1,0 +1,552 @@
+[
+  {
+    "id": 1,
+    "category": "everyday",
+    "prompt": "Why does my phone still know where I am with mobile data off?",
+    "orderedConcepts": [
+      "satellite",
+      "receiver",
+      "position"
+    ],
+    "requiredMeaning": "Separate satellite positioning from downloaded map data"
+  },
+  {
+    "id": 2,
+    "category": "everyday",
+    "prompt": "How does an e-reader remember my page on another device?",
+    "orderedConcepts": [
+      "page",
+      "sync",
+      "device"
+    ],
+    "requiredMeaning": "Account and eventual synchronization"
+  },
+  {
+    "id": 3,
+    "category": "everyday",
+    "prompt": "What makes a wireless speaker play sound a little late?",
+    "orderedConcepts": [
+      "audio",
+      "buffer",
+      "speaker"
+    ],
+    "requiredMeaning": "Latency versus dropouts"
+  },
+  {
+    "id": 4,
+    "category": "everyday",
+    "prompt": "Why can a contactless bus card work in a tunnel?",
+    "orderedConcepts": [
+      "card",
+      "reader",
+      "settlement"
+    ],
+    "requiredMeaning": "Describe one possible offline scheme"
+  },
+  {
+    "id": 5,
+    "category": "everyday",
+    "prompt": "Show how an online order for a kettle reaches my flat.",
+    "orderedConcepts": [
+      "cart",
+      "payment",
+      "delivery"
+    ],
+    "requiredMeaning": "Keep the kettle and show unavailable stock"
+  },
+  {
+    "id": 6,
+    "category": "everyday",
+    "prompt": "How does my front door camera alert me to a visitor?",
+    "orderedConcepts": [
+      "motion",
+      "camera",
+      "notification"
+    ],
+    "requiredMeaning": "Distinguish detection from notification"
+  },
+  {
+    "id": 7,
+    "category": "everyday",
+    "prompt": "How does a coffee shop give me Wi-Fi after I tick a box?",
+    "orderedConcepts": [
+      "portal",
+      "consent",
+      "access"
+    ],
+    "requiredMeaning": "Describe restricted initial access"
+  },
+  {
+    "id": 8,
+    "category": "everyday",
+    "prompt": "Why does my video get blurry on a slow connection?",
+    "orderedConcepts": [
+      "bandwidth",
+      "quality",
+      "player"
+    ],
+    "requiredMeaning": "Describe bitrate selection"
+  },
+  {
+    "id": 9,
+    "category": "everyday",
+    "prompt": "What happens to my chat message when my friend is asleep?",
+    "orderedConcepts": [
+      "sender",
+      "queue",
+      "recipient"
+    ],
+    "requiredMeaning": "Allow deferred delivery"
+  },
+  {
+    "id": 10,
+    "category": "everyday",
+    "prompt": "How can a food delivery app tell me dinner is on the way?",
+    "orderedConcepts": [
+      "order",
+      "pickup",
+      "tracking"
+    ],
+    "requiredMeaning": "Explain source of updates"
+  },
+  {
+    "id": 11,
+    "category": "architecture",
+    "prompt": "Why put a message queue between signups and welcome emails?",
+    "orderedConcepts": [
+      "queue",
+      "worker",
+      "email"
+    ],
+    "requiredMeaning": "Show a worker outage and retry"
+  },
+  {
+    "id": 12,
+    "category": "architecture",
+    "prompt": "How does a database move to a new server with almost no downtime?",
+    "orderedConcepts": [
+      "copy",
+      "replication",
+      "cutover"
+    ],
+    "requiredMeaning": "Address final writes"
+  },
+  {
+    "id": 13,
+    "category": "architecture",
+    "prompt": "Explain how a feature flag rolls out to just one team.",
+    "orderedConcepts": [
+      "team",
+      "rule",
+      "feature"
+    ],
+    "requiredMeaning": "Show the other team's outcome"
+  },
+  {
+    "id": 14,
+    "category": "architecture",
+    "prompt": "How does an image upload turn into several thumbnail sizes?",
+    "orderedConcepts": [
+      "upload",
+      "resize",
+      "storage"
+    ],
+    "requiredMeaning": "Parallel variants and errors"
+  },
+  {
+    "id": 15,
+    "category": "architecture",
+    "prompt": "What happens when two shoppers try to book the last seat?",
+    "orderedConcepts": [
+      "seat",
+      "lock",
+      "confirmation"
+    ],
+    "requiredMeaning": "Only one succeeds"
+  },
+  {
+    "id": 16,
+    "category": "architecture",
+    "prompt": "Explain how a service knows a cached price is stale.",
+    "orderedConcepts": [
+      "price",
+      "cache",
+      "expiry"
+    ],
+    "requiredMeaning": "Address staleness window"
+  },
+  {
+    "id": 17,
+    "category": "architecture",
+    "prompt": "Why can a slow dependency take down a whole site?",
+    "orderedConcepts": [
+      "timeout",
+      "retry",
+      "overload"
+    ],
+    "requiredMeaning": "Explain amplification and mitigation"
+  },
+  {
+    "id": 18,
+    "category": "architecture",
+    "prompt": "How does a private dashboard get updates without refreshing?",
+    "orderedConcepts": [
+      "connection",
+      "event",
+      "dashboard"
+    ],
+    "requiredMeaning": "Show reconnect and access scope"
+  },
+  {
+    "id": 19,
+    "category": "architecture",
+    "prompt": "Show how an API can avoid charging twice when I retry.",
+    "orderedConcepts": [
+      "key",
+      "payment",
+      "response"
+    ],
+    "requiredMeaning": "Same operation returns prior result"
+  },
+  {
+    "id": 20,
+    "category": "architecture",
+    "prompt": "What does a build server do when a test is flaky?",
+    "orderedConcepts": [
+      "test",
+      "retry",
+      "report"
+    ],
+    "requiredMeaning": "Do not equate retry with fix"
+  },
+  {
+    "id": 21,
+    "category": "agents",
+    "prompt": "How would a coding assistant prepare a bug fix for a teammate?",
+    "orderedConcepts": [
+      "repository",
+      "test",
+      "review"
+    ],
+    "requiredMeaning": "Include human review before merge"
+  },
+  {
+    "id": 22,
+    "category": "agents",
+    "prompt": "Can a chatbot answer from a handbook revised this morning?",
+    "orderedConcepts": [
+      "handbook",
+      "index",
+      "answer"
+    ],
+    "requiredMeaning": "Address stale sources"
+  },
+  {
+    "id": 23,
+    "category": "agents",
+    "prompt": "How does an AI assistant propose a meeting across time zones?",
+    "orderedConcepts": [
+      "calendar",
+      "availability",
+      "proposal"
+    ],
+    "requiredMeaning": "Require consent before booking"
+  },
+  {
+    "id": 24,
+    "category": "agents",
+    "prompt": "Show how a recommendation system chooses a movie for a guest.",
+    "orderedConcepts": [
+      "history",
+      "movie"
+    ],
+    "requiredMeaning": "Handle missing history"
+  },
+  {
+    "id": 25,
+    "category": "agents",
+    "prompt": "What happens when a voice assistant hears the wrong city?",
+    "orderedConcepts": [
+      "speech",
+      "city",
+      "confirmation"
+    ],
+    "requiredMeaning": "Include clarification"
+  },
+  {
+    "id": 26,
+    "category": "agents",
+    "prompt": "How does an AI help triage support tickets without sending replies?",
+    "orderedConcepts": [
+      "ticket",
+      "classification",
+      "agent"
+    ],
+    "requiredMeaning": "No automated reply"
+  },
+  {
+    "id": 27,
+    "category": "agents",
+    "prompt": "How could a robot pick the right tool from a workbench?",
+    "orderedConcepts": [
+      "camera",
+      "object",
+      "gripper"
+    ],
+    "requiredMeaning": "Handle low confidence"
+  },
+  {
+    "id": 28,
+    "category": "agents",
+    "prompt": "Show an agent comparing supplier quotes before a person chooses.",
+    "orderedConcepts": [
+      "quote",
+      "comparison",
+      "approval"
+    ],
+    "requiredMeaning": "Normalize units before ranking"
+  },
+  {
+    "id": 29,
+    "category": "agents",
+    "prompt": "How does a photo search find a red bicycle by description?",
+    "orderedConcepts": [
+      "image",
+      "embedding",
+      "search"
+    ],
+    "requiredMeaning": "Explain similarity without claiming certainty"
+  },
+  {
+    "id": 30,
+    "category": "agents",
+    "prompt": "Why does an AI agent stop when a tool keeps failing?",
+    "orderedConcepts": [
+      "tool",
+      "retry",
+      "stop"
+    ],
+    "requiredMeaning": "Bound attempts and escalate"
+  },
+  {
+    "id": 31,
+    "category": "business",
+    "prompt": "How does a disputed invoice get resolved before payment?",
+    "orderedConcepts": [
+      "invoice",
+      "dispute",
+      "approval",
+      "payment"
+    ],
+    "requiredMeaning": "Do not pay while disputed"
+  },
+  {
+    "id": 32,
+    "category": "business",
+    "prompt": "What happens to a holiday request if my boss is away?",
+    "orderedConcepts": [
+      "request",
+      "delegate",
+      "decision"
+    ],
+    "requiredMeaning": "No implicit approval"
+  },
+  {
+    "id": 33,
+    "category": "business",
+    "prompt": "How do event organizers refund cancelled workshops?",
+    "orderedConcepts": [
+      "cancellation",
+      "refund",
+      "notification"
+    ],
+    "requiredMeaning": "Include failed refund"
+  },
+  {
+    "id": 34,
+    "category": "business",
+    "prompt": "Walk me through a damaged rental car return.",
+    "orderedConcepts": [
+      "inspection",
+      "damage",
+      "claim"
+    ],
+    "requiredMeaning": "Include dispute route"
+  },
+  {
+    "id": 35,
+    "category": "business",
+    "prompt": "How does a bookstore replenish a popular title?",
+    "orderedConcepts": [
+      "stock",
+      "purchase",
+      "supplier"
+    ],
+    "requiredMeaning": "Show lead time"
+  },
+  {
+    "id": 36,
+    "category": "business",
+    "prompt": "Explain how a publisher pays a translator.",
+    "orderedConcepts": [
+      "delivery",
+      "acceptance",
+      "payment"
+    ],
+    "requiredMeaning": "Allow revision before acceptance"
+  },
+  {
+    "id": 37,
+    "category": "business",
+    "prompt": "How does a ride booking work when the first driver declines?",
+    "orderedConcepts": [
+      "driver",
+      "decline",
+      "match"
+    ],
+    "requiredMeaning": "Show second offer"
+  },
+  {
+    "id": 38,
+    "category": "business",
+    "prompt": "How is a new vendor cleared to receive purchase orders?",
+    "orderedConcepts": [
+      "vendor",
+      "verification",
+      "approval"
+    ],
+    "requiredMeaning": "Explain missing paperwork"
+  },
+  {
+    "id": 39,
+    "category": "business",
+    "prompt": "What happens when a train operator changes a timetable?",
+    "orderedConcepts": [
+      "schedule",
+      "approval",
+      "notice"
+    ],
+    "requiredMeaning": "Identify affected travelers"
+  },
+  {
+    "id": 40,
+    "category": "business",
+    "prompt": "How does an insurance claim reach a loss adjuster?",
+    "orderedConcepts": [
+      "claim",
+      "triage",
+      "adjuster"
+    ],
+    "requiredMeaning": "Separate assignment and payout"
+  },
+  {
+    "id": 41,
+    "category": "engineering",
+    "prompt": "How does a greenhouse know when to open its vents?",
+    "orderedConcepts": [
+      "temperature",
+      "controller",
+      "vent"
+    ],
+    "requiredMeaning": "Feedback and hysteresis"
+  },
+  {
+    "id": 42,
+    "category": "engineering",
+    "prompt": "How do software updates reach elevators without taking them all offline?",
+    "orderedConcepts": [
+      "test",
+      "deployment",
+      "monitor"
+    ],
+    "requiredMeaning": "Staggering and safety checks"
+  },
+  {
+    "id": 43,
+    "category": "engineering",
+    "prompt": "How does a solar home decide when to charge its battery?",
+    "orderedConcepts": [
+      "generation",
+      "surplus",
+      "battery"
+    ],
+    "requiredMeaning": "Respect storage limits"
+  },
+  {
+    "id": 44,
+    "category": "engineering",
+    "prompt": "What keeps a concert livestream in sync across cameras?",
+    "orderedConcepts": [
+      "clock",
+      "frame",
+      "switch"
+    ],
+    "requiredMeaning": "Explain buffering"
+  },
+  {
+    "id": 45,
+    "category": "engineering",
+    "prompt": "How does a parcel sorter send a box down the right chute?",
+    "orderedConcepts": [
+      "barcode",
+      "route",
+      "diverter"
+    ],
+    "requiredMeaning": "Unreadable barcode route"
+  },
+  {
+    "id": 46,
+    "category": "engineering",
+    "prompt": "Show what happens when a river sensor sends late events.",
+    "orderedConcepts": [
+      "event",
+      "window",
+      "update"
+    ],
+    "requiredMeaning": "Identify out of order reading"
+  },
+  {
+    "id": 47,
+    "category": "engineering",
+    "prompt": "How does a smart meter turn readings into a monthly bill?",
+    "orderedConcepts": [
+      "reading",
+      "tariff",
+      "bill"
+    ],
+    "requiredMeaning": "Distinguish estimated values"
+  },
+  {
+    "id": 48,
+    "category": "engineering",
+    "prompt": "How does a telescope keep pointing at a moving target?",
+    "orderedConcepts": [
+      "position",
+      "motor",
+      "feedback"
+    ],
+    "requiredMeaning": "Explain drift correction"
+  },
+  {
+    "id": 49,
+    "category": "engineering",
+    "prompt": "How do traffic lights give priority to a tram?",
+    "orderedConcepts": [
+      "tram",
+      "signal",
+      "priority"
+    ],
+    "requiredMeaning": "Keep conflicting movements stopped"
+  },
+  {
+    "id": 50,
+    "category": "engineering",
+    "prompt": "What happens when a wind turbine reports excessive vibration?",
+    "orderedConcepts": [
+      "sensor",
+      "alarm",
+      "inspection"
+    ],
+    "requiredMeaning": "Distinguish alarm from diagnosis"
+  }
+]

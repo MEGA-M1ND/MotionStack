@@ -1,0 +1,12 @@
+node_modules
+dist
+.git
+.env*
+screenshots
+*.sqlite*
+
+videos
+
+pricing.local.json
+pilot/app
+*.zip

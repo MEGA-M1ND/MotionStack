@@ -1,0 +1,35 @@
+1
+00:00:04,320 --> 00:00:09,360
+Jo asks for a filter that hides sold items so shoppers can focus on available stock.
+
+2
+00:00:09,360 --> 00:00:14,400
+The assistant reads the project instructions to learn how this shop runs tests.
+
+3
+00:00:14,400 --> 00:00:19,440
+A visible checklist pairs a filter control with a test for sold items.
+
+4
+00:00:19,440 --> 00:00:24,480
+The assistant locates the results view and its tests so unrelated pages stay untouched.
+
+5
+00:00:24,480 --> 00:00:29,520
+A draft adds the switch and a check that sold items disappear.
+
+6
+00:00:29,520 --> 00:00:34,560
+A separate copy runs the test with one sold item and one available item.
+
+7
+00:00:34,560 --> 00:00:39,600
+The assistant checks the result against Jo’s example before asking for review.
+
+8
+00:00:39,600 --> 00:00:44,640
+Jo checks the screen and the changed lines to decide whether the proposal fits.
+
+9
+00:00:44,640 --> 00:00:49,680
+Jo shares the change, called a pull request, with the test result so teammates can discuss it before merging.

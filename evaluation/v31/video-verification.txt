@@ -1,0 +1,18 @@
+landscape: 33.538s
+portrait: 27.350s
+square: 18.246s
+pilot/videos/landscape.mp4
+stream,h264,1920,1080,30/1
+format,60.000000
+frame= 1800 fps=1216 q=-0.0 Lsize=N/A time=00:01:00.00 bitrate=N/A speed=40.5x    
+pilot/videos/portrait.mp4
+stream,h264,1080,1920,30/1
+format,54.000000
+frame= 1620 fps=1143 q=-0.0 Lsize=N/A time=00:00:54.00 bitrate=N/A speed=38.1x    
+pilot/videos/square.webm
+stream,vp9,1080,1080,30/1
+format,54.000000
+frame= 1620 fps=586 q=-0.0 Lsize=N/A time=00:00:54.00 bitrate=N/A speed=19.5x    
+landscape 12 frames, worst RGB channel mean absolute error 1.424
+portrait 11 frames, worst RGB channel mean absolute error 1.406
+square 11 frames, worst RGB channel mean absolute error 1.498

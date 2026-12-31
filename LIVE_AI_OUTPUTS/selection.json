@@ -1,0 +1,63 @@
+{
+  "purpose": "Targeted failure recovery",
+  "rule": "Lowest numbered prior local generation failure per category",
+  "hash": "7af11279289e30bd0e235b702434adc3fb05e74ea542cdf871d1b63e013277b6",
+  "budgetINR": 100,
+  "prompts": [
+    {
+      "id": 1,
+      "category": "everyday",
+      "prompt": "Why does my phone still know where I am with mobile data off?",
+      "orderedConcepts": [
+        "satellite",
+        "receiver",
+        "position"
+      ],
+      "requiredMeaning": "Separate satellite positioning from downloaded map data"
+    },
+    {
+      "id": 12,
+      "category": "architecture",
+      "prompt": "How does a database move to a new server with almost no downtime?",
+      "orderedConcepts": [
+        "copy",
+        "replication",
+        "cutover"
+      ],
+      "requiredMeaning": "Address final writes"
+    },
+    {
+      "id": 22,
+      "category": "agents",
+      "prompt": "Can a chatbot answer from a handbook revised this morning?",
+      "orderedConcepts": [
+        "handbook",
+        "index",
+        "answer"
+      ],
+      "requiredMeaning": "Address stale sources"
+    },
+    {
+      "id": 32,
+      "category": "business",
+      "prompt": "What happens to a holiday request if my boss is away?",
+      "orderedConcepts": [
+        "request",
+        "delegate",
+        "decision"
+      ],
+      "requiredMeaning": "No implicit approval"
+    },
+    {
+      "id": 41,
+      "category": "engineering",
+      "prompt": "How does a greenhouse know when to open its vents?",
+      "orderedConcepts": [
+        "temperature",
+        "controller",
+        "vent"
+      ],
+      "requiredMeaning": "Feedback and hysteresis"
+    }
+  ]
+}

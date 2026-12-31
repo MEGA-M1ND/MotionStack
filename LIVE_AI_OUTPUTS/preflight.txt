@@ -1,0 +1,7 @@
+Synthetic budget boundary passed. Two reservations for one case exhausted the test ledger. Third reservation blocked.
+ID,category,local_ms,serialized_request_bytes,closed_object_schemas
+1,everyday,1.331,4526,7
+12,architecture,0.341,4530,7
+22,agents,0.052,4523,7
+32,business,0.154,4518,7
+41,engineering,0.06,4515,7

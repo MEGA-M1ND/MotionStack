@@ -1,0 +1,81 @@
+.review {
+  max-width: 1460px;
+  margin: auto;
+  padding: 22px;
+  line-height: 1.5;
+}
+.review .between {
+  gap: 12px;
+  flex-wrap: wrap;
+  margin-bottom: 14px;
+}
+.review .assessment {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(350px, 31%);
+  gap: 20px;
+}
+.review section,
+.review form {
+  background: var(--paper);
+  border: 1px solid var(--line);
+  padding: 18px;
+  border-radius: 16px;
+  align-self: start;
+  min-width: 0;
+}
+.review h2,
+.review h3 {
+  margin: 0 0 12px;
+}
+.review canvas,
+.review video {
+  width: 100%;
+  border-radius: 12px;
+  max-height: 60vh;
+  object-fit: contain;
+}
+.review input[type="range"] {
+  min-width: 40px;
+  flex: 1;
+}
+.review fieldset {
+  border: 0;
+  padding: 0;
+  min-width: 0;
+}
+.review label {
+  margin: 6px 0;
+  font-size: 13px;
+}
+.review select,
+.review textarea {
+  background: var(--bg);
+  color: var(--ink);
+  padding: 6px;
+  border-radius: 6px;
+  border: 1px solid var(--line);
+  font-size: 14px;
+}
+.review summary {
+  cursor: pointer;
+  color: var(--blue);
+}
+.review input[type="file"] {
+  width: 145px;
+}
+@media (max-width: 880px) {
+  .review {
+    padding: 10px;
+  }
+  .review .assessment {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .review .row {
+    gap: 4px;
+    flex-wrap: wrap;
+  }
+  .review section,
+  .review form {
+    padding: 12px;
+  }
+}

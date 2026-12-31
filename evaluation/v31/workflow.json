@@ -1,0 +1,42 @@
+{
+  "started": 1798724546526,
+  "source": "Authored local lesson",
+  "stages": [
+    "prompt",
+    "topic match",
+    "storyboard",
+    "object and execution plan",
+    "schema",
+    "path validation",
+    "render"
+  ],
+  "promptVersion": "Story-3.1",
+  "authored": true,
+  "fallback": false,
+  "validation": "passed",
+  "provider": null,
+  "model": null,
+  "attempts": [],
+  "latencyMs": 1,
+  "repairs": 0,
+  "manualEdits": 1,
+  "regenerations": 0,
+  "failures": 0,
+  "processingMs": 5,
+  "previewMs": 324,
+  "acceptableMs": 464,
+  "exportsMs": [
+    1
+  ],
+  "events": [
+    "generate",
+    "preview",
+    "acceptable",
+    "edit",
+    "playback",
+    "export"
+  ],
+  "tokens": 0,
+  "estimatedINR": 0,
+  "testOnly": "Automated timing fixture. The acceptance click tests instrumentation only."
+}

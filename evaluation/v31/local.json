@@ -1,0 +1,2974 @@
+{
+  "hash": "7af11279289e30bd0e235b702434adc3fb05e74ea542cdf871d1b63e013277b6",
+  "price": null,
+  "limits": {
+    "budget": 1000,
+    "requests": 100,
+    "retries": 1,
+    "tokens": 8000,
+    "timeout": 60000,
+    "concurrency": 1
+  },
+  "summary": {
+    "A": {
+      "evaluated": 50,
+      "accepted": 8,
+      "firstAttempt": 8,
+      "repaired": 0,
+      "meanCoverage": 0.9583333333333333,
+      "orderedPairs": 0.8958333333333333,
+      "uniqueNarration": 1,
+      "layoutRisk": 0,
+      "meanMs": 0.8178474800000037,
+      "estimatedINR": 0,
+      "tokens": 0,
+      "perAttemptINR": null,
+      "perAcceptedINR": 0
+    }
+  },
+  "totals": null,
+  "rows": [
+    {
+      "id": 1,
+      "method": "A",
+      "prompt": "Why does my phone still know where I am with mobile data off?",
+      "error": "Local Story did not produce a validated project",
+      "authored": false,
+      "latencyMs": 4.846876000000009,
+      "repairs": 0,
+      "attempts": [],
+      "estimatedINR": 0,
+      "tokens": 0
+    },
+    {
+      "id": 11,
+      "method": "A",
+      "prompt": "Why put a message queue between signups and welcome emails?",
+      "project": {
+        "title": "Absorbing a burst",
+        "objective": "Absorbing a burst. Follow one message through a typical successful case.",
+        "missing": [
+          "Real implementation and timing"
+        ],
+        "assumptions": [
+          "Illustrative example. Names, fields and timings are fictional. No company internals are verified."
+        ],
+        "unsupported": [
+          "No live transactions or measured simulation."
+        ],
+        "object": {
+          "id": "MES-1042",
+          "name": "Message",
+          "fields": [
+            {
+              "key": "Example",
+              "value": "Absorbing a burst"
+            }
+          ]
+        },
+        "steps": [
+          {
+            "group": "Message / Intake",
+            "jobs": [
+              {
+                "id": "n1",
+                "label": "Producer",
+                "seconds": 5,
+                "role": "service",
+                "undo": null,
+                "requires": [],
+                "retries": 0,
+                "timeout": null
+              }
+            ],
+            "join": "all",
+            "subset": [],
+            "when": [],
+            "needsState": null,
+            "state": "Producer complete",
+            "kind": "task",
+            "question": null,
+            "shot": "establish",
+            "lines": {
+              "Beginner": "Send a print job without waiting for paper.",
+              "Engineer": "Assign a stable job key. Write “Producer complete” to the message record.",
+              "Architect": "A fast handoff adds a second point of failure.",
+              "Business": "The sender can return to work."
+            }
+          },
+          {
+            "group": "Message / Intake",
+            "jobs": [
+              {
+                "id": "n2",
+                "label": "Message queue",
+                "seconds": 5,
+                "role": "message",
+                "undo": null,
+                "requires": [],
+                "retries": 0,
+                "timeout": null
+              }
+            ],
+            "join": "all",
+            "subset": [],
+            "when": [],
+            "needsState": null,
+            "state": "Message queue complete",
+            "kind": "task",
+            "question": null,
+            "shot": "follow",
+            "lines": {
+              "Beginner": "Keep the job until a printer is free so a rush need not block the sender.",
+              "Engineer": "Persist the job before replying. Write “Message queue complete” to the message record.",
+              "Architect": "A bounded queue absorbs bursts but can still fill up.",
+              "Business": "Operations can see the backlog."
+            }
+          },
+          {
+            "group": "Message / Execution",
+            "jobs": [
+              {
+                "id": "n3",
+                "label": "Printer worker",
+                "seconds": 5,
+                "role": "service",
+                "undo": null,
+                "requires": [],
+                "retries": 0,
+                "timeout": null
+              }
+            ],
+            "join": "all",
+            "subset": [],
+            "when": [],
+            "needsState": null,
+            "state": "Printer worker complete",
+            "kind": "decision",
+            "question": "Print complete?",
+            "shot": "branch",
+            "lines": {
+              "Beginner": "Take one job and print the pages.",
+              "Engineer": "Lease one job to a printer. Write “Printer worker complete” to the message record.",
+              "Architect": "A short lease can expire during a large print job.",
+              "Business": "The printer owns the current attempt."
+            }
+          },
+          {
+            "group": "Message / Outcome",
+            "jobs": [
+              {
+                "id": "n4",
+                "label": "Acknowledgment",
+                "seconds": 5,
+                "role": "service",
+                "undo": null,
+                "requires": [],
+                "retries": 0,
+                "timeout": null
+              }
+            ],
+            "join": "all",
+            "subset": [],
+            "when": [
+              {
+                "decision": "n3",
+                "yes": true
+              }
+            ],
+            "needsState": null,
+            "state": "Acknowledgment complete",
+            "kind": "terminal",
+            "question": null,
+            "shot": "overview",
+            "lines": {
+              "Beginner": "Confirm success so the queue can remove the job.",
+              "Engineer": "Acknowledge the lease. Write “Acknowledgment complete” to the message record.",
+              "Architect": "A lost acknowledgment can cause duplicate printing.",
+              "Business": "The operator sees the job leave the backlog."
+            }
+          },
+          {
+            "group": "Message / Outcome",
+            "jobs": [
+              {
+                "id": "n5",
+                "label": "Redelivery",
+                "seconds": 5,
+                "role": "vehicle",
+                "undo": null,
+                "requires": [],
+                "retries": 0,
+                "timeout": null
+              }
+            ],
+            "join": "all",
+            "subset": [],
+            "when": [
+              {
+                "decision": "n3",
+                "yes": false
+              }
+            ],
+            "needsState": null,
+            "state": "Pending retry",
+            "kind": "terminal",
+            "question": null,
+            "shot": "overview",
+            "lines": {
+              "Beginner": "A paper jam stops printing. Without confirmation the queue makes the job available again.",
+              "Engineer": "Requeue the original job key. Write “Pending retry” to the message record.",
+              "Architect": "A retry limit prevents one broken job from monopolizing a printer.",
+              "Business": "Staff can address the jam without losing the request."
+            }
+          }
+        ],
+        "version": 3,
+        "source": "Local story",
+        "prompt": "Why put a message queue between signups and welcome emails?",
+        "audience": "Beginner",
+        "choices": []
+      },
+      "graphValid": true,
+      "coverage": 0.6666666666666666,
+      "orderedPairs": 0.5,
+      "narrativeUnique": true,
+      "layoutRisk": false,
+      "unsupportedAssumptions": null,
+      "technicalInaccuracies": null,
+      "authored": true,
+      "latencyMs": 13.343360000000018,
+      "repairs": 0,
+      "attempts": [],
+      "estimatedINR": 0,
+      "tokens": 0
+    },
+    {
+      "id": 21,
+      "method": "A",
+      "prompt": "How would a coding assistant prepare a bug fix for a teammate?",
+      "project": {
+        "title": "From a request to a pull request",
+        "objective": "Jo wants a search filter. See how a proposed change becomes something a teammate can safely review.",
+        "missing": [
+          "Real implementation and timing"
+        ],
+        "assumptions": [
+          "Illustrative example. Names, fields and timings are fictional. No company internals are verified."
+        ],
+        "unsupported": [
+          "No live transactions or measured simulation."
+        ],
+        "object": {
+          "id": "FEA-1042",
+          "name": "Feature",
+          "fields": [
+            {
+              "key": "Example",
+              "value": "Filter search results"
+            }
+          ]
+        },
+        "steps": [
+          {
+            "group": "Feature / Intake",
+            "jobs": [
+              {
+                "id": "n1",
+                "label": "User request",
+                "seconds": 5,
+                "role": "person",
+                "undo": null,
+                "requires": [],
+                "retries": 0,
+                "timeout": null
+              }
+            ],
+            "join": "all",
+            "subset": [],
+            "when": [],
+            "needsState": null,
+            "state": "Requested",
+            "kind": "task",
+            "question": null,
+            "shot": "establish",
+            "lines": {
+              "Beginner": "Jo asks for a filter that hides sold items so shoppers can focus on available stock.",
+              "Engineer": "Capture an acceptance example. Write “Requested” to the feature record.",
+              "Architect": "A narrow scope limits unintended edits.",
+              "Business": "Jo defines the expected shopping behavior."
+            }
+          },
+          {
+            "group": "Feature / Intake",
+            "jobs": [
+              {
+                "id": "n2",
+                "label": "Repository context",
+                "seconds": 5,
+                "role": "code",
+                "undo": null,
+                "requires": [],
+                "retries": 0,
+                "timeout": null
+              }
+            ],
+            "join": "all",
+            "subset": [],
+            "when": [],
+            "needsState": null,
+            "state": "Context loaded",
+            "kind": "task",
+            "question": null,
+            "shot": "follow",
+            "lines": {
+              "Beginner": "The assistant reads the project instructions to learn how this shop runs tests.",
+              "Engineer": "Read the checked-out revision. Write “Context loaded” to the feature record.",
+              "Architect": "Local context improves relevance but must respect access boundaries.",
+              "Business": "The team controls which files may be read."
+            }
+          },
+          {
+            "group": "Feature / Execution",
+            "jobs": [
+              {
+                "id": "n3",
+                "label": "Task planning",
+                "seconds": 5,
+                "role": "document",
+                "undo": null,
+                "requires": [],
+                "retries": 0,
+                "timeout": null
+              }
+            ],
+            "join": "all",
+            "subset": [],
+            "when": [],
+            "needsState": null,
+            "state": "Plan recorded",
+            "kind": "task",
+            "question": null,
+            "shot": "reveal",
+            "lines": {
+              "Beginner": "A visible checklist pairs a filter control with a test for sold items.",
+              "Engineer": "Store a task list alongside the request. Write “Plan recorded” to the feature record.",
+              "Architect": "Small tasks simplify review but add coordination.",
+              "Business": "Jo can spot scope changes early."
+            }
+          },
+          {
+            "group": "Feature / Execution",
+            "jobs": [
+              {
+                "id": "n4",
+                "label": "File selection",
+                "seconds": 5,
+                "role": "code",
+                "undo": null,
+                "requires": [],
+                "retries": 0,
+                "timeout": null
+              }
+            ],
+            "join": "all",
+            "subset": [],
+            "when": [],
+            "needsState": null,
+            "state": "Scope narrowed",
+            "kind": "task",
+            "question": null,
+            "shot": "detail",
+            "lines": {
+              "Beginner": "The assistant locates the results view and its tests so unrelated pages stay untouched.",
+              "Engineer": "Select files by symbol references. Write “Scope narrowed” to the feature record.",
+              "Architect": "A small context can miss indirect dependencies.",
+              "Business": "Reviewers see a focused change."
+            }
+          },
+          {
+            "group": "Feature / Execution",
+            "jobs": [
+              {
+                "id": "n5",
+                "label": "Proposed changes",
+                "seconds": 5,
+                "role": "service",
+                "undo": null,
+                "requires": [],
+                "retries": 0,
+                "timeout": null
+              }
+            ],
+            "join": "all",
+            "subset": [],
+            "when": [],
+            "needsState": null,
+            "state": "Draft ready",
+            "kind": "task",
+            "question": null,
+            "shot": "pan",
+            "lines": {
+              "Beginner": "A draft adds the switch and a check that sold items disappear.",
+              "Engineer": "Produce a patch against the base revision. Write “Draft ready” to the feature record.",
+              "Architect": "An isolated workspace protects unrelated changes.",
+              "Business": "The draft has no effect on shoppers."
+            }
+          },
+          {
+            "group": "Feature / Execution",
+            "jobs": [
+              {
+                "id": "n6",
+                "label": "Test execution",
+                "seconds": 5,
+                "role": "code",
+                "undo": null,
+                "requires": [],
+                "retries": 0,
+                "timeout": null
+              }
+            ],
+            "join": "all",
+            "subset": [],
+            "when": [],
+            "needsState": null,
+            "state": "Results captured",
+            "kind": "task",
+            "question": null,
+            "shot": "zoom",
+            "lines": {
+              "Beginner": "A separate copy runs the test with one sold item and one available item.",
+              "Engineer": "Collect test output and exit status. Write “Results captured” to the feature record.",
+              "Architect": "Isolation costs time but limits side effects.",
+              "Business": "Testing reduces avoidable review work."
+            }
+          },
+          {
+            "group": "Feature / Execution",
+            "jobs": [
+              {
+                "id": "n7",
+                "label": "Validation",
+                "seconds": 5,
+                "role": "code",
+                "undo": null,
+                "requires": [],
+                "retries": 0,
+                "timeout": null
+              }
+            ],
+            "join": "all",
+            "subset": [],
+            "when": [],
+            "needsState": null,
+            "state": "Evidence checked",
+            "kind": "decision",
+            "question": "Checks passed?",
+            "shot": "branch",
+            "lines": {
+              "Beginner": "The assistant checks the result against Jo’s example before asking for review.",
+              "Engineer": "Require a passing filter test. Write “Evidence checked” to the feature record.",
+              "Architect": "A passing example cannot prove every case.",
+              "Business": "Failures return to the author."
+            }
+          },
+          {
+            "group": "Feature / Execution",
+            "jobs": [
+              {
+                "id": "n8",
+                "label": "Human review",
+                "seconds": 5,
+                "role": "person",
+                "undo": null,
+                "requires": [],
+                "retries": 0,
+                "timeout": null
+              }
+            ],
+            "join": "all",
+            "subset": [],
+            "when": [
+              {
+                "decision": "n7",
+                "yes": true
+              }
+            ],
+            "needsState": null,
+            "state": "Review recorded",
+            "kind": "approval",
+            "question": "Jo approved?",
+            "shot": "branch",
+            "lines": {
+              "Beginner": "Jo checks the screen and the changed lines to decide whether the proposal fits.",
+              "Engineer": "Bind approval to the reviewed revision. Write “Review recorded” to the feature record.",
+              "Architect": "Manual review adds latency but catches intent errors.",
+              "Business": "Jo owns the release decision."
+            }
+          },
+          {
+            "group": "Feature / Outcome",
+            "jobs": [
+              {
+                "id": "n9",
+                "label": "Pull request",
+                "seconds": 5,
+                "role": "document",
+                "undo": null,
+                "requires": [],
+                "retries": 0,
+                "timeout": null
+              }
+            ],
+            "join": "all",
+            "subset": [],
+            "when": [
+              {
+                "decision": "n7",
+                "yes": true
+              },
+              {
+                "decision": "n8",
+                "yes": true
+              }
+            ],
+            "needsState": null,
+            "state": "Ready for discussion",
+            "kind": "terminal",
+            "question": null,
+            "shot": "overview",
+            "lines": {
+              "Beginner": "Jo opens a pull request so teammates can review the change and test result.",
+              "Engineer": "Attach the patch and test evidence. Write “Ready for discussion” to the feature record.",
+              "Architect": "Review remains separate from deployment.",
+              "Business": "The team can decide when to ship."
+            }
+          },
+          {
+            "group": "Feature / Outcome",
+            "jobs": [
+              {
+                "id": "n10",
+                "label": "Test failure",
+                "seconds": 5,
+                "role": "code",
+                "undo": null,
+                "requires": [],
+                "retries": 0,
+                "timeout": null
+              }
+            ],
+            "join": "all",
+            "subset": [],
+            "when": [
+              {
+                "decision": "n7",
+                "yes": false
+              }
+            ],
+            "needsState": null,
+            "state": "Blocked",
+            "kind": "terminal",
+            "question": null,
+            "shot": "overview",
+            "lines": {
+              "Beginner": "The example still shows sold items so the draft stays private.",
+              "Engineer": "Preserve the failing fixture. Write “Blocked” to the feature record.",
+              "Architect": "Stopping here reduces review noise.",
+              "Business": "Shoppers never see this faulty draft."
+            }
+          },
+          {
+            "group": "Feature / Outcome",
+            "jobs": [
+              {
+                "id": "n11",
+                "label": "Changes requested",
+                "seconds": 5,
+                "role": "document",
+                "undo": null,
+                "requires": [],
+                "retries": 0,
+                "timeout": null
+              }
+            ],
+            "join": "all",
+            "subset": [],
+            "when": [
+              {
+                "decision": "n7",
+                "yes": true
+              },
+              {
+                "decision": "n8",
+                "yes": false
+              }
+            ],
+            "needsState": null,
+            "state": "Needs revision",
+            "kind": "terminal",
+            "question": null,
+            "shot": "overview",
+            "lines": {
+              "Beginner": "Jo asks for clearer wording and keeps the draft open.",
+              "Engineer": "Attach feedback to the patch. Write “Needs revision” to the feature record.",
+              "Architect": "Review comments may become stale.",
+              "Business": "Jo retains control of wording."
+            }
+          }
+        ],
+        "version": 3,
+        "source": "Local story",
+        "prompt": "How would a coding assistant prepare a bug fix for a teammate?",
+        "audience": "Beginner",
+        "choices": []
+      },
+      "graphValid": true,
+      "coverage": 1,
+      "orderedPairs": 1,
+      "narrativeUnique": true,
+      "layoutRisk": false,
+      "unsupportedAssumptions": null,
+      "technicalInaccuracies": null,
+      "authored": true,
+      "latencyMs": 5.290144999999995,
+      "repairs": 0,
+      "attempts": [],
+      "estimatedINR": 0,
+      "tokens": 0
+    },
+    {
+      "id": 31,
+      "method": "A",
+      "prompt": "How does a disputed invoice get resolved before payment?",
+      "project": {
+        "title": "Paying a supplier",
+        "objective": "Paying a supplier. Follow one invoice through a typical successful case.",
+        "missing": [
+          "Real implementation and timing"
+        ],
+        "assumptions": [
+          "Illustrative example. Names, fields and timings are fictional. No company internals are verified."
+        ],
+        "unsupported": [
+          "No live transactions or measured simulation."
+        ],
+        "object": {
+          "id": "INV-1042",
+          "name": "Invoice",
+          "fields": [
+            {
+              "key": "Example",
+              "value": "Paying a supplier"
+            }
+          ]
+        },
+        "steps": [
+          {
+            "group": "Invoice / Intake",
+            "jobs": [
+              {
+                "id": "n1",
+                "label": "Invoice intake",
+                "seconds": 5,
+                "role": "document",
+                "undo": null,
+                "requires": [],
+                "retries": 0,
+                "timeout": null
+              }
+            ],
+            "join": "all",
+            "subset": [],
+            "when": [],
+            "needsState": null,
+            "state": "Invoice intake complete",
+            "kind": "task",
+            "question": null,
+            "shot": "establish",
+            "lines": {
+              "Beginner": "Read the supplier and total to identify the bill.",
+              "Engineer": "Index the bill by supplier and invoice number. Write “Invoice intake complete” to the invoice record.",
+              "Architect": "Duplicate detection may flag legitimate recurring bills.",
+              "Business": "Accounts staff register the liability."
+            }
+          },
+          {
+            "group": "Invoice / Intake",
+            "jobs": [
+              {
+                "id": "n2",
+                "label": "Purchase match",
+                "seconds": 5,
+                "role": "service",
+                "undo": null,
+                "requires": [],
+                "retries": 0,
+                "timeout": null
+              }
+            ],
+            "join": "all",
+            "subset": [],
+            "when": [],
+            "needsState": null,
+            "state": "Purchase match complete",
+            "kind": "task",
+            "question": null,
+            "shot": "follow",
+            "lines": {
+              "Beginner": "Compare the bill with goods received to catch errors.",
+              "Engineer": "Match each billed quantity to a received quantity. Write “Purchase match complete” to the invoice record.",
+              "Architect": "Partial deliveries need item-level reconciliation.",
+              "Business": "Purchasing verifies the delivery."
+            }
+          },
+          {
+            "group": "Invoice / Execution",
+            "jobs": [
+              {
+                "id": "n3",
+                "label": "Manager approval",
+                "seconds": 5,
+                "role": "person",
+                "undo": null,
+                "requires": [],
+                "retries": 0,
+                "timeout": null
+              }
+            ],
+            "join": "all",
+            "subset": [],
+            "when": [],
+            "needsState": null,
+            "state": "Manager approval complete",
+            "kind": "approval",
+            "question": "Expense approved?",
+            "shot": "branch",
+            "lines": {
+              "Beginner": "Ask the budget owner to confirm the expense.",
+              "Engineer": "Bind approval to this invoice version. Write “Manager approval complete” to the invoice record.",
+              "Architect": "Separate approval reduces fraud risk but adds waiting time.",
+              "Business": "The budget owner authorizes spending."
+            }
+          },
+          {
+            "group": "Invoice / Outcome",
+            "jobs": [
+              {
+                "id": "n4",
+                "label": "Payment",
+                "seconds": 5,
+                "role": "payment",
+                "undo": null,
+                "requires": [],
+                "retries": 0,
+                "timeout": null
+              }
+            ],
+            "join": "all",
+            "subset": [],
+            "when": [
+              {
+                "decision": "n3",
+                "yes": true
+              }
+            ],
+            "needsState": null,
+            "state": "Payment complete",
+            "kind": "terminal",
+            "question": null,
+            "shot": "overview",
+            "lines": {
+              "Beginner": "Send funds once to avoid paying twice.",
+              "Engineer": "Send one transfer per approved bill. Write “Payment complete” to the invoice record.",
+              "Architect": "Repeating a transfer without checking status can double payment.",
+              "Business": "Treasury settles the bill."
+            }
+          },
+          {
+            "group": "Invoice / Outcome",
+            "jobs": [
+              {
+                "id": "n5",
+                "label": "Invoice dispute",
+                "seconds": 5,
+                "role": "document",
+                "undo": null,
+                "requires": [],
+                "retries": 0,
+                "timeout": null
+              }
+            ],
+            "join": "all",
+            "subset": [],
+            "when": [
+              {
+                "decision": "n3",
+                "yes": false
+              }
+            ],
+            "needsState": null,
+            "state": "Payment on hold",
+            "kind": "terminal",
+            "question": null,
+            "shot": "overview",
+            "lines": {
+              "Beginner": "The budget owner flags an unexpected charge. Accounts staff ask the supplier to correct the invoice before payment.",
+              "Engineer": "Store the dispute against the invoice. Write “Payment on hold” to the invoice record.",
+              "Architect": "Manual reconciliation costs time but protects cash.",
+              "Business": "The supplier can correct the charge."
+            }
+          }
+        ],
+        "version": 3,
+        "source": "Local story",
+        "prompt": "How does a disputed invoice get resolved before payment?",
+        "audience": "Beginner",
+        "choices": []
+      },
+      "graphValid": true,
+      "coverage": 1,
+      "orderedPairs": 0.6666666666666666,
+      "narrativeUnique": true,
+      "layoutRisk": false,
+      "unsupportedAssumptions": null,
+      "technicalInaccuracies": null,
+      "authored": true,
+      "latencyMs": 1.728509000000031,
+      "repairs": 0,
+      "attempts": [],
+      "estimatedINR": 0,
+      "tokens": 0
+    },
+    {
+      "id": 41,
+      "method": "A",
+      "prompt": "How does a greenhouse know when to open its vents?",
+      "error": "Local Story did not produce a validated project",
+      "authored": false,
+      "latencyMs": 0.29788899999999785,
+      "repairs": 0,
+      "attempts": [],
+      "estimatedINR": 0,
+      "tokens": 0
+    },
+    {
+      "id": 2,
+      "method": "A",
+      "prompt": "How does an e-reader remember my page on another device?",
+      "error": "Local Story did not produce a validated project",
+      "authored": false,
+      "latencyMs": 0.05225900000004913,
+      "repairs": 0,
+      "attempts": [],
+      "estimatedINR": 0,
+      "tokens": 0
+    },
+    {
+      "id": 12,
+      "method": "A",
+      "prompt": "How does a database move to a new server with almost no downtime?",
+      "error": "Local Story did not produce a validated project",
+      "authored": false,
+      "latencyMs": 0.03639500000002727,
+      "repairs": 0,
+      "attempts": [],
+      "estimatedINR": 0,
+      "tokens": 0
+    },
+    {
+      "id": 22,
+      "method": "A",
+      "prompt": "Can a chatbot answer from a handbook revised this morning?",
+      "error": "Local Story did not produce a validated project",
+      "authored": false,
+      "latencyMs": 0.07364100000000917,
+      "repairs": 0,
+      "attempts": [],
+      "estimatedINR": 0,
+      "tokens": 0
+    },
+    {
+      "id": 32,
+      "method": "A",
+      "prompt": "What happens to a holiday request if my boss is away?",
+      "error": "Local Story did not produce a validated project",
+      "authored": false,
+      "latencyMs": 0.09030700000005254,
+      "repairs": 0,
+      "attempts": [],
+      "estimatedINR": 0,
+      "tokens": 0
+    },
+    {
+      "id": 42,
+      "method": "A",
+      "prompt": "How do software updates reach elevators without taking them all offline?",
+      "error": "Local Story did not produce a validated project",
+      "authored": false,
+      "latencyMs": 0.04672099999999091,
+      "repairs": 0,
+      "attempts": [],
+      "estimatedINR": 0,
+      "tokens": 0
+    },
+    {
+      "id": 3,
+      "method": "A",
+      "prompt": "What makes a wireless speaker play sound a little late?",
+      "error": "Local Story did not produce a validated project",
+      "authored": false,
+      "latencyMs": 0.051258000000018455,
+      "repairs": 0,
+      "attempts": [],
+      "estimatedINR": 0,
+      "tokens": 0
+    },
+    {
+      "id": 13,
+      "method": "A",
+      "prompt": "Explain how a feature flag rolls out to just one team.",
+      "error": "Local Story did not produce a validated project",
+      "authored": false,
+      "latencyMs": 0.03367100000002665,
+      "repairs": 0,
+      "attempts": [],
+      "estimatedINR": 0,
+      "tokens": 0
+    },
+    {
+      "id": 23,
+      "method": "A",
+      "prompt": "How does an AI assistant propose a meeting across time zones?",
+      "error": "Local Story did not produce a validated project",
+      "authored": false,
+      "latencyMs": 0.032488999999998214,
+      "repairs": 0,
+      "attempts": [],
+      "estimatedINR": 0,
+      "tokens": 0
+    },
+    {
+      "id": 33,
+      "method": "A",
+      "prompt": "How do event organizers refund cancelled workshops?",
+      "error": "Local Story did not produce a validated project",
+      "authored": false,
+      "latencyMs": 0.02919400000001815,
+      "repairs": 0,
+      "attempts": [],
+      "estimatedINR": 0,
+      "tokens": 0
+    },
+    {
+      "id": 43,
+      "method": "A",
+      "prompt": "How does a solar home decide when to charge its battery?",
+      "error": "Local Story did not produce a validated project",
+      "authored": false,
+      "latencyMs": 0.031067000000007283,
+      "repairs": 0,
+      "attempts": [],
+      "estimatedINR": 0,
+      "tokens": 0
+    },
+    {
+      "id": 4,
+      "method": "A",
+      "prompt": "Why can a contactless bus card work in a tunnel?",
+      "error": "Local Story did not produce a validated project",
+      "authored": false,
+      "latencyMs": 0.04911400000003141,
+      "repairs": 0,
+      "attempts": [],
+      "estimatedINR": 0,
+      "tokens": 0
+    },
+    {
+      "id": 14,
+      "method": "A",
+      "prompt": "How does an image upload turn into several thumbnail sizes?",
+      "error": "Local Story did not produce a validated project",
+      "authored": false,
+      "latencyMs": 0.029995999999982814,
+      "repairs": 0,
+      "attempts": [],
+      "estimatedINR": 0,
+      "tokens": 0
+    },
+    {
+      "id": 24,
+      "method": "A",
+      "prompt": "Show how a recommendation system chooses a movie for a guest.",
+      "project": {
+        "title": "Choosing a movie",
+        "objective": "Choosing a movie. Follow one suggestion through a typical successful case.",
+        "missing": [
+          "Real implementation and timing"
+        ],
+        "assumptions": [
+          "Illustrative example. Names, fields and timings are fictional. No company internals are verified."
+        ],
+        "unsupported": [
+          "No live transactions or measured simulation."
+        ],
+        "object": {
+          "id": "SUG-1042",
+          "name": "Suggestion",
+          "fields": [
+            {
+              "key": "Example",
+              "value": "Choosing a movie"
+            }
+          ]
+        },
+        "steps": [
+          {
+            "group": "Suggestion / Intake",
+            "jobs": [
+              {
+                "id": "n1",
+                "label": "Viewing history",
+                "seconds": 5,
+                "role": "service",
+                "undo": null,
+                "requires": [],
+                "retries": 0,
+                "timeout": null
+              }
+            ],
+            "join": "all",
+            "subset": [],
+            "when": [],
+            "needsState": null,
+            "state": "Viewing history complete",
+            "kind": "decision",
+            "question": "Enough viewing history?",
+            "shot": "establish",
+            "lines": {
+              "Beginner": "Collect recent choices to learn a viewer’s taste.",
+              "Engineer": "Read consented viewing events. Write “Viewing history complete” to the suggestion record.",
+              "Architect": "Long histories improve coverage at a privacy cost.",
+              "Business": "The viewer controls what is remembered."
+            }
+          },
+          {
+            "group": "Suggestion / Intake",
+            "jobs": [
+              {
+                "id": "n2",
+                "label": "Candidates",
+                "seconds": 5,
+                "role": "service",
+                "undo": null,
+                "requires": [],
+                "retries": 0,
+                "timeout": null
+              }
+            ],
+            "join": "all",
+            "subset": [],
+            "when": [
+              {
+                "decision": "n1",
+                "yes": true
+              }
+            ],
+            "needsState": null,
+            "state": "Candidates complete",
+            "kind": "task",
+            "question": null,
+            "shot": "follow",
+            "lines": {
+              "Beginner": "Find similar movies to narrow the catalog.",
+              "Engineer": "Retrieve movies with similar tags. Write “Candidates complete” to the suggestion record.",
+              "Architect": "A narrow candidate list is cheaper but can miss surprising matches.",
+              "Business": "The catalog team defines available choices."
+            }
+          },
+          {
+            "group": "Suggestion / Execution",
+            "jobs": [
+              {
+                "id": "n3",
+                "label": "Ranking",
+                "seconds": 5,
+                "role": "service",
+                "undo": null,
+                "requires": [],
+                "retries": 0,
+                "timeout": null
+              }
+            ],
+            "join": "all",
+            "subset": [],
+            "when": [
+              {
+                "decision": "n1",
+                "yes": true
+              }
+            ],
+            "needsState": null,
+            "state": "Ranking complete",
+            "kind": "task",
+            "question": null,
+            "shot": "reveal",
+            "lines": {
+              "Beginner": "Sort the matches by likely interest.",
+              "Engineer": "Score candidates against watched genres. Write “Ranking complete” to the suggestion record.",
+              "Architect": "Optimizing clicks can reduce variety.",
+              "Business": "Ranking affects which films gain attention."
+            }
+          },
+          {
+            "group": "Suggestion / Outcome",
+            "jobs": [
+              {
+                "id": "n4",
+                "label": "Movie shelf",
+                "seconds": 5,
+                "role": "service",
+                "undo": null,
+                "requires": [],
+                "retries": 0,
+                "timeout": null
+              }
+            ],
+            "join": "all",
+            "subset": [],
+            "when": [
+              {
+                "decision": "n1",
+                "yes": true
+              }
+            ],
+            "needsState": null,
+            "state": "Movie shelf complete",
+            "kind": "terminal",
+            "question": null,
+            "shot": "overview",
+            "lines": {
+              "Beginner": "Show a short list to reduce browsing time.",
+              "Engineer": "Return the highest ranked titles. Write “Movie shelf complete” to the suggestion record.",
+              "Architect": "A cached shelf loads quickly but changes slowly.",
+              "Business": "The viewer spends less time searching."
+            }
+          },
+          {
+            "group": "Suggestion / Outcome",
+            "jobs": [
+              {
+                "id": "n5",
+                "label": "Popular movies",
+                "seconds": 5,
+                "role": "service",
+                "undo": null,
+                "requires": [],
+                "retries": 0,
+                "timeout": null
+              }
+            ],
+            "join": "all",
+            "subset": [],
+            "when": [
+              {
+                "decision": "n1",
+                "yes": false
+              }
+            ],
+            "needsState": null,
+            "state": "Starter shelf",
+            "kind": "terminal",
+            "question": null,
+            "shot": "overview",
+            "lines": {
+              "Beginner": "A new viewer has no history. Show popular titles and invite a first choice to start learning preferences.",
+              "Engineer": "Read a regional popularity list. Write “Starter shelf” to the suggestion record.",
+              "Architect": "Popularity solves the cold start at the expense of personalization.",
+              "Business": "First-time viewers can browse immediately."
+            }
+          }
+        ],
+        "version": 3,
+        "source": "Local story",
+        "prompt": "Show how a recommendation system chooses a movie for a guest.",
+        "audience": "Beginner",
+        "choices": []
+      },
+      "graphValid": true,
+      "coverage": 1,
+      "orderedPairs": 1,
+      "narrativeUnique": true,
+      "layoutRisk": false,
+      "unsupportedAssumptions": null,
+      "technicalInaccuracies": null,
+      "authored": true,
+      "latencyMs": 1.619685000000004,
+      "repairs": 0,
+      "attempts": [],
+      "estimatedINR": 0,
+      "tokens": 0
+    },
+    {
+      "id": 34,
+      "method": "A",
+      "prompt": "Walk me through a damaged rental car return.",
+      "error": "Local Story did not produce a validated project",
+      "authored": false,
+      "latencyMs": 0.05362000000002354,
+      "repairs": 0,
+      "attempts": [],
+      "estimatedINR": 0,
+      "tokens": 0
+    },
+    {
+      "id": 44,
+      "method": "A",
+      "prompt": "What keeps a concert livestream in sync across cameras?",
+      "error": "Local Story did not produce a validated project",
+      "authored": false,
+      "latencyMs": 0.034170999999957985,
+      "repairs": 0,
+      "attempts": [],
+      "estimatedINR": 0,
+      "tokens": 0
+    },
+    {
+      "id": 5,
+      "method": "A",
+      "prompt": "Show how an online order for a kettle reaches my flat.",
+      "project": {
+        "title": "One parcel, from cart to doorstep",
+        "objective": "Lee buys a blue lamp. Follow one order to see how a store avoids selling the last lamp twice.",
+        "missing": [
+          "Real implementation and timing"
+        ],
+        "assumptions": [
+          "Illustrative example. Names, fields and timings are fictional. No company internals are verified.",
+          "The shipping address is valid."
+        ],
+        "unsupported": [
+          "No live transactions or measured simulation."
+        ],
+        "object": {
+          "id": "ORD-1042",
+          "name": "Order",
+          "fields": [
+            {
+              "key": "Example",
+              "value": "Blue lamp for Lee"
+            }
+          ]
+        },
+        "steps": [
+          {
+            "group": "Order / Intake",
+            "jobs": [
+              {
+                "id": "n1",
+                "label": "Product selection",
+                "seconds": 5,
+                "role": "service",
+                "undo": null,
+                "requires": [],
+                "retries": 0,
+                "timeout": null
+              }
+            ],
+            "join": "all",
+            "subset": [],
+            "when": [],
+            "needsState": null,
+            "state": "Selected",
+            "kind": "task",
+            "question": null,
+            "shot": "establish",
+            "lines": {
+              "Beginner": "Lee chooses the blue lamp so the shop knows which color to check.",
+              "Engineer": "Resolve the selected variant. Write “Selected” to the order record.",
+              "Architect": "A quick catalog read may show stale stock.",
+              "Business": "Merchandising owns the listing."
+            }
+          },
+          {
+            "group": "Order / Intake",
+            "jobs": [
+              {
+                "id": "n2",
+                "label": "Cart",
+                "seconds": 5,
+                "role": "payment",
+                "undo": null,
+                "requires": [],
+                "retries": 0,
+                "timeout": null
+              }
+            ],
+            "join": "all",
+            "subset": [],
+            "when": [],
+            "needsState": null,
+            "state": "Cart saved",
+            "kind": "task",
+            "question": null,
+            "shot": "follow",
+            "lines": {
+              "Beginner": "The cart records one lamp and its price. The lamp is still available to others.",
+              "Engineer": "Snapshot the quoted price. Write “Cart saved” to the order record.",
+              "Architect": "Holding stock in carts can starve other shoppers.",
+              "Business": "Lee sees the total before committing."
+            }
+          },
+          {
+            "group": "Order / Execution",
+            "jobs": [
+              {
+                "id": "n3",
+                "label": "Inventory reservation",
+                "seconds": 5,
+                "role": "store",
+                "undo": null,
+                "requires": [],
+                "retries": 0,
+                "timeout": null
+              }
+            ],
+            "join": "all",
+            "subset": [],
+            "when": [],
+            "needsState": null,
+            "state": "Stock checked",
+            "kind": "decision",
+            "question": "Stock reserved?",
+            "shot": "branch",
+            "lines": {
+              "Beginner": "The shop tries to set one lamp aside so another shopper cannot buy it.",
+              "Engineer": "Reserve one unit atomically. Write “Stock checked” to the order record.",
+              "Architect": "Short holds limit abandoned stock but can expire during checkout.",
+              "Business": "Stock control prevents overselling."
+            }
+          },
+          {
+            "group": "Order / Execution",
+            "jobs": [
+              {
+                "id": "n4",
+                "label": "Payment authorization",
+                "seconds": 5,
+                "role": "payment",
+                "undo": null,
+                "requires": [],
+                "retries": 0,
+                "timeout": null
+              },
+              {
+                "id": "n4b",
+                "label": "Address check",
+                "seconds": 4,
+                "role": "service",
+                "undo": null,
+                "requires": [],
+                "retries": 0,
+                "timeout": null
+              }
+            ],
+            "join": "all",
+            "subset": [],
+            "when": [
+              {
+                "decision": "n3",
+                "yes": true
+              }
+            ],
+            "needsState": null,
+            "state": "Checks returned",
+            "kind": "task",
+            "question": null,
+            "shot": "split",
+            "lines": {
+              "Beginner": "The bank checks Lee’s card while the shop verifies the delivery address.",
+              "Engineer": "Wait for both responses. Write “Checks returned” to the order record.",
+              "Architect": "Parallel checks save time but both must finish.",
+              "Business": "Finance and fulfillment share responsibility."
+            }
+          },
+          {
+            "group": "Order / Execution",
+            "jobs": [
+              {
+                "id": "n5",
+                "label": "Payment result",
+                "seconds": 5,
+                "role": "payment",
+                "undo": null,
+                "requires": [],
+                "retries": 0,
+                "timeout": null
+              }
+            ],
+            "join": "all",
+            "subset": [],
+            "when": [
+              {
+                "decision": "n3",
+                "yes": true
+              }
+            ],
+            "needsState": null,
+            "state": "Payment checked",
+            "kind": "decision",
+            "question": "Payment approved?",
+            "shot": "branch",
+            "lines": {
+              "Beginner": "With a valid address, the shop checks whether the bank approved the amount.",
+              "Engineer": "Read the payment result for this order. Write “Payment checked” to the order record.",
+              "Architect": "An unknown bank response requires reconciliation.",
+              "Business": "Finance decides whether packing may begin."
+            }
+          },
+          {
+            "group": "Order / Execution",
+            "jobs": [
+              {
+                "id": "n6",
+                "label": "Order confirmation",
+                "seconds": 5,
+                "role": "document",
+                "undo": null,
+                "requires": [],
+                "retries": 0,
+                "timeout": null
+              }
+            ],
+            "join": "all",
+            "subset": [],
+            "when": [
+              {
+                "decision": "n3",
+                "yes": true
+              },
+              {
+                "decision": "n5",
+                "yes": true
+              }
+            ],
+            "needsState": null,
+            "state": "Confirmed",
+            "kind": "task",
+            "question": null,
+            "shot": "zoom",
+            "lines": {
+              "Beginner": "The shop confirms the sale because both stock and payment are available.",
+              "Engineer": "Commit the reservation. Write “Confirmed” to the order record.",
+              "Architect": "Confirmation must survive a messaging outage.",
+              "Business": "Lee can rely on the promise."
+            }
+          },
+          {
+            "group": "Order / Execution",
+            "jobs": [
+              {
+                "id": "n7",
+                "label": "Warehouse processing",
+                "seconds": 5,
+                "role": "store",
+                "undo": null,
+                "requires": [],
+                "retries": 0,
+                "timeout": null
+              }
+            ],
+            "join": "all",
+            "subset": [],
+            "when": [
+              {
+                "decision": "n3",
+                "yes": true
+              },
+              {
+                "decision": "n5",
+                "yes": true
+              }
+            ],
+            "needsState": null,
+            "state": "Packed",
+            "kind": "task",
+            "question": null,
+            "shot": "slow",
+            "lines": {
+              "Beginner": "A picker scans the blue lamp before sealing the parcel to avoid a color mix-up.",
+              "Engineer": "Match the scan to the reserved variant. Write “Packed” to the order record.",
+              "Architect": "Scanning trades packing speed for accuracy.",
+              "Business": "The warehouse owns packing quality."
+            }
+          },
+          {
+            "group": "Order / Execution",
+            "jobs": [
+              {
+                "id": "n8",
+                "label": "Shipping",
+                "seconds": 5,
+                "role": "vehicle",
+                "undo": null,
+                "requires": [],
+                "retries": 0,
+                "timeout": null
+              }
+            ],
+            "join": "all",
+            "subset": [],
+            "when": [
+              {
+                "decision": "n3",
+                "yes": true
+              },
+              {
+                "decision": "n5",
+                "yes": true
+              }
+            ],
+            "needsState": null,
+            "state": "Shipped",
+            "kind": "task",
+            "question": null,
+            "shot": "focus",
+            "lines": {
+              "Beginner": "The carrier scans the parcel so Lee can follow its progress.",
+              "Engineer": "Attach the tracking reference. Write “Shipped” to the order record.",
+              "Architect": "Carrier updates can arrive out of order.",
+              "Business": "Custody passes to the carrier."
+            }
+          },
+          {
+            "group": "Order / Outcome",
+            "jobs": [
+              {
+                "id": "n9",
+                "label": "Delivery",
+                "seconds": 5,
+                "role": "vehicle",
+                "undo": null,
+                "requires": [],
+                "retries": 0,
+                "timeout": null
+              }
+            ],
+            "join": "all",
+            "subset": [],
+            "when": [
+              {
+                "decision": "n3",
+                "yes": true
+              },
+              {
+                "decision": "n5",
+                "yes": true
+              }
+            ],
+            "needsState": null,
+            "state": "Delivered",
+            "kind": "terminal",
+            "question": null,
+            "shot": "overview",
+            "lines": {
+              "Beginner": "Lee receives the lamp. The carrier sends proof so the shop can close the order.",
+              "Engineer": "Record the delivery receipt. Write “Delivered” to the order record.",
+              "Architect": "Late scans must not reopen delivered orders.",
+              "Business": "Support has evidence of delivery."
+            }
+          },
+          {
+            "group": "Order / Outcome",
+            "jobs": [
+              {
+                "id": "n10",
+                "label": "Inventory failure",
+                "seconds": 5,
+                "role": "store",
+                "undo": null,
+                "requires": [],
+                "retries": 0,
+                "timeout": null
+              }
+            ],
+            "join": "all",
+            "subset": [],
+            "when": [
+              {
+                "decision": "n3",
+                "yes": false
+              }
+            ],
+            "needsState": null,
+            "state": "Out of stock",
+            "kind": "terminal",
+            "question": null,
+            "shot": "overview",
+            "lines": {
+              "Beginner": "Someone else got the last lamp. Lee sees a restock option without a card hold.",
+              "Engineer": "Reject before payment. Write “Out of stock” to the order record.",
+              "Architect": "A single stock authority prevents double allocation.",
+              "Business": "Lee avoids an unnecessary charge."
+            }
+          },
+          {
+            "group": "Order / Execution",
+            "jobs": [
+              {
+                "id": "n11",
+                "label": "Payment failure",
+                "seconds": 5,
+                "role": "payment",
+                "undo": null,
+                "requires": [],
+                "retries": 0,
+                "timeout": null
+              }
+            ],
+            "join": "all",
+            "subset": [],
+            "when": [
+              {
+                "decision": "n3",
+                "yes": true
+              },
+              {
+                "decision": "n5",
+                "yes": false
+              }
+            ],
+            "needsState": null,
+            "state": "Cancelled",
+            "kind": "task",
+            "question": null,
+            "shot": "reveal",
+            "lines": {
+              "Beginner": "The bank declines so the shop cancels packing before it starts.",
+              "Engineer": "Block warehouse dispatch. Write “Cancelled” to the order record.",
+              "Architect": "A declined payment differs from a network timeout.",
+              "Business": "No parcel leaves unpaid."
+            }
+          },
+          {
+            "group": "Order / Outcome",
+            "jobs": [
+              {
+                "id": "n12",
+                "label": "Release reservation",
+                "seconds": 5,
+                "role": "service",
+                "undo": "n3",
+                "requires": [],
+                "retries": 0,
+                "timeout": null
+              }
+            ],
+            "join": "all",
+            "subset": [],
+            "when": [
+              {
+                "decision": "n3",
+                "yes": true
+              },
+              {
+                "decision": "n5",
+                "yes": false
+              }
+            ],
+            "needsState": null,
+            "state": "Stock restored",
+            "kind": "terminal",
+            "question": null,
+            "shot": "compare",
+            "lines": {
+              "Beginner": "The shop puts the lamp back on sale so another shopper can order it.",
+              "Engineer": "Release the original hold once. Write “Stock restored” to the order record.",
+              "Architect": "A compensating write needs its own retry policy.",
+              "Business": "Stock returns to sale."
+            }
+          }
+        ],
+        "version": 3,
+        "source": "Local story",
+        "prompt": "Show how an online order for a kettle reaches my flat.",
+        "audience": "Beginner",
+        "choices": []
+      },
+      "graphValid": true,
+      "coverage": 1,
+      "orderedPairs": 1,
+      "narrativeUnique": true,
+      "layoutRisk": false,
+      "unsupportedAssumptions": null,
+      "technicalInaccuracies": null,
+      "authored": true,
+      "latencyMs": 9.87892000000005,
+      "repairs": 0,
+      "attempts": [],
+      "estimatedINR": 0,
+      "tokens": 0
+    },
+    {
+      "id": 15,
+      "method": "A",
+      "prompt": "What happens when two shoppers try to book the last seat?",
+      "error": "Local Story did not produce a validated project",
+      "authored": false,
+      "latencyMs": 0.06833300000005238,
+      "repairs": 0,
+      "attempts": [],
+      "estimatedINR": 0,
+      "tokens": 0
+    },
+    {
+      "id": 25,
+      "method": "A",
+      "prompt": "What happens when a voice assistant hears the wrong city?",
+      "error": "Local Story did not produce a validated project",
+      "authored": false,
+      "latencyMs": 0.022793999999976222,
+      "repairs": 0,
+      "attempts": [],
+      "estimatedINR": 0,
+      "tokens": 0
+    },
+    {
+      "id": 35,
+      "method": "A",
+      "prompt": "How does a bookstore replenish a popular title?",
+      "error": "Local Story did not produce a validated project",
+      "authored": false,
+      "latencyMs": 0.01825799999994615,
+      "repairs": 0,
+      "attempts": [],
+      "estimatedINR": 0,
+      "tokens": 0
+    },
+    {
+      "id": 45,
+      "method": "A",
+      "prompt": "How does a parcel sorter send a box down the right chute?",
+      "error": "Local Story did not produce a validated project",
+      "authored": false,
+      "latencyMs": 0.016124999999988177,
+      "repairs": 0,
+      "attempts": [],
+      "estimatedINR": 0,
+      "tokens": 0
+    },
+    {
+      "id": 6,
+      "method": "A",
+      "prompt": "How does my front door camera alert me to a visitor?",
+      "error": "Local Story did not produce a validated project",
+      "authored": false,
+      "latencyMs": 0.016233999999997195,
+      "repairs": 0,
+      "attempts": [],
+      "estimatedINR": 0,
+      "tokens": 0
+    },
+    {
+      "id": 16,
+      "method": "A",
+      "prompt": "Explain how a service knows a cached price is stale.",
+      "error": "Local Story did not produce a validated project",
+      "authored": false,
+      "latencyMs": 0.0170760000000314,
+      "repairs": 0,
+      "attempts": [],
+      "estimatedINR": 0,
+      "tokens": 0
+    },
+    {
+      "id": 26,
+      "method": "A",
+      "prompt": "How does an AI help triage support tickets without sending replies?",
+      "error": "Local Story did not produce a validated project",
+      "authored": false,
+      "latencyMs": 0.014190999999982523,
+      "repairs": 0,
+      "attempts": [],
+      "estimatedINR": 0,
+      "tokens": 0
+    },
+    {
+      "id": 36,
+      "method": "A",
+      "prompt": "Explain how a publisher pays a translator.",
+      "error": "Local Story did not produce a validated project",
+      "authored": false,
+      "latencyMs": 0.016243999999971948,
+      "repairs": 0,
+      "attempts": [],
+      "estimatedINR": 0,
+      "tokens": 0
+    },
+    {
+      "id": 46,
+      "method": "A",
+      "prompt": "Show what happens when a river sensor sends late events.",
+      "project": {
+        "title": "Counting late events",
+        "objective": "Counting late events. Follow one event through a typical successful case.",
+        "missing": [
+          "Real implementation and timing"
+        ],
+        "assumptions": [
+          "Illustrative example. Names, fields and timings are fictional. No company internals are verified."
+        ],
+        "unsupported": [
+          "No live transactions or measured simulation."
+        ],
+        "object": {
+          "id": "EVE-1042",
+          "name": "Event",
+          "fields": [
+            {
+              "key": "Example",
+              "value": "Counting late events"
+            }
+          ]
+        },
+        "steps": [
+          {
+            "group": "Event / Intake",
+            "jobs": [
+              {
+                "id": "n1",
+                "label": "Event time",
+                "seconds": 5,
+                "role": "service",
+                "undo": null,
+                "requires": [],
+                "retries": 0,
+                "timeout": null
+              }
+            ],
+            "join": "all",
+            "subset": [],
+            "when": [],
+            "needsState": null,
+            "state": "Event time complete",
+            "kind": "task",
+            "question": null,
+            "shot": "establish",
+            "lines": {
+              "Beginner": "Read when the sale happened to avoid using its arrival time.",
+              "Engineer": "Extract the original sale time. Write “Event time complete” to the event record.",
+              "Architect": "Device clock errors can misplace sales.",
+              "Business": "The shop records the actual sale."
+            }
+          },
+          {
+            "group": "Event / Intake",
+            "jobs": [
+              {
+                "id": "n2",
+                "label": "Window lookup",
+                "seconds": 5,
+                "role": "service",
+                "undo": null,
+                "requires": [],
+                "retries": 0,
+                "timeout": null
+              }
+            ],
+            "join": "all",
+            "subset": [],
+            "when": [],
+            "needsState": null,
+            "state": "Window lookup complete",
+            "kind": "decision",
+            "question": "Corrections still open?",
+            "shot": "branch",
+            "lines": {
+              "Beginner": "Find the correct hour for the sale.",
+              "Engineer": "Find the hourly bucket containing that time. Write “Window lookup complete” to the event record.",
+              "Architect": "Longer correction periods require more storage.",
+              "Business": "Finance sets the correction period."
+            }
+          },
+          {
+            "group": "Event / Execution",
+            "jobs": [
+              {
+                "id": "n3",
+                "label": "Update total",
+                "seconds": 5,
+                "role": "service",
+                "undo": null,
+                "requires": [],
+                "retries": 0,
+                "timeout": null
+              }
+            ],
+            "join": "all",
+            "subset": [],
+            "when": [
+              {
+                "decision": "n2",
+                "yes": true
+              }
+            ],
+            "needsState": null,
+            "state": "Update total complete",
+            "kind": "task",
+            "question": null,
+            "shot": "reveal",
+            "lines": {
+              "Beginner": "Revise that hour while corrections are allowed.",
+              "Engineer": "Deduplicate by sale key before updating. Write “Update total complete” to the event record.",
+              "Architect": "Concurrent updates need atomic increments.",
+              "Business": "Analysts receive a revised total."
+            }
+          },
+          {
+            "group": "Event / Outcome",
+            "jobs": [
+              {
+                "id": "n4",
+                "label": "Report",
+                "seconds": 5,
+                "role": "service",
+                "undo": null,
+                "requires": [],
+                "retries": 0,
+                "timeout": null
+              }
+            ],
+            "join": "all",
+            "subset": [],
+            "when": [
+              {
+                "decision": "n2",
+                "yes": true
+              }
+            ],
+            "needsState": null,
+            "state": "Report complete",
+            "kind": "terminal",
+            "question": null,
+            "shot": "overview",
+            "lines": {
+              "Beginner": "Publish the corrected total so reports agree.",
+              "Engineer": "Publish a new revision of the total. Write “Report complete” to the event record.",
+              "Architect": "Readers need a consistent revision of the report.",
+              "Business": "Readers see the amended figure."
+            }
+          },
+          {
+            "group": "Event / Outcome",
+            "jobs": [
+              {
+                "id": "n5",
+                "label": "Reconciliation",
+                "seconds": 5,
+                "role": "service",
+                "undo": null,
+                "requires": [],
+                "retries": 0,
+                "timeout": null
+              }
+            ],
+            "join": "all",
+            "subset": [],
+            "when": [
+              {
+                "decision": "n2",
+                "yes": false
+              }
+            ],
+            "needsState": null,
+            "state": "Filed for review",
+            "kind": "terminal",
+            "question": null,
+            "shot": "overview",
+            "lines": {
+              "Beginner": "The report is locked. Record the missing sale separately so the accounts team can reconcile it.",
+              "Engineer": "Append the late sale to the adjustment ledger. Write “Filed for review” to the event record.",
+              "Architect": "Closed periods protect published totals but require adjustments.",
+              "Business": "Accounts staff resolve the discrepancy."
+            }
+          }
+        ],
+        "version": 3,
+        "source": "Local story",
+        "prompt": "Show what happens when a river sensor sends late events.",
+        "audience": "Beginner",
+        "choices": []
+      },
+      "graphValid": true,
+      "coverage": 1,
+      "orderedPairs": 1,
+      "narrativeUnique": true,
+      "layoutRisk": false,
+      "unsupportedAssumptions": null,
+      "technicalInaccuracies": null,
+      "authored": true,
+      "latencyMs": 0.787918999999988,
+      "repairs": 0,
+      "attempts": [],
+      "estimatedINR": 0,
+      "tokens": 0
+    },
+    {
+      "id": 7,
+      "method": "A",
+      "prompt": "How does a coffee shop give me Wi-Fi after I tick a box?",
+      "error": "Local Story did not produce a validated project",
+      "authored": false,
+      "latencyMs": 0.04663999999996804,
+      "repairs": 0,
+      "attempts": [],
+      "estimatedINR": 0,
+      "tokens": 0
+    },
+    {
+      "id": 17,
+      "method": "A",
+      "prompt": "Why can a slow dependency take down a whole site?",
+      "error": "Local Story did not produce a validated project",
+      "authored": false,
+      "latencyMs": 0.022394000000019787,
+      "repairs": 0,
+      "attempts": [],
+      "estimatedINR": 0,
+      "tokens": 0
+    },
+    {
+      "id": 27,
+      "method": "A",
+      "prompt": "How could a robot pick the right tool from a workbench?",
+      "error": "Local Story did not produce a validated project",
+      "authored": false,
+      "latencyMs": 0.017416999999966265,
+      "repairs": 0,
+      "attempts": [],
+      "estimatedINR": 0,
+      "tokens": 0
+    },
+    {
+      "id": 37,
+      "method": "A",
+      "prompt": "How does a ride booking work when the first driver declines?",
+      "project": {
+        "title": "Finding a ride",
+        "objective": "Finding a ride. Follow one trip through a typical successful case.",
+        "missing": [
+          "Real implementation and timing"
+        ],
+        "assumptions": [
+          "Illustrative example. Names, fields and timings are fictional. No company internals are verified."
+        ],
+        "unsupported": [
+          "No live transactions or measured simulation."
+        ],
+        "object": {
+          "id": "TRI-1042",
+          "name": "Trip",
+          "fields": [
+            {
+              "key": "Example",
+              "value": "Finding a ride"
+            }
+          ]
+        },
+        "steps": [
+          {
+            "group": "Trip / Intake",
+            "jobs": [
+              {
+                "id": "n1",
+                "label": "Pickup location",
+                "seconds": 5,
+                "role": "vehicle",
+                "undo": null,
+                "requires": [],
+                "retries": 0,
+                "timeout": null
+              }
+            ],
+            "join": "all",
+            "subset": [],
+            "when": [],
+            "needsState": null,
+            "state": "Pickup location complete",
+            "kind": "task",
+            "question": null,
+            "shot": "establish",
+            "lines": {
+              "Beginner": "Locate the rider to define the search area.",
+              "Engineer": "Read a pickup coordinate. Write “Pickup location complete” to the trip record.",
+              "Architect": "Precise coordinates improve pickup accuracy but need protection.",
+              "Business": "The rider checks the meeting point."
+            }
+          },
+          {
+            "group": "Trip / Intake",
+            "jobs": [
+              {
+                "id": "n2",
+                "label": "Driver search",
+                "seconds": 5,
+                "role": "vehicle",
+                "undo": null,
+                "requires": [],
+                "retries": 0,
+                "timeout": null
+              }
+            ],
+            "join": "all",
+            "subset": [],
+            "when": [],
+            "needsState": null,
+            "state": "Driver search complete",
+            "kind": "task",
+            "question": null,
+            "shot": "follow",
+            "lines": {
+              "Beginner": "Compare nearby drivers by travel time.",
+              "Engineer": "Rank drivers by estimated travel time. Write “Driver search complete” to the trip record.",
+              "Architect": "A larger search radius increases waiting distance.",
+              "Business": "Dispatch balances travel time and availability."
+            }
+          },
+          {
+            "group": "Trip / Execution",
+            "jobs": [
+              {
+                "id": "n3",
+                "label": "Acceptance",
+                "seconds": 5,
+                "role": "service",
+                "undo": null,
+                "requires": [],
+                "retries": 0,
+                "timeout": null
+              }
+            ],
+            "join": "all",
+            "subset": [],
+            "when": [],
+            "needsState": null,
+            "state": "Acceptance complete",
+            "kind": "decision",
+            "question": "Driver accepted?",
+            "shot": "branch",
+            "lines": {
+              "Beginner": "Ask one driver to accept to prevent duplicate pickups.",
+              "Engineer": "Issue one time-limited offer. Write “Acceptance complete” to the trip record.",
+              "Architect": "Exclusive offers reduce duplicates but slow matching.",
+              "Business": "The driver decides whether to accept."
+            }
+          },
+          {
+            "group": "Trip / Outcome",
+            "jobs": [
+              {
+                "id": "n4",
+                "label": "Ride confirmation",
+                "seconds": 5,
+                "role": "service",
+                "undo": null,
+                "requires": [],
+                "retries": 0,
+                "timeout": null
+              }
+            ],
+            "join": "all",
+            "subset": [],
+            "when": [
+              {
+                "decision": "n3",
+                "yes": true
+              }
+            ],
+            "needsState": null,
+            "state": "Ride confirmation complete",
+            "kind": "terminal",
+            "question": null,
+            "shot": "overview",
+            "lines": {
+              "Beginner": "Share the meeting point so both people can find each other.",
+              "Engineer": "Bind rider and driver to the trip. Write “Ride confirmation complete” to the trip record.",
+              "Architect": "Late changes can invalidate a pickup estimate.",
+              "Business": "Both parties receive a pickup commitment."
+            }
+          },
+          {
+            "group": "Trip / Outcome",
+            "jobs": [
+              {
+                "id": "n5",
+                "label": "Rematch",
+                "seconds": 5,
+                "role": "service",
+                "undo": null,
+                "requires": [],
+                "retries": 0,
+                "timeout": null
+              }
+            ],
+            "join": "all",
+            "subset": [],
+            "when": [
+              {
+                "decision": "n3",
+                "yes": false
+              }
+            ],
+            "needsState": null,
+            "state": "Searching again",
+            "kind": "terminal",
+            "question": null,
+            "shot": "overview",
+            "lines": {
+              "Beginner": "The driver declines. Release the offer before contacting another driver to avoid duplicate bookings.",
+              "Engineer": "Expire the previous offer. Write “Searching again” to the trip record.",
+              "Architect": "Repeated offers can keep a rider waiting.",
+              "Business": "Dispatch owns the delay."
+            }
+          }
+        ],
+        "version": 3,
+        "source": "Local story",
+        "prompt": "How does a ride booking work when the first driver declines?",
+        "audience": "Beginner",
+        "choices": []
+      },
+      "graphValid": true,
+      "coverage": 1,
+      "orderedPairs": 1,
+      "narrativeUnique": true,
+      "layoutRisk": false,
+      "unsupportedAssumptions": null,
+      "technicalInaccuracies": null,
+      "authored": true,
+      "latencyMs": 0.49025999999997794,
+      "repairs": 0,
+      "attempts": [],
+      "estimatedINR": 0,
+      "tokens": 0
+    },
+    {
+      "id": 47,
+      "method": "A",
+      "prompt": "How does a smart meter turn readings into a monthly bill?",
+      "error": "Local Story did not produce a validated project",
+      "authored": false,
+      "latencyMs": 0.045097999999995864,
+      "repairs": 0,
+      "attempts": [],
+      "estimatedINR": 0,
+      "tokens": 0
+    },
+    {
+      "id": 8,
+      "method": "A",
+      "prompt": "Why does my video get blurry on a slow connection?",
+      "error": "Local Story did not produce a validated project",
+      "authored": false,
+      "latencyMs": 0.019350000000031287,
+      "repairs": 0,
+      "attempts": [],
+      "estimatedINR": 0,
+      "tokens": 0
+    },
+    {
+      "id": 18,
+      "method": "A",
+      "prompt": "How does a private dashboard get updates without refreshing?",
+      "error": "Local Story did not produce a validated project",
+      "authored": false,
+      "latencyMs": 0.05284000000000333,
+      "repairs": 0,
+      "attempts": [],
+      "estimatedINR": 0,
+      "tokens": 0
+    },
+    {
+      "id": 28,
+      "method": "A",
+      "prompt": "Show an agent comparing supplier quotes before a person chooses.",
+      "error": "Local Story did not produce a validated project",
+      "authored": false,
+      "latencyMs": 0.018206999999961226,
+      "repairs": 0,
+      "attempts": [],
+      "estimatedINR": 0,
+      "tokens": 0
+    },
+    {
+      "id": 38,
+      "method": "A",
+      "prompt": "How is a new vendor cleared to receive purchase orders?",
+      "error": "Local Story did not produce a validated project",
+      "authored": false,
+      "latencyMs": 0.016144999999994525,
+      "repairs": 0,
+      "attempts": [],
+      "estimatedINR": 0,
+      "tokens": 0
+    },
+    {
+      "id": 48,
+      "method": "A",
+      "prompt": "How does a telescope keep pointing at a moving target?",
+      "error": "Local Story did not produce a validated project",
+      "authored": false,
+      "latencyMs": 0.014761999999961972,
+      "repairs": 0,
+      "attempts": [],
+      "estimatedINR": 0,
+      "tokens": 0
+    },
+    {
+      "id": 9,
+      "method": "A",
+      "prompt": "What happens to my chat message when my friend is asleep?",
+      "error": "Local Story did not produce a validated project",
+      "authored": false,
+      "latencyMs": 0.014251999999999043,
+      "repairs": 0,
+      "attempts": [],
+      "estimatedINR": 0,
+      "tokens": 0
+    },
+    {
+      "id": 19,
+      "method": "A",
+      "prompt": "Show how an API can avoid charging twice when I retry.",
+      "error": "Local Story did not produce a validated project",
+      "authored": false,
+      "latencyMs": 0.015043000000048323,
+      "repairs": 0,
+      "attempts": [],
+      "estimatedINR": 0,
+      "tokens": 0
+    },
+    {
+      "id": 29,
+      "method": "A",
+      "prompt": "How does a photo search find a red bicycle by description?",
+      "error": "Local Story did not produce a validated project",
+      "authored": false,
+      "latencyMs": 0.015624000000002525,
+      "repairs": 0,
+      "attempts": [],
+      "estimatedINR": 0,
+      "tokens": 0
+    },
+    {
+      "id": 39,
+      "method": "A",
+      "prompt": "What happens when a train operator changes a timetable?",
+      "error": "Local Story did not produce a validated project",
+      "authored": false,
+      "latencyMs": 0.014101999999979853,
+      "repairs": 0,
+      "attempts": [],
+      "estimatedINR": 0,
+      "tokens": 0
+    },
+    {
+      "id": 49,
+      "method": "A",
+      "prompt": "How do traffic lights give priority to a tram?",
+      "error": "Local Story did not produce a validated project",
+      "authored": false,
+      "latencyMs": 0.014061999999967156,
+      "repairs": 0,
+      "attempts": [],
+      "estimatedINR": 0,
+      "tokens": 0
+    },
+    {
+      "id": 10,
+      "method": "A",
+      "prompt": "How can a food delivery app tell me dinner is on the way?",
+      "project": {
+        "title": "Dinner at Maya’s door",
+        "objective": "Maya wants a hot dinner. Follow her noodles from menu to doorstep and see why a payment hold can disappear.",
+        "missing": [
+          "Real implementation and timing"
+        ],
+        "assumptions": [
+          "Illustrative example. Names, fields and timings are fictional. No company internals are verified."
+        ],
+        "unsupported": [
+          "No live transactions or measured simulation."
+        ],
+        "object": {
+          "id": "ORD-1042",
+          "name": "Order",
+          "fields": [
+            {
+              "key": "Example",
+              "value": "Noodles for Maya"
+            }
+          ]
+        },
+        "steps": [
+          {
+            "group": "Order / Intake",
+            "jobs": [
+              {
+                "id": "n1",
+                "label": "Restaurant selection",
+                "seconds": 5,
+                "role": "store",
+                "undo": null,
+                "requires": [],
+                "retries": 0,
+                "timeout": null
+              }
+            ],
+            "join": "all",
+            "subset": [],
+            "when": [],
+            "needsState": null,
+            "state": "Menu chosen",
+            "kind": "task",
+            "question": null,
+            "shot": "establish",
+            "lines": {
+              "Beginner": "Maya picks Lantern Kitchen because it delivers to her street.",
+              "Engineer": "Filter menus by delivery zone. Write “Menu chosen” to the order record.",
+              "Architect": "Cached menus can show unavailable items.",
+              "Business": "The restaurant sets its delivery area."
+            }
+          },
+          {
+            "group": "Order / Intake",
+            "jobs": [
+              {
+                "id": "n2",
+                "label": "Order placement",
+                "seconds": 5,
+                "role": "document",
+                "undo": null,
+                "requires": [],
+                "retries": 0,
+                "timeout": null
+              }
+            ],
+            "join": "all",
+            "subset": [],
+            "when": [],
+            "needsState": null,
+            "state": "Order created",
+            "kind": "task",
+            "question": null,
+            "shot": "follow",
+            "lines": {
+              "Beginner": "Maya sends her noodles and address together so the kitchen knows what to make.",
+              "Engineer": "Save the basket under one order key. Write “Order created” to the order record.",
+              "Architect": "A stable key prevents duplicate dinners on retry.",
+              "Business": "The app owns the quoted price."
+            }
+          },
+          {
+            "group": "Order / Execution",
+            "jobs": [
+              {
+                "id": "n3",
+                "label": "Payment authorization",
+                "seconds": 5,
+                "role": "payment",
+                "undo": null,
+                "requires": [],
+                "retries": 0,
+                "timeout": null
+              }
+            ],
+            "join": "all",
+            "subset": [],
+            "when": [],
+            "needsState": null,
+            "state": "Hold checked",
+            "kind": "decision",
+            "question": "Hold accepted?",
+            "shot": "branch",
+            "lines": {
+              "Beginner": "The bank checks whether it can set money aside before the kitchen starts.",
+              "Engineer": "Request a reversible hold. Write “Hold checked” to the order record.",
+              "Architect": "Charging later reduces refunds but requires expiry handling.",
+              "Business": "Finance avoids collecting for an unavailable meal."
+            }
+          },
+          {
+            "group": "Order / Execution",
+            "jobs": [
+              {
+                "id": "n4",
+                "label": "Restaurant confirmation",
+                "seconds": 5,
+                "role": "store",
+                "undo": null,
+                "requires": [],
+                "retries": 0,
+                "timeout": null
+              }
+            ],
+            "join": "all",
+            "subset": [],
+            "when": [
+              {
+                "decision": "n3",
+                "yes": true
+              }
+            ],
+            "needsState": null,
+            "state": "Kitchen replied",
+            "kind": "decision",
+            "question": "Meal accepted?",
+            "shot": "branch",
+            "lines": {
+              "Beginner": "Lantern checks its ingredients before promising dinner.",
+              "Engineer": "Record acceptance against the hold. Write “Kitchen replied” to the order record.",
+              "Architect": "A reply deadline limits stale reservations.",
+              "Business": "The kitchen owns the promise."
+            }
+          },
+          {
+            "group": "Order / Execution",
+            "jobs": [
+              {
+                "id": "n5",
+                "label": "Food preparation",
+                "seconds": 5,
+                "role": "service",
+                "undo": null,
+                "requires": [],
+                "retries": 0,
+                "timeout": null
+              },
+              {
+                "id": "n5b",
+                "label": "Courier assignment",
+                "seconds": 4,
+                "role": "vehicle",
+                "undo": null,
+                "requires": [],
+                "retries": 0,
+                "timeout": null
+              }
+            ],
+            "join": "all",
+            "subset": [],
+            "when": [
+              {
+                "decision": "n3",
+                "yes": true
+              },
+              {
+                "decision": "n4",
+                "yes": true
+              }
+            ],
+            "needsState": null,
+            "state": "Dispatch checked",
+            "kind": "task",
+            "question": null,
+            "shot": "split",
+            "lines": {
+              "Beginner": "The chef starts cooking while dispatch looks for a nearby rider.",
+              "Engineer": "Join the kitchen update and match result. Write “Dispatch checked” to the order record.",
+              "Architect": "Concurrent dispatch saves time but risks wasted food.",
+              "Business": "Dispatch balances wait time against kitchen waste."
+            }
+          },
+          {
+            "group": "Order / Execution",
+            "jobs": [
+              {
+                "id": "n6",
+                "label": "Courier availability",
+                "seconds": 5,
+                "role": "vehicle",
+                "undo": null,
+                "requires": [],
+                "retries": 0,
+                "timeout": null
+              }
+            ],
+            "join": "all",
+            "subset": [],
+            "when": [
+              {
+                "decision": "n3",
+                "yes": true
+              },
+              {
+                "decision": "n4",
+                "yes": true
+              }
+            ],
+            "needsState": null,
+            "state": "Match reviewed",
+            "kind": "decision",
+            "question": "Rider available?",
+            "shot": "branch",
+            "lines": {
+              "Beginner": "A rider must accept the trip before Maya can expect a pickup.",
+              "Engineer": "Verify the assignment token. Write “Match reviewed” to the order record.",
+              "Architect": "A lease prevents two riders claiming the trip.",
+              "Business": "Dispatch checks coverage."
+            }
+          },
+          {
+            "group": "Order / Execution",
+            "jobs": [
+              {
+                "id": "n7",
+                "label": "Pickup",
+                "seconds": 5,
+                "role": "vehicle",
+                "undo": null,
+                "requires": [],
+                "retries": 0,
+                "timeout": null
+              }
+            ],
+            "join": "all",
+            "subset": [],
+            "when": [
+              {
+                "decision": "n3",
+                "yes": true
+              },
+              {
+                "decision": "n4",
+                "yes": true
+              },
+              {
+                "decision": "n6",
+                "yes": true
+              }
+            ],
+            "needsState": null,
+            "state": "Collected",
+            "kind": "task",
+            "question": null,
+            "shot": "slow",
+            "lines": {
+              "Beginner": "Sam, the rider, checks the order number so Maya gets the correct bag.",
+              "Engineer": "Match the pickup code to the order. Write “Collected” to the order record.",
+              "Architect": "Scanning adds friction but reduces swaps.",
+              "Business": "Custody moves to the courier."
+            }
+          },
+          {
+            "group": "Order / Execution",
+            "jobs": [
+              {
+                "id": "n8",
+                "label": "Live tracking",
+                "seconds": 5,
+                "role": "service",
+                "undo": null,
+                "requires": [],
+                "retries": 0,
+                "timeout": null
+              }
+            ],
+            "join": "all",
+            "subset": [],
+            "when": [
+              {
+                "decision": "n3",
+                "yes": true
+              },
+              {
+                "decision": "n4",
+                "yes": true
+              },
+              {
+                "decision": "n6",
+                "yes": true
+              }
+            ],
+            "needsState": null,
+            "state": "On the road",
+            "kind": "async",
+            "question": null,
+            "shot": "focus",
+            "lines": {
+              "Beginner": "Sam sends location updates so Maya can meet the rider outside.",
+              "Engineer": "Apply only newer location samples. Write “On the road” to the order record.",
+              "Architect": "Sparse updates save battery at the cost of accuracy.",
+              "Business": "Maya can plan her handoff."
+            }
+          },
+          {
+            "group": "Order / Execution",
+            "jobs": [
+              {
+                "id": "n9",
+                "label": "Delivery",
+                "seconds": 5,
+                "role": "vehicle",
+                "undo": null,
+                "requires": [],
+                "retries": 0,
+                "timeout": null
+              }
+            ],
+            "join": "all",
+            "subset": [],
+            "when": [
+              {
+                "decision": "n3",
+                "yes": true
+              },
+              {
+                "decision": "n4",
+                "yes": true
+              },
+              {
+                "decision": "n6",
+                "yes": true
+              }
+            ],
+            "needsState": null,
+            "state": "Delivered",
+            "kind": "task",
+            "question": null,
+            "shot": "progress",
+            "lines": {
+              "Beginner": "Maya takes the bag and Sam confirms the handoff so the app can settle payment.",
+              "Engineer": "Persist proof before capture. Write “Delivered” to the order record.",
+              "Architect": "Separate settlement needs reconciliation.",
+              "Business": "The restaurant can now be paid."
+            }
+          },
+          {
+            "group": "Order / Outcome",
+            "jobs": [
+              {
+                "id": "n10",
+                "label": "Notification",
+                "seconds": 5,
+                "role": "message",
+                "undo": null,
+                "requires": [],
+                "retries": 0,
+                "timeout": null
+              }
+            ],
+            "join": "all",
+            "subset": [],
+            "when": [
+              {
+                "decision": "n3",
+                "yes": true
+              },
+              {
+                "decision": "n4",
+                "yes": true
+              },
+              {
+                "decision": "n6",
+                "yes": true
+              }
+            ],
+            "needsState": null,
+            "state": "Receipt sent",
+            "kind": "terminal",
+            "question": null,
+            "shot": "overview",
+            "lines": {
+              "Beginner": "Maya gets a receipt showing that this dinner is complete.",
+              "Engineer": "Send the receipt once per order. Write “Receipt sent” to the order record.",
+              "Architect": "A delayed receipt need not block delivery.",
+              "Business": "Support can reference one receipt."
+            }
+          },
+          {
+            "group": "Order / Outcome",
+            "jobs": [
+              {
+                "id": "n11",
+                "label": "Payment failure",
+                "seconds": 5,
+                "role": "payment",
+                "undo": null,
+                "requires": [],
+                "retries": 0,
+                "timeout": null
+              }
+            ],
+            "join": "all",
+            "subset": [],
+            "when": [
+              {
+                "decision": "n3",
+                "yes": false
+              }
+            ],
+            "needsState": null,
+            "state": "Declined",
+            "kind": "terminal",
+            "question": null,
+            "shot": "overview",
+            "lines": {
+              "Beginner": "The bank declines the hold so the app asks Maya for another card.",
+              "Engineer": "Stop before dispatch. Write “Declined” to the order record.",
+              "Architect": "Early rejection saves kitchen capacity.",
+              "Business": "Maya owes nothing."
+            }
+          },
+          {
+            "group": "Order / Outcome",
+            "jobs": [
+              {
+                "id": "n12",
+                "label": "Restaurant rejection",
+                "seconds": 5,
+                "role": "store",
+                "undo": "n3",
+                "requires": [],
+                "retries": 0,
+                "timeout": null
+              }
+            ],
+            "join": "all",
+            "subset": [],
+            "when": [
+              {
+                "decision": "n3",
+                "yes": true
+              },
+              {
+                "decision": "n4",
+                "yes": false
+              }
+            ],
+            "needsState": null,
+            "state": "Hold released",
+            "kind": "terminal",
+            "question": null,
+            "shot": "compare",
+            "lines": {
+              "Beginner": "The kitchen is out of noodles so the app releases the bank hold.",
+              "Engineer": "Void the original authorization. Write “Hold released” to the order record.",
+              "Architect": "Release may lag behind the response.",
+              "Business": "Maya can choose a different meal."
+            }
+          },
+          {
+            "group": "Order / Outcome",
+            "jobs": [
+              {
+                "id": "n13",
+                "label": "Courier unavailable",
+                "seconds": 5,
+                "role": "vehicle",
+                "undo": "n3",
+                "requires": [],
+                "retries": 0,
+                "timeout": null
+              }
+            ],
+            "join": "all",
+            "subset": [],
+            "when": [
+              {
+                "decision": "n3",
+                "yes": true
+              },
+              {
+                "decision": "n4",
+                "yes": true
+              },
+              {
+                "decision": "n6",
+                "yes": false
+              }
+            ],
+            "needsState": null,
+            "state": "Cancelled",
+            "kind": "terminal",
+            "question": null,
+            "shot": "compare",
+            "lines": {
+              "Beginner": "No rider accepts. Dispatch stops preparation and releases the hold.",
+              "Engineer": "Void the hold and notify the kitchen. Write “Cancelled” to the order record.",
+              "Architect": "Prepared food cannot be rolled back.",
+              "Business": "Operations handles any wasted food."
+            }
+          }
+        ],
+        "version": 3,
+        "source": "Local story",
+        "prompt": "How can a food delivery app tell me dinner is on the way?",
+        "audience": "Beginner",
+        "choices": []
+      },
+      "graphValid": true,
+      "coverage": 1,
+      "orderedPairs": 1,
+      "narrativeUnique": true,
+      "layoutRisk": false,
+      "unsupportedAssumptions": null,
+      "technicalInaccuracies": null,
+      "authored": true,
+      "latencyMs": 1.346983000000023,
+      "repairs": 0,
+      "attempts": [],
+      "estimatedINR": 0,
+      "tokens": 0
+    },
+    {
+      "id": 20,
+      "method": "A",
+      "prompt": "What does a build server do when a test is flaky?",
+      "error": "Local Story did not produce a validated project",
+      "authored": false,
+      "latencyMs": 0.051137000000039734,
+      "repairs": 0,
+      "attempts": [],
+      "estimatedINR": 0,
+      "tokens": 0
+    },
+    {
+      "id": 30,
+      "method": "A",
+      "prompt": "Why does an AI agent stop when a tool keeps failing?",
+      "error": "Local Story did not produce a validated project",
+      "authored": false,
+      "latencyMs": 0.02047099999998636,
+      "repairs": 0,
+      "attempts": [],
+      "estimatedINR": 0,
+      "tokens": 0
+    },
+    {
+      "id": 40,
+      "method": "A",
+      "prompt": "How does an insurance claim reach a loss adjuster?",
+      "error": "Local Story did not produce a validated project",
+      "authored": false,
+      "latencyMs": 0.01614399999999705,
+      "repairs": 0,
+      "attempts": [],
+      "estimatedINR": 0,
+      "tokens": 0
+    },
+    {
+      "id": 50,
+      "method": "A",
+      "prompt": "What happens when a wind turbine reports excessive vibration?",
+      "error": "Local Story did not produce a validated project",
+      "authored": false,
+      "latencyMs": 0.014982000000031803,
+      "repairs": 0,
+      "attempts": [],
+      "estimatedINR": 0,
+      "tokens": 0
+    }
+  ]
+}

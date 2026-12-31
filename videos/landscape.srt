@@ -1,0 +1,39 @@
+1
+00:00:04,800 --> 00:00:09,840
+Maya picks Lantern Kitchen because it delivers to her street.
+
+2
+00:00:09,840 --> 00:00:14,880
+Maya sends her noodles and address together so the kitchen knows what to make.
+
+3
+00:00:14,880 --> 00:00:19,920
+The bank checks whether it can set money aside before the kitchen starts.
+
+4
+00:00:19,920 --> 00:00:24,960
+Lantern checks its ingredients before promising dinner.
+
+5
+00:00:24,960 --> 00:00:30,000
+The chef starts cooking while dispatch looks for a nearby rider.
+
+6
+00:00:30,000 --> 00:00:35,040
+A rider must accept the trip before Maya can expect a pickup.
+
+7
+00:00:35,040 --> 00:00:40,080
+Sam checks the order number at the counter so Maya gets the correct bag.
+
+8
+00:00:40,080 --> 00:00:45,120
+Sam sends location updates so Maya can meet the rider outside.
+
+9
+00:00:45,120 --> 00:00:50,160
+Maya takes the bag and Sam confirms the handoff so the app can settle payment.
+
+10
+00:00:50,160 --> 00:00:55,200
+Maya gets a receipt showing that this dinner is complete.

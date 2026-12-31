@@ -1,0 +1,12 @@
+deterministic all cases 30 23 [ '0.591', '0.882' ] { accepted: 13, graphs: 7, ms: 0.102 }
+deterministic fork 3 3 [ '0.438', '1.000' ] { accepted: 3, graphs: 2, ms: 3.84 }
+deterministic linear 16 9 [ '0.332', '0.769' ] { accepted: 9, graphs: 5, ms: 0.403 }
+deterministic decision 1 1 [ '0.207', '1.000' ] { accepted: 1, graphs: 1, ms: 0.749 }
+deterministic abstain 10 10 [ '0.722', '1.000' ] { accepted: 0, graphs: 0, ms: 0.028 }
+structured all cases 70 70 [ '0.948', '1.000' ] { accepted: 70, graphs: 7, ms: 0.364 }
+structured linear 20 20 [ '0.839', '1.000' ] { accepted: 20, graphs: 2, ms: 1.048 }
+structured all 10 10 [ '0.722', '1.000' ] { accepted: 10, graphs: 1, ms: 0.204 }
+structured any 10 10 [ '0.722', '1.000' ] { accepted: 10, graphs: 1, ms: 0.213 }
+structured subset 10 10 [ '0.722', '1.000' ] { accepted: 10, graphs: 1, ms: 0.278 }
+structured nested 10 10 [ '0.722', '1.000' ] { accepted: 10, graphs: 1, ms: 0.647 }
+structured compensate 10 10 [ '0.722', '1.000' ] { accepted: 10, graphs: 1, ms: 0.414 }

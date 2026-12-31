@@ -1,0 +1,6 @@
+id,category,prompt,model_used,live_status,attempts,repairs,input_tokens,output_tokens,provider_latency_ms,reserved_inr,estimated_provider_inr,local_latency_ms
+1,everyday,Why does my phone still know where I am with mobile data off?,,blocked_preflight,0,0,0,0,,0,0,1.331
+12,architecture,How does a database move to a new server with almost no downtime?,,blocked_preflight,0,0,0,0,,0,0,0.341
+22,agents,Can a chatbot answer from a handbook revised this morning?,,blocked_preflight,0,0,0,0,,0,0,0.052
+32,business,What happens to a holiday request if my boss is away?,,blocked_preflight,0,0,0,0,,0,0,0.154
+41,engineering,How does a greenhouse know when to open its vents?,,blocked_preflight,0,0,0,0,,0,0,0.06

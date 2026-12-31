@@ -1,0 +1,18 @@
+
+> motionstack@1.0.0 test
+> node test.mjs && node audit.mjs && node test-flow.mjs && node test-story.mjs
+
+72 valid generations, 6 expected rejections and regression checks passed in 46 ms
+Connection validation, routing, legacy defaults and topology edits passed
+Audit passed: 126 seek comparisons, generation, editing, conservation, offline planner validation and metering
+load mean incremental ms 0.005
+cache mean incremental ms 0.005
+50 sustained overload checks passed
+Workflow composition, timing, branches, scene edits, references and V2 round trip passed
+Offline provider repair, scene fixture and SQLite reopen passed
+V3 graph, seek, object, migration, edit, subtitle, provider and budget checks passed
+npm notice
+npm notice New major version of npm available! 11.19.1 -> 12.2.3
+npm notice Changelog: https://github.com/npm/cli/releases/tag/v12.2.3
+npm notice To update run: npm install -g npm@12.2.3
+npm notice

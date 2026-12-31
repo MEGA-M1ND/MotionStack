@@ -1,0 +1,534 @@
+{
+  "hash": "7af11279289e30bd0e235b702434adc3fb05e74ea542cdf871d1b63e013277b6",
+  "price": null,
+  "limits": {
+    "budget": 1000,
+    "requests": 100,
+    "retries": 1,
+    "tokens": 8000,
+    "timeout": 60000,
+    "concurrency": 1
+  },
+  "summary": {
+    "A": {
+      "evaluated": 10,
+      "accepted": 2,
+      "firstAttempt": 2,
+      "repaired": 0,
+      "meanCoverage": 1,
+      "orderedPairs": 0.8333333333333333,
+      "uniqueNarration": 1,
+      "layoutRisk": 0,
+      "meanMs": 1.0678640000000001,
+      "estimatedINR": 0,
+      "tokens": 0,
+      "perAttemptINR": null,
+      "perAcceptedINR": 0
+    }
+  },
+  "totals": null,
+  "rows": [
+    {
+      "id": 31,
+      "method": "A",
+      "prompt": "How does a disputed invoice get resolved before payment?",
+      "project": {
+        "title": "Paying a supplier",
+        "objective": "Paying a supplier. Follow one invoice through a typical successful case.",
+        "missing": [
+          "Real implementation and timing"
+        ],
+        "assumptions": [
+          "Illustrative example. Names, fields and timings are fictional. No company internals are verified."
+        ],
+        "unsupported": [
+          "No live transactions or measured simulation."
+        ],
+        "object": {
+          "id": "INV-1042",
+          "name": "Invoice",
+          "fields": [
+            {
+              "key": "Example",
+              "value": "Paying a supplier"
+            }
+          ]
+        },
+        "steps": [
+          {
+            "group": "Invoice / Intake",
+            "jobs": [
+              {
+                "id": "n1",
+                "label": "Invoice intake",
+                "seconds": 5,
+                "role": "document",
+                "undo": null,
+                "requires": [],
+                "retries": 0,
+                "timeout": null
+              }
+            ],
+            "join": "all",
+            "subset": [],
+            "when": [],
+            "needsState": null,
+            "state": "Invoice intake complete",
+            "kind": "task",
+            "question": null,
+            "shot": "establish",
+            "lines": {
+              "Beginner": "Read the supplier and total to identify the bill.",
+              "Engineer": "Index the bill by supplier and invoice number. Write “Invoice intake complete” to the invoice record.",
+              "Architect": "Duplicate detection may flag legitimate recurring bills.",
+              "Business": "Accounts staff register the liability."
+            }
+          },
+          {
+            "group": "Invoice / Intake",
+            "jobs": [
+              {
+                "id": "n2",
+                "label": "Purchase match",
+                "seconds": 5,
+                "role": "service",
+                "undo": null,
+                "requires": [],
+                "retries": 0,
+                "timeout": null
+              }
+            ],
+            "join": "all",
+            "subset": [],
+            "when": [],
+            "needsState": null,
+            "state": "Purchase match complete",
+            "kind": "task",
+            "question": null,
+            "shot": "follow",
+            "lines": {
+              "Beginner": "Compare the bill with goods received to catch errors.",
+              "Engineer": "Match each billed quantity to a received quantity. Write “Purchase match complete” to the invoice record.",
+              "Architect": "Partial deliveries need item-level reconciliation.",
+              "Business": "Purchasing verifies the delivery."
+            }
+          },
+          {
+            "group": "Invoice / Execution",
+            "jobs": [
+              {
+                "id": "n3",
+                "label": "Manager approval",
+                "seconds": 5,
+                "role": "person",
+                "undo": null,
+                "requires": [],
+                "retries": 0,
+                "timeout": null
+              }
+            ],
+            "join": "all",
+            "subset": [],
+            "when": [],
+            "needsState": null,
+            "state": "Manager approval complete",
+            "kind": "approval",
+            "question": "Expense approved?",
+            "shot": "branch",
+            "lines": {
+              "Beginner": "Ask the budget owner to confirm the expense.",
+              "Engineer": "Bind approval to this invoice version. Write “Manager approval complete” to the invoice record.",
+              "Architect": "Separate approval reduces fraud risk but adds waiting time.",
+              "Business": "The budget owner authorizes spending."
+            }
+          },
+          {
+            "group": "Invoice / Outcome",
+            "jobs": [
+              {
+                "id": "n4",
+                "label": "Payment",
+                "seconds": 5,
+                "role": "payment",
+                "undo": null,
+                "requires": [],
+                "retries": 0,
+                "timeout": null
+              }
+            ],
+            "join": "all",
+            "subset": [],
+            "when": [
+              {
+                "decision": "n3",
+                "yes": true
+              }
+            ],
+            "needsState": null,
+            "state": "Payment complete",
+            "kind": "terminal",
+            "question": null,
+            "shot": "overview",
+            "lines": {
+              "Beginner": "Send funds once to avoid paying twice.",
+              "Engineer": "Send one transfer per approved bill. Write “Payment complete” to the invoice record.",
+              "Architect": "Repeating a transfer without checking status can double payment.",
+              "Business": "Treasury settles the bill."
+            }
+          },
+          {
+            "group": "Invoice / Outcome",
+            "jobs": [
+              {
+                "id": "n5",
+                "label": "Invoice dispute",
+                "seconds": 5,
+                "role": "document",
+                "undo": null,
+                "requires": [],
+                "retries": 0,
+                "timeout": null
+              }
+            ],
+            "join": "all",
+            "subset": [],
+            "when": [
+              {
+                "decision": "n3",
+                "yes": false
+              }
+            ],
+            "needsState": null,
+            "state": "Payment on hold",
+            "kind": "terminal",
+            "question": null,
+            "shot": "overview",
+            "lines": {
+              "Beginner": "The budget owner flags an unexpected charge. Accounts staff ask the supplier to correct the invoice before payment.",
+              "Engineer": "Store the dispute against the invoice. Write “Payment on hold” to the invoice record.",
+              "Architect": "Manual reconciliation costs time but protects cash.",
+              "Business": "The supplier can correct the charge."
+            }
+          }
+        ],
+        "version": 3,
+        "source": "Local story",
+        "prompt": "How does a disputed invoice get resolved before payment?",
+        "audience": "Beginner",
+        "choices": []
+      },
+      "graphValid": true,
+      "coverage": 1,
+      "orderedPairs": 0.6666666666666666,
+      "narrativeUnique": true,
+      "layoutRisk": false,
+      "unsupportedAssumptions": null,
+      "technicalInaccuracies": null,
+      "authored": true,
+      "latencyMs": 9.128529,
+      "repairs": 0,
+      "attempts": [],
+      "estimatedINR": 0,
+      "tokens": 0
+    },
+    {
+      "id": 32,
+      "method": "A",
+      "prompt": "What happens to a holiday request if my boss is away?",
+      "error": "Local Story did not produce a validated project",
+      "authored": false,
+      "latencyMs": 0.40466099999999017,
+      "repairs": 0,
+      "attempts": [],
+      "estimatedINR": 0,
+      "tokens": 0
+    },
+    {
+      "id": 33,
+      "method": "A",
+      "prompt": "How do event organizers refund cancelled workshops?",
+      "error": "Local Story did not produce a validated project",
+      "authored": false,
+      "latencyMs": 0.13538400000000195,
+      "repairs": 0,
+      "attempts": [],
+      "estimatedINR": 0,
+      "tokens": 0
+    },
+    {
+      "id": 34,
+      "method": "A",
+      "prompt": "Walk me through a damaged rental car return.",
+      "error": "Local Story did not produce a validated project",
+      "authored": false,
+      "latencyMs": 0.02158300000000679,
+      "repairs": 0,
+      "attempts": [],
+      "estimatedINR": 0,
+      "tokens": 0
+    },
+    {
+      "id": 35,
+      "method": "A",
+      "prompt": "How does a bookstore replenish a popular title?",
+      "error": "Local Story did not produce a validated project",
+      "authored": false,
+      "latencyMs": 0.014132000000003586,
+      "repairs": 0,
+      "attempts": [],
+      "estimatedINR": 0,
+      "tokens": 0
+    },
+    {
+      "id": 36,
+      "method": "A",
+      "prompt": "Explain how a publisher pays a translator.",
+      "error": "Local Story did not produce a validated project",
+      "authored": false,
+      "latencyMs": 0.011597999999992226,
+      "repairs": 0,
+      "attempts": [],
+      "estimatedINR": 0,
+      "tokens": 0
+    },
+    {
+      "id": 37,
+      "method": "A",
+      "prompt": "How does a ride booking work when the first driver declines?",
+      "project": {
+        "title": "Finding a ride",
+        "objective": "Finding a ride. Follow one trip through a typical successful case.",
+        "missing": [
+          "Real implementation and timing"
+        ],
+        "assumptions": [
+          "Illustrative example. Names, fields and timings are fictional. No company internals are verified."
+        ],
+        "unsupported": [
+          "No live transactions or measured simulation."
+        ],
+        "object": {
+          "id": "TRI-1042",
+          "name": "Trip",
+          "fields": [
+            {
+              "key": "Example",
+              "value": "Finding a ride"
+            }
+          ]
+        },
+        "steps": [
+          {
+            "group": "Trip / Intake",
+            "jobs": [
+              {
+                "id": "n1",
+                "label": "Pickup location",
+                "seconds": 5,
+                "role": "vehicle",
+                "undo": null,
+                "requires": [],
+                "retries": 0,
+                "timeout": null
+              }
+            ],
+            "join": "all",
+            "subset": [],
+            "when": [],
+            "needsState": null,
+            "state": "Pickup location complete",
+            "kind": "task",
+            "question": null,
+            "shot": "establish",
+            "lines": {
+              "Beginner": "Locate the rider to define the search area.",
+              "Engineer": "Read a pickup coordinate. Write “Pickup location complete” to the trip record.",
+              "Architect": "Precise coordinates improve pickup accuracy but need protection.",
+              "Business": "The rider checks the meeting point."
+            }
+          },
+          {
+            "group": "Trip / Intake",
+            "jobs": [
+              {
+                "id": "n2",
+                "label": "Driver search",
+                "seconds": 5,
+                "role": "vehicle",
+                "undo": null,
+                "requires": [],
+                "retries": 0,
+                "timeout": null
+              }
+            ],
+            "join": "all",
+            "subset": [],
+            "when": [],
+            "needsState": null,
+            "state": "Driver search complete",
+            "kind": "task",
+            "question": null,
+            "shot": "follow",
+            "lines": {
+              "Beginner": "Compare nearby drivers by travel time.",
+              "Engineer": "Rank drivers by estimated travel time. Write “Driver search complete” to the trip record.",
+              "Architect": "A larger search radius increases waiting distance.",
+              "Business": "Dispatch balances travel time and availability."
+            }
+          },
+          {
+            "group": "Trip / Execution",
+            "jobs": [
+              {
+                "id": "n3",
+                "label": "Acceptance",
+                "seconds": 5,
+                "role": "service",
+                "undo": null,
+                "requires": [],
+                "retries": 0,
+                "timeout": null
+              }
+            ],
+            "join": "all",
+            "subset": [],
+            "when": [],
+            "needsState": null,
+            "state": "Acceptance complete",
+            "kind": "decision",
+            "question": "Driver accepted?",
+            "shot": "branch",
+            "lines": {
+              "Beginner": "Ask one driver to accept to prevent duplicate pickups.",
+              "Engineer": "Issue one time-limited offer. Write “Acceptance complete” to the trip record.",
+              "Architect": "Exclusive offers reduce duplicates but slow matching.",
+              "Business": "The driver decides whether to accept."
+            }
+          },
+          {
+            "group": "Trip / Outcome",
+            "jobs": [
+              {
+                "id": "n4",
+                "label": "Ride confirmation",
+                "seconds": 5,
+                "role": "service",
+                "undo": null,
+                "requires": [],
+                "retries": 0,
+                "timeout": null
+              }
+            ],
+            "join": "all",
+            "subset": [],
+            "when": [
+              {
+                "decision": "n3",
+                "yes": true
+              }
+            ],
+            "needsState": null,
+            "state": "Ride confirmation complete",
+            "kind": "terminal",
+            "question": null,
+            "shot": "overview",
+            "lines": {
+              "Beginner": "Share the meeting point so both people can find each other.",
+              "Engineer": "Bind rider and driver to the trip. Write “Ride confirmation complete” to the trip record.",
+              "Architect": "Late changes can invalidate a pickup estimate.",
+              "Business": "Both parties receive a pickup commitment."
+            }
+          },
+          {
+            "group": "Trip / Outcome",
+            "jobs": [
+              {
+                "id": "n5",
+                "label": "Rematch",
+                "seconds": 5,
+                "role": "service",
+                "undo": null,
+                "requires": [],
+                "retries": 0,
+                "timeout": null
+              }
+            ],
+            "join": "all",
+            "subset": [],
+            "when": [
+              {
+                "decision": "n3",
+                "yes": false
+              }
+            ],
+            "needsState": null,
+            "state": "Searching again",
+            "kind": "terminal",
+            "question": null,
+            "shot": "overview",
+            "lines": {
+              "Beginner": "The driver declines. Release the offer before contacting another driver to avoid duplicate bookings.",
+              "Engineer": "Expire the previous offer. Write “Searching again” to the trip record.",
+              "Architect": "Repeated offers can keep a rider waiting.",
+              "Business": "Dispatch owns the delay."
+            }
+          }
+        ],
+        "version": 3,
+        "source": "Local story",
+        "prompt": "How does a ride booking work when the first driver declines?",
+        "audience": "Beginner",
+        "choices": []
+      },
+      "graphValid": true,
+      "coverage": 1,
+      "orderedPairs": 1,
+      "narrativeUnique": true,
+      "layoutRisk": false,
+      "unsupportedAssumptions": null,
+      "technicalInaccuracies": null,
+      "authored": true,
+      "latencyMs": 0.8596170000000001,
+      "repairs": 0,
+      "attempts": [],
+      "estimatedINR": 0,
+      "tokens": 0
+    },
+    {
+      "id": 38,
+      "method": "A",
+      "prompt": "How is a new vendor cleared to receive purchase orders?",
+      "error": "Local Story did not produce a validated project",
+      "authored": false,
+      "latencyMs": 0.025578999999993357,
+      "repairs": 0,
+      "attempts": [],
+      "estimatedINR": 0,
+      "tokens": 0
+    },
+    {
+      "id": 39,
+      "method": "A",
+      "prompt": "What happens when a train operator changes a timetable?",
+      "error": "Local Story did not produce a validated project",
+      "authored": false,
+      "latencyMs": 0.017576000000005365,
+      "repairs": 0,
+      "attempts": [],
+      "estimatedINR": 0,
+      "tokens": 0
+    },
+    {
+      "id": 40,
+      "method": "A",
+      "prompt": "How does an insurance claim reach a loss adjuster?",
+      "error": "Local Story did not produce a validated project",
+      "authored": false,
+      "latencyMs": 0.05998100000000761,
+      "repairs": 0,
+      "attempts": [],
+      "estimatedINR": 0,
+      "tokens": 0
+    }
+  ]
+}

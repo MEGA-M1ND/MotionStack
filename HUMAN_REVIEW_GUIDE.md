@@ -1,0 +1,15 @@
+# Human review protocol
+
+No external reviewer took part in this sprint. No human scores, watch-through rates or purchase intentions have been collected.
+
+1. A facilitator starts the app, opens /review and loads the intended benchmark result JSON files together. The [PowerShell guide](LIVE_AI_EVALUATION_GUIDE.md) includes startup and export commands. Opening /review without a file starts a randomized demonstration set with optional silent video previews. Keep demonstration scores separate from the benchmark.
+2. Only validated projects can play. The workspace skips failures. Include the failure denominators from the machine report when interpreting reviewer scores. For paired comparisons use only prompts with comparable outputs and also report the excluded count. Avoid repeating the same output via overlapping report files.
+3. Have a facilitator handle file selection before the reviewer sees the page. The input clears and order is shuffled. The UI hides the method until submission, but project style and familiarity can reveal it. Source files and browser developer tools are not blinded. This is presentation masking, not a secure experimental barrier.
+4. Read the original question. Watch the default route, pause, scrub and inspect the alternatives. Compare the assumptions and explanation with the stated question. Use the same screen size and review time across methods. A preview movie, if present, follows the original default route even after interactive choices.
+5. Score the eight criteria separately. Use 1 for unusable, 2 for substantial problems, 3 for usable after work, 4 for minor changes and 5 for ready for this task. Technical accuracy concerns factual correctness. Completeness includes the requested exceptions. Clarity concerns the explanation. Visual quality concerns composition. Readability covers text and pace. Animation quality concerns transitions and movement. Storytelling covers continuity. Professional usefulness concerns actual reuse.
+6. Answer the watch-through, presentation, publication, editing-effort and willingness-to-pay questions. Note a timestamp, missed requirement or incorrect assumption. Avoid sensitive information. Submit before navigating. Unsaved inputs are discarded on navigation.
+7. The submitted form locks and reveals A (local), B (first AI response) or C (validated AI). Scores live only in this tab's memory. Export JSON and CSV before leaving, reloading or replacing the set. Use a fresh session for each reviewer. CSV neutralizes leading spreadsheet formulas. JSON preserves original feedback. Coordinate consent and private retention with the facilitator.
+
+Use separate sessions for first-time participants. Do not reveal competing results or use the same participant twice as independent evidence. An identical first and final AI result is a paired observation. Report counts, disagreements, medians and comments rather than treating repeated outputs as independent votes.
+
+[Desktop screen](screenshots/v31-review.png) · [Mobile screen](screenshots/v31-review-mobile.png)

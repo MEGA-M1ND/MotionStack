@@ -1,0 +1,4 @@
+JSON 5372
+SVG 20822
+PNG 349988
+V2 browser checks passed

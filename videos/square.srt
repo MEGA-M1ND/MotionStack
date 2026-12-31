@@ -1,0 +1,35 @@
+1
+00:00:04,320 --> 00:00:09,360
+Lee chooses the blue lamp so the shop knows which color to check.
+
+2
+00:00:09,360 --> 00:00:14,400
+The cart records one lamp and its price. The lamp is still available to others.
+
+3
+00:00:14,400 --> 00:00:19,440
+The shop tries to set one lamp aside so another shopper cannot buy it.
+
+4
+00:00:19,440 --> 00:00:24,480
+The bank checks Lee’s card while the shop verifies the delivery address.
+
+5
+00:00:24,480 --> 00:00:29,520
+With a valid address, the shop checks whether the bank approved the amount.
+
+6
+00:00:29,520 --> 00:00:34,560
+The shop confirms the sale because both stock and payment are available.
+
+7
+00:00:34,560 --> 00:00:39,600
+A picker scans the blue lamp before sealing the parcel to avoid a color mix-up.
+
+8
+00:00:39,600 --> 00:00:44,640
+The carrier scans the parcel so Lee can follow its progress.
+
+9
+00:00:44,640 --> 00:00:49,680
+Lee receives the lamp. The carrier sends proof so the shop can close the order.

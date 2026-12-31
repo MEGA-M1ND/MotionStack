@@ -1,0 +1,196 @@
+.storylinks,
+.paths,
+.transport {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+.storylinks {
+  margin: 16px auto 8px;
+  justify-content: center;
+  font-size: 13px;
+}
+.storylinks button {
+  color: var(--blue);
+  background: var(--wash);
+}
+.cinema header {
+  padding: 0 2%;
+  height: 64px;
+}
+.story-workspace {
+  display: grid;
+  grid-template-columns: 214px minmax(0, 1fr) 286px;
+  gap: 16px;
+  max-width: 1860px;
+  margin: auto;
+  padding: 18px;
+}
+.story-workspace section {
+  background: var(--paper);
+  padding: 16px;
+  border: 1px solid var(--line);
+  border-radius: 17px;
+  align-self: start;
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+.cinema .chapters {
+  max-height: calc(100vh - 100px);
+  overflow: auto;
+}
+.chapters b {
+  display: block;
+  margin: 8px;
+}
+.chapters button,
+.properties button {
+  white-space: normal;
+  text-align: left;
+  margin: 6px 0;
+}
+.chapters button {
+  width: 100%;
+  font-size: 13px;
+  padding: 11px 8px;
+}
+.chapters small {
+  display: block;
+  margin-top: 4px;
+  color: var(--soft);
+}
+.screen canvas {
+  display: block;
+  width: 100%;
+  max-height: 65vh;
+  object-fit: contain;
+  background: #101935;
+  border-radius: 14px;
+  margin: 12px 0;
+}
+.transport {
+  flex-wrap: nowrap;
+  margin-bottom: 12px;
+}
+.transport input {
+  flex: 1;
+  min-width: 20px;
+}
+.cinema select,
+.properties input:not([type="checkbox"]),
+.properties textarea {
+  padding: 9px;
+  border: 1px solid var(--line);
+  border-radius: 9px;
+  background: var(--paper);
+  color: var(--ink);
+  font-size: 14px;
+}
+.properties input:not([type="checkbox"]),
+.properties textarea,
+.properties select {
+  width: 100%;
+}
+.properties textarea {
+  height: 132px;
+  line-height: 1.5;
+  resize: vertical;
+}
+.properties label {
+  flex-wrap: wrap;
+  justify-content: start;
+  margin: 13px 0;
+  gap: 6px;
+}
+.cinema label,
+.cinema summary {
+  font-size: 13px;
+}
+.cinema summary {
+  cursor: pointer;
+  margin-top: 16px;
+  color: var(--soft);
+}
+.cinema p {
+  line-height: 1.55;
+}
+.paths {
+  border-top: 1px solid var(--line);
+  padding-top: 12px;
+  gap: 14px;
+}
+.paths select {
+  padding: 6px;
+}
+@media (max-width: 1150px) {
+  .story-workspace {
+    grid-template-columns: minmax(0, 1fr) 270px;
+  }
+  .cinema .chapters {
+    grid-column: 1/-1;
+    display: flex;
+    overflow: auto;
+    padding: 6px;
+    align-items: center;
+  }
+  .chapters button {
+    min-width: 165px;
+    margin: 0;
+  }
+  .chapters b {
+    display: none;
+  }
+}
+@media (max-width: 810px) {
+  .story-workspace {
+    display: flex;
+    flex-direction: column;
+    padding: 8px;
+    gap: 8px;
+  }
+  .story-workspace section {
+    width: 100%;
+    padding: 10px;
+  }
+  .cinema header strong,
+  .cinema header small {
+    display: none;
+  }
+  .screen .between {
+    flex-wrap: wrap;
+    gap: 8px;
+  }
+  .transport {
+    gap: 3px;
+  }
+  .storylinks {
+    gap: 3px;
+  }
+  .storylinks b {
+    display: none;
+  }
+  .storylinks button {
+    font-size: 12px;
+    padding: 6px;
+  }
+}
+.storylinks b,
+.cinema b {
+  width: auto;
+  height: auto;
+  background: none;
+  border-radius: 0;
+}
+.chapters button > small {
+  flex: none;
+}
+.cinema .invalid {
+  outline: 2px solid #d84040;
+}
+.cinema .graph {
+  font: 12px monospace;
+  height: 280px;
+  white-space: pre;
+  overflow: auto;
+}

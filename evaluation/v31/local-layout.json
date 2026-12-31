@@ -1,0 +1,194 @@
+[
+  {
+    "i": 0,
+    "id": 11,
+    "method": "A",
+    "aspect": "landscape",
+    "frames": 4,
+    "issues": []
+  },
+  {
+    "i": 1,
+    "id": 21,
+    "method": "A",
+    "aspect": "landscape",
+    "frames": 9,
+    "issues": []
+  },
+  {
+    "i": 2,
+    "id": 31,
+    "method": "A",
+    "aspect": "landscape",
+    "frames": 4,
+    "issues": []
+  },
+  {
+    "i": 3,
+    "id": 24,
+    "method": "A",
+    "aspect": "landscape",
+    "frames": 4,
+    "issues": []
+  },
+  {
+    "i": 4,
+    "id": 5,
+    "method": "A",
+    "aspect": "landscape",
+    "frames": 9,
+    "issues": []
+  },
+  {
+    "i": 5,
+    "id": 46,
+    "method": "A",
+    "aspect": "landscape",
+    "frames": 4,
+    "issues": []
+  },
+  {
+    "i": 6,
+    "id": 37,
+    "method": "A",
+    "aspect": "landscape",
+    "frames": 4,
+    "issues": []
+  },
+  {
+    "i": 7,
+    "id": 10,
+    "method": "A",
+    "aspect": "landscape",
+    "frames": 10,
+    "issues": []
+  },
+  {
+    "i": 0,
+    "id": 11,
+    "method": "A",
+    "aspect": "portrait",
+    "frames": 4,
+    "issues": []
+  },
+  {
+    "i": 1,
+    "id": 21,
+    "method": "A",
+    "aspect": "portrait",
+    "frames": 9,
+    "issues": []
+  },
+  {
+    "i": 2,
+    "id": 31,
+    "method": "A",
+    "aspect": "portrait",
+    "frames": 4,
+    "issues": []
+  },
+  {
+    "i": 3,
+    "id": 24,
+    "method": "A",
+    "aspect": "portrait",
+    "frames": 4,
+    "issues": []
+  },
+  {
+    "i": 4,
+    "id": 5,
+    "method": "A",
+    "aspect": "portrait",
+    "frames": 9,
+    "issues": []
+  },
+  {
+    "i": 5,
+    "id": 46,
+    "method": "A",
+    "aspect": "portrait",
+    "frames": 4,
+    "issues": []
+  },
+  {
+    "i": 6,
+    "id": 37,
+    "method": "A",
+    "aspect": "portrait",
+    "frames": 4,
+    "issues": []
+  },
+  {
+    "i": 7,
+    "id": 10,
+    "method": "A",
+    "aspect": "portrait",
+    "frames": 10,
+    "issues": []
+  },
+  {
+    "i": 0,
+    "id": 11,
+    "method": "A",
+    "aspect": "square",
+    "frames": 4,
+    "issues": []
+  },
+  {
+    "i": 1,
+    "id": 21,
+    "method": "A",
+    "aspect": "square",
+    "frames": 9,
+    "issues": []
+  },
+  {
+    "i": 2,
+    "id": 31,
+    "method": "A",
+    "aspect": "square",
+    "frames": 4,
+    "issues": []
+  },
+  {
+    "i": 3,
+    "id": 24,
+    "method": "A",
+    "aspect": "square",
+    "frames": 4,
+    "issues": []
+  },
+  {
+    "i": 4,
+    "id": 5,
+    "method": "A",
+    "aspect": "square",
+    "frames": 9,
+    "issues": []
+  },
+  {
+    "i": 5,
+    "id": 46,
+    "method": "A",
+    "aspect": "square",
+    "frames": 4,
+    "issues": []
+  },
+  {
+    "i": 6,
+    "id": 37,
+    "method": "A",
+    "aspect": "square",
+    "frames": 4,
+    "issues": []
+  },
+  {
+    "i": 7,
+    "id": 10,
+    "method": "A",
+    "aspect": "square",
+    "frames": 10,
+    "issues": []
+  }
+]

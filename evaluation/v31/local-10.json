@@ -1,0 +1,569 @@
+{
+  "hash": "7af11279289e30bd0e235b702434adc3fb05e74ea542cdf871d1b63e013277b6",
+  "price": null,
+  "limits": {
+    "budget": 1000,
+    "requests": 100,
+    "retries": 1,
+    "tokens": 8000,
+    "timeout": 60000,
+    "concurrency": 1
+  },
+  "summary": {
+    "A": {
+      "evaluated": 1,
+      "accepted": 1,
+      "firstAttempt": 1,
+      "repaired": 0,
+      "meanCoverage": 1,
+      "orderedPairs": 1,
+      "uniqueNarration": 1,
+      "layoutRisk": 0,
+      "meanMs": 9.408782000000002,
+      "estimatedINR": 0,
+      "tokens": 0,
+      "perAttemptINR": null,
+      "perAcceptedINR": 0
+    }
+  },
+  "totals": null,
+  "rows": [
+    {
+      "id": 10,
+      "method": "A",
+      "prompt": "How can a food delivery app tell me dinner is on the way?",
+      "project": {
+        "title": "Dinner at Maya’s door",
+        "objective": "Maya wants a hot dinner. Follow her noodles from menu to doorstep and see why a payment hold can disappear.",
+        "missing": [
+          "Real implementation and timing"
+        ],
+        "assumptions": [
+          "Illustrative example. Names, fields and timings are fictional. No company internals are verified."
+        ],
+        "unsupported": [
+          "No live transactions or measured simulation."
+        ],
+        "object": {
+          "id": "ORD-1042",
+          "name": "Order",
+          "fields": [
+            {
+              "key": "Example",
+              "value": "Noodles for Maya"
+            }
+          ]
+        },
+        "steps": [
+          {
+            "group": "Order / Intake",
+            "jobs": [
+              {
+                "id": "n1",
+                "label": "Restaurant selection",
+                "seconds": 5,
+                "role": "store",
+                "undo": null,
+                "requires": [],
+                "retries": 0,
+                "timeout": null
+              }
+            ],
+            "join": "all",
+            "subset": [],
+            "when": [],
+            "needsState": null,
+            "state": "Menu chosen",
+            "kind": "task",
+            "question": null,
+            "shot": "establish",
+            "lines": {
+              "Beginner": "Maya picks Lantern Kitchen because it delivers to her street.",
+              "Engineer": "Filter menus by delivery zone. Write “Menu chosen” to the order record.",
+              "Architect": "Cached menus can show unavailable items.",
+              "Business": "The restaurant sets its delivery area."
+            }
+          },
+          {
+            "group": "Order / Intake",
+            "jobs": [
+              {
+                "id": "n2",
+                "label": "Order placement",
+                "seconds": 5,
+                "role": "document",
+                "undo": null,
+                "requires": [],
+                "retries": 0,
+                "timeout": null
+              }
+            ],
+            "join": "all",
+            "subset": [],
+            "when": [],
+            "needsState": null,
+            "state": "Order created",
+            "kind": "task",
+            "question": null,
+            "shot": "follow",
+            "lines": {
+              "Beginner": "Maya sends her noodles and address together so the kitchen knows what to make.",
+              "Engineer": "Save the basket under one order key. Write “Order created” to the order record.",
+              "Architect": "A stable key prevents duplicate dinners on retry.",
+              "Business": "The app owns the quoted price."
+            }
+          },
+          {
+            "group": "Order / Execution",
+            "jobs": [
+              {
+                "id": "n3",
+                "label": "Payment authorization",
+                "seconds": 5,
+                "role": "payment",
+                "undo": null,
+                "requires": [],
+                "retries": 0,
+                "timeout": null
+              }
+            ],
+            "join": "all",
+            "subset": [],
+            "when": [],
+            "needsState": null,
+            "state": "Hold checked",
+            "kind": "decision",
+            "question": "Hold accepted?",
+            "shot": "branch",
+            "lines": {
+              "Beginner": "The bank checks whether it can set money aside before the kitchen starts.",
+              "Engineer": "Request a reversible hold. Write “Hold checked” to the order record.",
+              "Architect": "Charging later reduces refunds but requires expiry handling.",
+              "Business": "Finance avoids collecting for an unavailable meal."
+            }
+          },
+          {
+            "group": "Order / Execution",
+            "jobs": [
+              {
+                "id": "n4",
+                "label": "Restaurant confirmation",
+                "seconds": 5,
+                "role": "store",
+                "undo": null,
+                "requires": [],
+                "retries": 0,
+                "timeout": null
+              }
+            ],
+            "join": "all",
+            "subset": [],
+            "when": [
+              {
+                "decision": "n3",
+                "yes": true
+              }
+            ],
+            "needsState": null,
+            "state": "Kitchen replied",
+            "kind": "decision",
+            "question": "Meal accepted?",
+            "shot": "branch",
+            "lines": {
+              "Beginner": "Lantern checks its ingredients before promising dinner.",
+              "Engineer": "Record acceptance against the hold. Write “Kitchen replied” to the order record.",
+              "Architect": "A reply deadline limits stale reservations.",
+              "Business": "The kitchen owns the promise."
+            }
+          },
+          {
+            "group": "Order / Execution",
+            "jobs": [
+              {
+                "id": "n5",
+                "label": "Food preparation",
+                "seconds": 5,
+                "role": "service",
+                "undo": null,
+                "requires": [],
+                "retries": 0,
+                "timeout": null
+              },
+              {
+                "id": "n5b",
+                "label": "Courier assignment",
+                "seconds": 4,
+                "role": "vehicle",
+                "undo": null,
+                "requires": [],
+                "retries": 0,
+                "timeout": null
+              }
+            ],
+            "join": "all",
+            "subset": [],
+            "when": [
+              {
+                "decision": "n3",
+                "yes": true
+              },
+              {
+                "decision": "n4",
+                "yes": true
+              }
+            ],
+            "needsState": null,
+            "state": "Dispatch checked",
+            "kind": "task",
+            "question": null,
+            "shot": "split",
+            "lines": {
+              "Beginner": "The chef starts cooking while dispatch looks for a nearby rider.",
+              "Engineer": "Join the kitchen update and match result. Write “Dispatch checked” to the order record.",
+              "Architect": "Concurrent dispatch saves time but risks wasted food.",
+              "Business": "Dispatch balances wait time against kitchen waste."
+            }
+          },
+          {
+            "group": "Order / Execution",
+            "jobs": [
+              {
+                "id": "n6",
+                "label": "Courier availability",
+                "seconds": 5,
+                "role": "vehicle",
+                "undo": null,
+                "requires": [],
+                "retries": 0,
+                "timeout": null
+              }
+            ],
+            "join": "all",
+            "subset": [],
+            "when": [
+              {
+                "decision": "n3",
+                "yes": true
+              },
+              {
+                "decision": "n4",
+                "yes": true
+              }
+            ],
+            "needsState": null,
+            "state": "Match reviewed",
+            "kind": "decision",
+            "question": "Rider available?",
+            "shot": "branch",
+            "lines": {
+              "Beginner": "A rider must accept the trip before Maya can expect a pickup.",
+              "Engineer": "Verify the assignment token. Write “Match reviewed” to the order record.",
+              "Architect": "A lease prevents two riders claiming the trip.",
+              "Business": "Dispatch checks coverage."
+            }
+          },
+          {
+            "group": "Order / Execution",
+            "jobs": [
+              {
+                "id": "n7",
+                "label": "Pickup",
+                "seconds": 5,
+                "role": "vehicle",
+                "undo": null,
+                "requires": [],
+                "retries": 0,
+                "timeout": null
+              }
+            ],
+            "join": "all",
+            "subset": [],
+            "when": [
+              {
+                "decision": "n3",
+                "yes": true
+              },
+              {
+                "decision": "n4",
+                "yes": true
+              },
+              {
+                "decision": "n6",
+                "yes": true
+              }
+            ],
+            "needsState": null,
+            "state": "Collected",
+            "kind": "task",
+            "question": null,
+            "shot": "slow",
+            "lines": {
+              "Beginner": "Sam, the rider, checks the order number so Maya gets the correct bag.",
+              "Engineer": "Match the pickup code to the order. Write “Collected” to the order record.",
+              "Architect": "Scanning adds friction but reduces swaps.",
+              "Business": "Custody moves to the courier."
+            }
+          },
+          {
+            "group": "Order / Execution",
+            "jobs": [
+              {
+                "id": "n8",
+                "label": "Live tracking",
+                "seconds": 5,
+                "role": "service",
+                "undo": null,
+                "requires": [],
+                "retries": 0,
+                "timeout": null
+              }
+            ],
+            "join": "all",
+            "subset": [],
+            "when": [
+              {
+                "decision": "n3",
+                "yes": true
+              },
+              {
+                "decision": "n4",
+                "yes": true
+              },
+              {
+                "decision": "n6",
+                "yes": true
+              }
+            ],
+            "needsState": null,
+            "state": "On the road",
+            "kind": "async",
+            "question": null,
+            "shot": "focus",
+            "lines": {
+              "Beginner": "Sam sends location updates so Maya can meet the rider outside.",
+              "Engineer": "Apply only newer location samples. Write “On the road” to the order record.",
+              "Architect": "Sparse updates save battery at the cost of accuracy.",
+              "Business": "Maya can plan her handoff."
+            }
+          },
+          {
+            "group": "Order / Execution",
+            "jobs": [
+              {
+                "id": "n9",
+                "label": "Delivery",
+                "seconds": 5,
+                "role": "vehicle",
+                "undo": null,
+                "requires": [],
+                "retries": 0,
+                "timeout": null
+              }
+            ],
+            "join": "all",
+            "subset": [],
+            "when": [
+              {
+                "decision": "n3",
+                "yes": true
+              },
+              {
+                "decision": "n4",
+                "yes": true
+              },
+              {
+                "decision": "n6",
+                "yes": true
+              }
+            ],
+            "needsState": null,
+            "state": "Delivered",
+            "kind": "task",
+            "question": null,
+            "shot": "progress",
+            "lines": {
+              "Beginner": "Maya takes the bag and Sam confirms the handoff so the app can settle payment.",
+              "Engineer": "Persist proof before capture. Write “Delivered” to the order record.",
+              "Architect": "Separate settlement needs reconciliation.",
+              "Business": "The restaurant can now be paid."
+            }
+          },
+          {
+            "group": "Order / Outcome",
+            "jobs": [
+              {
+                "id": "n10",
+                "label": "Notification",
+                "seconds": 5,
+                "role": "message",
+                "undo": null,
+                "requires": [],
+                "retries": 0,
+                "timeout": null
+              }
+            ],
+            "join": "all",
+            "subset": [],
+            "when": [
+              {
+                "decision": "n3",
+                "yes": true
+              },
+              {
+                "decision": "n4",
+                "yes": true
+              },
+              {
+                "decision": "n6",
+                "yes": true
+              }
+            ],
+            "needsState": null,
+            "state": "Receipt sent",
+            "kind": "terminal",
+            "question": null,
+            "shot": "overview",
+            "lines": {
+              "Beginner": "Maya gets a receipt showing that this dinner is complete.",
+              "Engineer": "Send the receipt once per order. Write “Receipt sent” to the order record.",
+              "Architect": "A delayed receipt need not block delivery.",
+              "Business": "Support can reference one receipt."
+            }
+          },
+          {
+            "group": "Order / Outcome",
+            "jobs": [
+              {
+                "id": "n11",
+                "label": "Payment failure",
+                "seconds": 5,
+                "role": "payment",
+                "undo": null,
+                "requires": [],
+                "retries": 0,
+                "timeout": null
+              }
+            ],
+            "join": "all",
+            "subset": [],
+            "when": [
+              {
+                "decision": "n3",
+                "yes": false
+              }
+            ],
+            "needsState": null,
+            "state": "Declined",
+            "kind": "terminal",
+            "question": null,
+            "shot": "overview",
+            "lines": {
+              "Beginner": "The bank declines the hold so the app asks Maya for another card.",
+              "Engineer": "Stop before dispatch. Write “Declined” to the order record.",
+              "Architect": "Early rejection saves kitchen capacity.",
+              "Business": "Maya owes nothing."
+            }
+          },
+          {
+            "group": "Order / Outcome",
+            "jobs": [
+              {
+                "id": "n12",
+                "label": "Restaurant rejection",
+                "seconds": 5,
+                "role": "store",
+                "undo": "n3",
+                "requires": [],
+                "retries": 0,
+                "timeout": null
+              }
+            ],
+            "join": "all",
+            "subset": [],
+            "when": [
+              {
+                "decision": "n3",
+                "yes": true
+              },
+              {
+                "decision": "n4",
+                "yes": false
+              }
+            ],
+            "needsState": null,
+            "state": "Hold released",
+            "kind": "terminal",
+            "question": null,
+            "shot": "compare",
+            "lines": {
+              "Beginner": "The kitchen is out of noodles so the app releases the bank hold.",
+              "Engineer": "Void the original authorization. Write “Hold released” to the order record.",
+              "Architect": "Release may lag behind the response.",
+              "Business": "Maya can choose a different meal."
+            }
+          },
+          {
+            "group": "Order / Outcome",
+            "jobs": [
+              {
+                "id": "n13",
+                "label": "Courier unavailable",
+                "seconds": 5,
+                "role": "vehicle",
+                "undo": "n3",
+                "requires": [],
+                "retries": 0,
+                "timeout": null
+              }
+            ],
+            "join": "all",
+            "subset": [],
+            "when": [
+              {
+                "decision": "n3",
+                "yes": true
+              },
+              {
+                "decision": "n4",
+                "yes": true
+              },
+              {
+                "decision": "n6",
+                "yes": false
+              }
+            ],
+            "needsState": null,
+            "state": "Cancelled",
+            "kind": "terminal",
+            "question": null,
+            "shot": "compare",
+            "lines": {
+              "Beginner": "No rider accepts. Dispatch stops preparation and releases the hold.",
+              "Engineer": "Void the hold and notify the kitchen. Write “Cancelled” to the order record.",
+              "Architect": "Prepared food cannot be rolled back.",
+              "Business": "Operations handles any wasted food."
+            }
+          }
+        ],
+        "version": 3,
+        "source": "Local story",
+        "prompt": "How can a food delivery app tell me dinner is on the way?",
+        "audience": "Beginner",
+        "choices": []
+      },
+      "graphValid": true,
+      "coverage": 1,
+      "orderedPairs": 1,
+      "narrativeUnique": true,
+      "layoutRisk": false,
+      "unsupportedAssumptions": null,
+      "technicalInaccuracies": null,
+      "authored": true,
+      "latencyMs": 9.408782000000002,
+      "repairs": 0,
+      "attempts": [],
+      "estimatedINR": 0,
+      "tokens": 0
+    }
+  ]
+}

@@ -1,0 +1,24 @@
+# Dependencies, build products and local packages
+node_modules/
+dist/
+pilot/app/
+*.zip
+__pycache__/
+*.pyc
+*.log
+.DS_Store
+
+# Local settings, credentials and persistent stores
+.env*
+pricing.local.json
+*.sqlite*
+*.db
+*.pem
+*.key
+
+# Unreviewed provider output and human ratings
+evaluation/**/live*.json
+evaluation/**/exports/
+review.csv
+review.json
+*.json.tmp

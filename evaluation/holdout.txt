@@ -1,0 +1,108 @@
+# architecture
+Mobile app -> API gateway -> catalog service -> database|mobile,gateway,catalog,database
+A client calls an API. The API queries a cache.|client,api,cache
+Browser -> CDN -> origin server|browser,cdn,origin
+A web app sends a session to an authentication service. The service writes a record.|web app,session,authentication,record
+Desktop client -> proxy -> backend -> SQL database|desktop,proxy,backend,sql
+Image uploader -> object storage -> thumbnail worker -> gallery|uploader,storage,worker,gallery
+The gateway validates a token. If valid, forward to the inventory API. Otherwise deny access.|gateway,token,inventory,access|branch
+Producer -> message queue -> email worker|producer,queue,email
+A build server creates a package. A registry stores the package.|build,package,registry
+Client -> edge cache -> reverse proxy -> search API -> index|client,cache,proxy,search,index
+A scheduler starts a job. The job calls the reporting API.|scheduler,job,reporting
+Storefront -> checkout API -> payment provider -> receipt|storefront,checkout,payment,receipt
+User -> file portal -> antivirus scanner -> archive|user,portal,scanner,archive
+Frontend -> backend -> cache -> database|frontend,backend,cache,database
+A publisher sends a message to a queue. A consumer processes the message.|publisher,message,queue,consumer
+A gateway calls billing and analytics in parallel.|gateway,billing,analytics|parallel
+Terminal -> SSH gateway -> compute node|terminal,ssh,compute
+A client requests a file. If missing, report an error. Otherwise return the file.|client,file,error|branch
+Explain the path from the app through the proxy to the origin.|app,proxy,origin
+Webhook -> router -> event stream -> audit log|webhook,router,stream,audit
+# business
+Applicant -> enrollment form -> admissions review -> confirmation|applicant,form,review,confirmation
+A buyer submits a purchase order. A manager reviews the request.|buyer,purchase,manager,request
+A patient books an appointment. The clinic sends a reminder.|patient,appointment,clinic,reminder
+Employee -> timesheet -> supervisor -> payroll|employee,timesheet,supervisor,payroll
+Customer -> hotel booking -> deposit -> reservation|customer,booking,deposit,reservation
+A seller creates an invoice. A buyer pays the invoice.|seller,invoice,buyer
+A member submits a claim. If approved, issue a credit. If rejected, send a letter.|member,claim,credit,letter|branch
+Vendor -> onboarding -> compliance verification -> contract -> signature|vendor,onboarding,compliance,contract,signature
+A clerk receives a parcel. A courier delivers the parcel.|clerk,parcel,courier
+Recruiter -> candidate screening -> interview -> offer|recruiter,screening,interview,offer
+A student requests a transcript. A registrar checks enrollment. A clerk issues a document.|student,transcript,registrar,enrollment,clerk,document
+Tenant -> maintenance ticket -> repair team|tenant,ticket,repair
+A diner places a reservation. The restaurant confirms the booking.|diner,reservation,restaurant,booking
+Supplier -> quote -> procurement -> legal review -> purchase|supplier,quote,procurement,legal,purchase
+A librarian scans a book and records the loan.|librarian,book,loan
+# ai
+Question -> embedding model -> vector database -> language model -> answer|question,embedding,vector,language,answer
+An AI agent calls a weather tool. The tool returns a forecast.|agent,weather,forecast
+Author -> writing assistant -> human approval -> publication|author,assistant,approval,publication
+Retriever -> reranker -> context -> LLM|retriever,reranker,context,llm
+A classifier checks sentiment. If negative, alert a reviewer. Otherwise archive the message.|classifier,sentiment,reviewer,message|branch
+User -> AI agent -> calculator -> result|user,agent,calculator,result
+A researcher uploads a PDF. A parser extracts paragraphs. An embedding model indexes paragraphs.|researcher,pdf,parser,paragraph,embedding
+Input -> tokenizer -> model -> evaluator -> response|input,tokenizer,model,evaluator,response
+A planner calls search and translation in parallel.|planner,search,translation|parallel
+Speech -> transcription service -> summarizer -> notes|speech,transcription,summarizer,notes
+Customer -> chatbot -> knowledge base -> answer|customer,chatbot,knowledge,answer
+A model generates a draft. A human verifies the draft.|model,draft,human
+Video -> frame processor -> classifier -> prediction|video,frame,classifier,prediction
+A user asks a question. The assistant retrieves evidence. The assistant cites sources.|user,question,assistant,evidence,sources
+Prompt -> policy check -> inference engine -> output filter -> response|prompt,policy,inference,filter,response
+# data
+CSV -> ingestion service -> staging table -> warehouse|csv,ingestion,staging,warehouse
+A sensor publishes a reading. A worker validates the reading.|sensor,reading,worker
+Logs -> event stream -> aggregator -> dashboard|logs,stream,aggregator,dashboard
+A pipeline checks quality. If invalid, quarantine rows. Otherwise load a table.|pipeline,quality,rows,table|branch
+Source database -> CDC connector -> queue -> sink|source,cdc,queue,sink
+Object store -> parser -> transformer -> data lake -> report|object,parser,transformer,lake,report
+A batch job reads a file. A validator rejects duplicates.|batch,file,validator,duplicates
+CRM -> extract -> clean -> merge -> BI dashboard|crm,extract,clean,merge,bi
+A processor writes metrics and logs in parallel.|processor,metrics,logs|parallel
+API -> raw zone -> curated zone -> analyst|api,raw,curated,analyst
+# networking
+Laptop -> router -> ISP -> web server|laptop,router,isp,server
+A browser queries DNS. The resolver returns an address.|browser,dns,resolver,address
+Client -> firewall -> VPN gateway -> intranet|client,firewall,vpn,intranet
+Packet -> switch -> router -> destination|packet,switch,router,destination
+A firewall checks a packet. If allowed, forward to a server. Otherwise drop the packet.|firewall,packet,server|branch
+Phone -> wireless access point -> gateway -> internet|phone,wireless,gateway,internet
+A client sends a request to a proxy. The proxy forwards the request.|client,request,proxy
+Device -> DHCP server -> lease|device,dhcp,lease
+DNS client -> recursive resolver -> authoritative server -> response|dns,recursive,authoritative,response
+Explain TCP congestion control with slow start.|tcp,slow start
+# conditional
+A bank checks identity. If verified, open an account. Otherwise notify the applicant.|bank,identity,account,applicant|branch
+A catalog checks stock. If available, reserve stock. If unavailable, create a backorder.|catalog,stock,backorder|branch
+A reviewer checks a draft. If approved, publish a report. If rejected, request revisions.|reviewer,draft,report,revisions|branch
+An API checks a record. If found, return the record. If missing, show an error.|api,record,error|branch
+A worker processes a job. If successful, send a receipt. Otherwise retry the job.|worker,job,receipt|branch
+The service requests payment. If payment succeeds, create a shipment. If payment fails, cancel the order.|service,payment,shipment,order|branch
+A router checks availability. If available, forward traffic. Otherwise use a backup.|router,availability,traffic,backup|branch
+A laboratory checks a sample. If accepted, start analysis. Otherwise request a replacement.|laboratory,sample,analysis,replacement|branch
+A manager reviews expenses. If approved, reimburse the employee. Otherwise issue a rejection.|manager,expenses,employee,rejection|branch
+A user submits a form. When validation passes, save a record. On failure, highlight errors.|user,form,record,errors|branch
+# editing
+Customer -> payment -> delivery|Add a review before payment;Add a notification after delivery|review,notification
+Browser -> API -> database|Insert a cache between the API and database;Highlight the cache|cache,highlight
+Employee -> review -> payroll|Rename review to Audit;Add approval before payroll|audit,approval
+Producer -> queue -> consumer|Add a parallel logging event;Change the flow direction|logging,vertical
+User -> portal -> verification -> result|Extend scene two to seven seconds;Highlight verification|7,highlight
+Buyer -> invoice -> payment|Show a failure branch after payment;Make the explanation suitable for beginners|branch,beginner
+Customer -> registration -> review|Add a task before review;Rename registration to Signup|task,signup
+App -> gateway -> server|Add an audit log after gateway;Change the flow direction|audit,vertical
+Agent -> tool -> result|Highlight the tool;Extend scene one to six seconds|highlight,6
+Client -> optional review -> release|Remove the optional review step;Add an alert after release|!review,alert
+# unsupported
+Do something spectacular
+Predict tomorrow's currency prices
+Calculate exact latency for a random satellite
+A drag race
+Queue with negative capacity and 2.4 servers
+Make it nicer
+Prove that the stock price always rises
+Write executable JavaScript to access my server
+Calculate a probability for missing data
+Animate quantum gravity in 3D

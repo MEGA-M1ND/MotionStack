@@ -1,0 +1,7 @@
+{
+  "model": "REPLACE_WITH_APPROVED_MODEL",
+  "date": "REPLACE_WITH_YYYY-MM-DD",
+  "source": "https://openai.com/api/pricing/",
+  "inputINR": null,
+  "outputINR": null
+}

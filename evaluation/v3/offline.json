@@ -1,0 +1,3630 @@
+[
+  {
+    "i": 0,
+    "mode": "deterministic",
+    "shape": "fork",
+    "attempts": 0,
+    "usdReserved": 0,
+    "tokens": 0,
+    "success": true,
+    "accepted": true,
+    "edit": null,
+    "covered": 4,
+    "extras": [
+      "order placement",
+      "food preparation",
+      "pickup",
+      "live tracking",
+      "notification"
+    ],
+    "ordered": true,
+    "valid": true,
+    "structure": "[[\"task\",\"all\",[[false,-1,[],0,false]],[]],[\"task\",\"all\",[[false,-1,[],0,false]],[]],[\"decision\",\"all\",[[false,-1,[],0,false]],[]],[\"decision\",\"all\",[[false,-1,[],0,false]],[[2,true]]],[\"task\",\"all\",[[false,-1,[],0,false],[false,-1,[],0,false]],[[2,true],[3,true]]],[\"decision\",\"all\",[[false,-1,[],0,false]],[[2,true],[3,true]]],[\"task\",\"all\",[[false,-1,[],0,false]],[[2,true],[3,true],[6,true]]],[\"async\",\"all\",[[false,-1,[],0,false]],[[2,true],[3,true],[6,true]]],[\"task\",\"all\",[[false,-1,[],0,false]],[[2,true],[3,true],[6,true]]],[\"terminal\",\"all\",[[false,-1,[],0,false]],[[2,true],[3,true],[6,true]]],[\"terminal\",\"all\",[[false,-1,[],0,false]],[[2,false]]],[\"terminal\",\"all\",[[false,2,[],0,false]],[[2,true],[3,false]]],[\"terminal\",\"all\",[[false,2,[],0,false]],[[2,true],[3,true],[6,false]]]]",
+    "branch": true,
+    "dependency": true,
+    "narrative": true,
+    "terminology": [],
+    "layoutRisk": false,
+    "output": {
+      "title": "Dinner at Maya’s door",
+      "objective": "Maya wants a hot dinner. Follow her noodles from menu to doorstep and see why a payment hold can disappear.",
+      "missing": [
+        "Real implementation and timing"
+      ],
+      "assumptions": [
+        "Illustrative example. Names, fields and timings are fictional. No company internals are verified."
+      ],
+      "unsupported": [
+        "No live transactions or measured simulation."
+      ],
+      "object": {
+        "id": "ORD-1042",
+        "name": "Order",
+        "fields": [
+          {
+            "key": "Example",
+            "value": "Noodles for Maya"
+          }
+        ]
+      },
+      "steps": [
+        {
+          "group": "Order / Intake",
+          "jobs": [
+            {
+              "id": "n1",
+              "label": "Restaurant selection",
+              "seconds": 5,
+              "role": "store",
+              "undo": null,
+              "requires": [],
+              "retries": 0,
+              "timeout": null
+            }
+          ],
+          "join": "all",
+          "subset": [],
+          "when": [],
+          "needsState": null,
+          "state": "Menu chosen",
+          "kind": "task",
+          "question": null,
+          "shot": "establish",
+          "lines": {
+            "Beginner": "Maya picks Lantern Kitchen because it delivers to her street.",
+            "Engineer": "Filter menus by delivery zone. Write “Menu chosen” to the order record.",
+            "Architect": "Cached menus can show unavailable items.",
+            "Business": "The restaurant sets its delivery area."
+          }
+        },
+        {
+          "group": "Order / Intake",
+          "jobs": [
+            {
+              "id": "n2",
+              "label": "Order placement",
+              "seconds": 5,
+              "role": "document",
+              "undo": null,
+              "requires": [],
+              "retries": 0,
+              "timeout": null
+            }
+          ],
+          "join": "all",
+          "subset": [],
+          "when": [],
+          "needsState": null,
+          "state": "Order created",
+          "kind": "task",
+          "question": null,
+          "shot": "follow",
+          "lines": {
+            "Beginner": "Maya sends her noodles and address together so the kitchen knows what to make.",
+            "Engineer": "Save the basket under one order key. Write “Order created” to the order record.",
+            "Architect": "A stable key prevents duplicate dinners on retry.",
+            "Business": "The app owns the quoted price."
+          }
+        },
+        {
+          "group": "Order / Execution",
+          "jobs": [
+            {
+              "id": "n3",
+              "label": "Payment authorization",
+              "seconds": 5,
+              "role": "payment",
+              "undo": null,
+              "requires": [],
+              "retries": 0,
+              "timeout": null
+            }
+          ],
+          "join": "all",
+          "subset": [],
+          "when": [],
+          "needsState": null,
+          "state": "Hold checked",
+          "kind": "decision",
+          "question": "Hold accepted?",
+          "shot": "branch",
+          "lines": {
+            "Beginner": "The bank checks whether it can set money aside before the kitchen starts.",
+            "Engineer": "Request a reversible hold. Write “Hold checked” to the order record.",
+            "Architect": "Charging later reduces refunds but requires expiry handling.",
+            "Business": "Finance avoids collecting for an unavailable meal."
+          }
+        },
+        {
+          "group": "Order / Execution",
+          "jobs": [
+            {
+              "id": "n4",
+              "label": "Restaurant confirmation",
+              "seconds": 5,
+              "role": "store",
+              "undo": null,
+              "requires": [],
+              "retries": 0,
+              "timeout": null
+            }
+          ],
+          "join": "all",
+          "subset": [],
+          "when": [
+            {
+              "decision": "n3",
+              "yes": true
+            }
+          ],
+          "needsState": null,
+          "state": "Kitchen replied",
+          "kind": "decision",
+          "question": "Meal accepted?",
+          "shot": "branch",
+          "lines": {
+            "Beginner": "Lantern checks its ingredients before promising dinner.",
+            "Engineer": "Record acceptance against the hold. Write “Kitchen replied” to the order record.",
+            "Architect": "A reply deadline limits stale reservations.",
+            "Business": "The kitchen owns the promise."
+          }
+        },
+        {
+          "group": "Order / Execution",
+          "jobs": [
+            {
+              "id": "n5",
+              "label": "Food preparation",
+              "seconds": 5,
+              "role": "service",
+              "undo": null,
+              "requires": [],
+              "retries": 0,
+              "timeout": null
+            },
+            {
+              "id": "n5b",
+              "label": "Courier assignment",
+              "seconds": 4,
+              "role": "vehicle",
+              "undo": null,
+              "requires": [],
+              "retries": 0,
+              "timeout": null
+            }
+          ],
+          "join": "all",
+          "subset": [],
+          "when": [
+            {
+              "decision": "n3",
+              "yes": true
+            },
+            {
+              "decision": "n4",
+              "yes": true
+            }
+          ],
+          "needsState": null,
+          "state": "Dispatch checked",
+          "kind": "task",
+          "question": null,
+          "shot": "split",
+          "lines": {
+            "Beginner": "The chef starts cooking while dispatch looks for a nearby rider.",
+            "Engineer": "Join the kitchen update and match result. Write “Dispatch checked” to the order record.",
+            "Architect": "Concurrent dispatch saves time but risks wasted food.",
+            "Business": "Dispatch balances wait time against kitchen waste."
+          }
+        },
+        {
+          "group": "Order / Execution",
+          "jobs": [
+            {
+              "id": "n6",
+              "label": "Courier availability",
+              "seconds": 5,
+              "role": "vehicle",
+              "undo": null,
+              "requires": [],
+              "retries": 0,
+              "timeout": null
+            }
+          ],
+          "join": "all",
+          "subset": [],
+          "when": [
+            {
+              "decision": "n3",
+              "yes": true
+            },
+            {
+              "decision": "n4",
+              "yes": true
+            }
+          ],
+          "needsState": null,
+          "state": "Match reviewed",
+          "kind": "decision",
+          "question": "Rider available?",
+          "shot": "branch",
+          "lines": {
+            "Beginner": "A rider must accept the trip before Maya can expect a pickup.",
+            "Engineer": "Verify the assignment token. Write “Match reviewed” to the order record.",
+            "Architect": "A lease prevents two riders claiming the trip.",
+            "Business": "Dispatch checks coverage."
+          }
+        },
+        {
+          "group": "Order / Execution",
+          "jobs": [
+            {
+              "id": "n7",
+              "label": "Pickup",
+              "seconds": 5,
+              "role": "vehicle",
+              "undo": null,
+              "requires": [],
+              "retries": 0,
+              "timeout": null
+            }
+          ],
+          "join": "all",
+          "subset": [],
+          "when": [
+            {
+              "decision": "n3",
+              "yes": true
+            },
+            {
+              "decision": "n4",
+              "yes": true
+            },
+            {
+              "decision": "n6",
+              "yes": true
+            }
+          ],
+          "needsState": null,
+          "state": "Collected",
+          "kind": "task",
+          "question": null,
+          "shot": "slow",
+          "lines": {
+            "Beginner": "Sam checks the order number at the counter so Maya gets the correct bag.",
+            "Engineer": "Match the pickup code to the order. Write “Collected” to the order record.",
+            "Architect": "Scanning adds friction but reduces swaps.",
+            "Business": "Custody moves to the courier."
+          }
+        },
+        {
+          "group": "Order / Execution",
+          "jobs": [
+            {
+              "id": "n8",
+              "label": "Live tracking",
+              "seconds": 5,
+              "role": "service",
+              "undo": null,
+              "requires": [],
+              "retries": 0,
+              "timeout": null
+            }
+          ],
+          "join": "all",
+          "subset": [],
+          "when": [
+            {
+              "decision": "n3",
+              "yes": true
+            },
+            {
+              "decision": "n4",
+              "yes": true
+            },
+            {
+              "decision": "n6",
+              "yes": true
+            }
+          ],
+          "needsState": null,
+          "state": "On the road",
+          "kind": "async",
+          "question": null,
+          "shot": "focus",
+          "lines": {
+            "Beginner": "Sam sends location updates so Maya can meet the rider outside.",
+            "Engineer": "Apply only newer location samples. Write “On the road” to the order record.",
+            "Architect": "Sparse updates save battery at the cost of accuracy.",
+            "Business": "Maya can plan her handoff."
+          }
+        },
+        {
+          "group": "Order / Execution",
+          "jobs": [
+            {
+              "id": "n9",
+              "label": "Delivery",
+              "seconds": 5,
+              "role": "vehicle",
+              "undo": null,
+              "requires": [],
+              "retries": 0,
+              "timeout": null
+            }
+          ],
+          "join": "all",
+          "subset": [],
+          "when": [
+            {
+              "decision": "n3",
+              "yes": true
+            },
+            {
+              "decision": "n4",
+              "yes": true
+            },
+            {
+              "decision": "n6",
+              "yes": true
+            }
+          ],
+          "needsState": null,
+          "state": "Delivered",
+          "kind": "task",
+          "question": null,
+          "shot": "progress",
+          "lines": {
+            "Beginner": "Maya takes the bag and Sam confirms the handoff so the app can settle payment.",
+            "Engineer": "Persist proof before capture. Write “Delivered” to the order record.",
+            "Architect": "Separate settlement needs reconciliation.",
+            "Business": "The restaurant can now be paid."
+          }
+        },
+        {
+          "group": "Order / Outcome",
+          "jobs": [
+            {
+              "id": "n10",
+              "label": "Notification",
+              "seconds": 5,
+              "role": "message",
+              "undo": null,
+              "requires": [],
+              "retries": 0,
+              "timeout": null
+            }
+          ],
+          "join": "all",
+          "subset": [],
+          "when": [
+            {
+              "decision": "n3",
+              "yes": true
+            },
+            {
+              "decision": "n4",
+              "yes": true
+            },
+            {
+              "decision": "n6",
+              "yes": true
+            }
+          ],
+          "needsState": null,
+          "state": "Receipt sent",
+          "kind": "terminal",
+          "question": null,
+          "shot": "overview",
+          "lines": {
+            "Beginner": "Maya gets a receipt showing that this dinner is complete.",
+            "Engineer": "Send the receipt once per order. Write “Receipt sent” to the order record.",
+            "Architect": "A delayed receipt need not block delivery.",
+            "Business": "Support can reference one receipt."
+          }
+        },
+        {
+          "group": "Order / Outcome",
+          "jobs": [
+            {
+              "id": "n11",
+              "label": "Payment failure",
+              "seconds": 5,
+              "role": "payment",
+              "undo": null,
+              "requires": [],
+              "retries": 0,
+              "timeout": null
+            }
+          ],
+          "join": "all",
+          "subset": [],
+          "when": [
+            {
+              "decision": "n3",
+              "yes": false
+            }
+          ],
+          "needsState": null,
+          "state": "Declined",
+          "kind": "terminal",
+          "question": null,
+          "shot": "overview",
+          "lines": {
+            "Beginner": "The bank declines the hold so the app asks Maya for another card.",
+            "Engineer": "Stop before dispatch. Write “Declined” to the order record.",
+            "Architect": "Early rejection saves kitchen capacity.",
+            "Business": "Maya owes nothing."
+          }
+        },
+        {
+          "group": "Order / Outcome",
+          "jobs": [
+            {
+              "id": "n12",
+              "label": "Restaurant rejection",
+              "seconds": 5,
+              "role": "store",
+              "undo": "n3",
+              "requires": [],
+              "retries": 0,
+              "timeout": null
+            }
+          ],
+          "join": "all",
+          "subset": [],
+          "when": [
+            {
+              "decision": "n3",
+              "yes": true
+            },
+            {
+              "decision": "n4",
+              "yes": false
+            }
+          ],
+          "needsState": null,
+          "state": "Hold released",
+          "kind": "terminal",
+          "question": null,
+          "shot": "compare",
+          "lines": {
+            "Beginner": "The kitchen is out of noodles so the app releases the bank hold.",
+            "Engineer": "Void the original authorization. Write “Hold released” to the order record.",
+            "Architect": "Release may lag behind the response.",
+            "Business": "Maya can choose a different meal."
+          }
+        },
+        {
+          "group": "Order / Outcome",
+          "jobs": [
+            {
+              "id": "n13",
+              "label": "Courier unavailable",
+              "seconds": 5,
+              "role": "vehicle",
+              "undo": "n3",
+              "requires": [],
+              "retries": 0,
+              "timeout": null
+            }
+          ],
+          "join": "all",
+          "subset": [],
+          "when": [
+            {
+              "decision": "n3",
+              "yes": true
+            },
+            {
+              "decision": "n4",
+              "yes": true
+            },
+            {
+              "decision": "n6",
+              "yes": false
+            }
+          ],
+          "needsState": null,
+          "state": "Cancelled",
+          "kind": "terminal",
+          "question": null,
+          "shot": "compare",
+          "lines": {
+            "Beginner": "No rider accepts. Dispatch stops preparation and releases the hold.",
+            "Engineer": "Void the hold and notify the kitchen. Write “Cancelled” to the order record.",
+            "Architect": "Prepared food cannot be rolled back.",
+            "Business": "Operations handles any wasted food."
+          }
+        }
+      ],
+      "version": 3,
+      "source": "Local story",
+      "prompt": "Where does my takeaway go after I pick a restaurant?",
+      "audience": "Beginner",
+      "choices": []
+    },
+    "repaired": false,
+    "firstPass": true,
+    "ms": 9.112
+  },
+  {
+    "i": 1,
+    "mode": "deterministic",
+    "shape": "fork",
+    "attempts": 0,
+    "usdReserved": 0,
+    "tokens": 0,
+    "success": true,
+    "accepted": true,
+    "edit": null,
+    "covered": 4,
+    "extras": [
+      "product selection",
+      "address check",
+      "order confirmation",
+      "warehouse processing",
+      "delivery",
+      "release reservation"
+    ],
+    "ordered": true,
+    "valid": true,
+    "structure": "[[\"task\",\"all\",[[false,-1,[],0,false]],[]],[\"task\",\"all\",[[false,-1,[],0,false]],[]],[\"decision\",\"all\",[[false,-1,[],0,false]],[]],[\"task\",\"all\",[[false,-1,[],0,false],[false,-1,[],0,false]],[[2,true]]],[\"decision\",\"all\",[[false,-1,[],0,false]],[[2,true]]],[\"task\",\"all\",[[false,-1,[],0,false]],[[2,true],[5,true]]],[\"task\",\"all\",[[false,-1,[],0,false]],[[2,true],[5,true]]],[\"task\",\"all\",[[false,-1,[],0,false]],[[2,true],[5,true]]],[\"terminal\",\"all\",[[false,-1,[],0,false]],[[2,true],[5,true]]],[\"terminal\",\"all\",[[false,-1,[],0,false]],[[2,false]]],[\"task\",\"all\",[[false,-1,[],0,false]],[[2,true],[5,false]]],[\"terminal\",\"all\",[[false,2,[],0,false]],[[2,true],[5,false]]]]",
+    "branch": true,
+    "dependency": true,
+    "narrative": true,
+    "terminology": [],
+    "layoutRisk": false,
+    "output": {
+      "title": "One parcel, from cart to doorstep",
+      "objective": "Lee orders shoes. Follow the parcel to see why the shop checks stock before confirming a sale.",
+      "missing": [
+        "Real implementation and timing"
+      ],
+      "assumptions": [
+        "Illustrative example. Names, fields and timings are fictional. No company internals are verified.",
+        "The shipping address is valid."
+      ],
+      "unsupported": [
+        "No live transactions or measured simulation."
+      ],
+      "object": {
+        "id": "ORD-1042",
+        "name": "Order",
+        "fields": [
+          {
+            "key": "Example",
+            "value": "shoes for Lee"
+          }
+        ]
+      },
+      "steps": [
+        {
+          "group": "Order / Intake",
+          "jobs": [
+            {
+              "id": "n1",
+              "label": "Product selection",
+              "seconds": 5,
+              "role": "service",
+              "undo": null,
+              "requires": [],
+              "retries": 0,
+              "timeout": null
+            }
+          ],
+          "join": "all",
+          "subset": [],
+          "when": [],
+          "needsState": null,
+          "state": "Selected",
+          "kind": "task",
+          "question": null,
+          "shot": "establish",
+          "lines": {
+            "Beginner": "Lee selects shoes so the store can check the right item.",
+            "Engineer": "Resolve the selected variant. Write “Selected” to the order record.",
+            "Architect": "A quick catalog read may show stale stock.",
+            "Business": "Merchandising owns the listing."
+          }
+        },
+        {
+          "group": "Order / Intake",
+          "jobs": [
+            {
+              "id": "n2",
+              "label": "Cart",
+              "seconds": 5,
+              "role": "payment",
+              "undo": null,
+              "requires": [],
+              "retries": 0,
+              "timeout": null
+            }
+          ],
+          "join": "all",
+          "subset": [],
+          "when": [],
+          "needsState": null,
+          "state": "Cart saved",
+          "kind": "task",
+          "question": null,
+          "shot": "follow",
+          "lines": {
+            "Beginner": "The cart records one item and its price. The item is still available to others.",
+            "Engineer": "Snapshot the quoted price. Write “Cart saved” to the order record.",
+            "Architect": "Holding stock in carts can starve other shoppers.",
+            "Business": "Lee sees the total before committing."
+          }
+        },
+        {
+          "group": "Order / Execution",
+          "jobs": [
+            {
+              "id": "n3",
+              "label": "Inventory reservation",
+              "seconds": 5,
+              "role": "store",
+              "undo": null,
+              "requires": [],
+              "retries": 0,
+              "timeout": null
+            }
+          ],
+          "join": "all",
+          "subset": [],
+          "when": [],
+          "needsState": null,
+          "state": "Stock checked",
+          "kind": "decision",
+          "question": "Stock reserved?",
+          "shot": "branch",
+          "lines": {
+            "Beginner": "The shop tries to set one item aside so another shopper cannot buy it.",
+            "Engineer": "Reserve one unit atomically. Write “Stock checked” to the order record.",
+            "Architect": "Short holds limit abandoned stock but can expire during checkout.",
+            "Business": "Stock control prevents overselling."
+          }
+        },
+        {
+          "group": "Order / Execution",
+          "jobs": [
+            {
+              "id": "n4",
+              "label": "Payment authorization",
+              "seconds": 5,
+              "role": "payment",
+              "undo": null,
+              "requires": [],
+              "retries": 0,
+              "timeout": null
+            },
+            {
+              "id": "n4b",
+              "label": "Address check",
+              "seconds": 4,
+              "role": "service",
+              "undo": null,
+              "requires": [],
+              "retries": 0,
+              "timeout": null
+            }
+          ],
+          "join": "all",
+          "subset": [],
+          "when": [
+            {
+              "decision": "n3",
+              "yes": true
+            }
+          ],
+          "needsState": null,
+          "state": "Checks returned",
+          "kind": "task",
+          "question": null,
+          "shot": "split",
+          "lines": {
+            "Beginner": "The bank checks Lee’s card while the shop verifies the delivery address.",
+            "Engineer": "Wait for both responses. Write “Checks returned” to the order record.",
+            "Architect": "Parallel checks save time but both must finish.",
+            "Business": "Finance and fulfillment share responsibility."
+          }
+        },
+        {
+          "group": "Order / Execution",
+          "jobs": [
+            {
+              "id": "n5",
+              "label": "Payment result",
+              "seconds": 5,
+              "role": "payment",
+              "undo": null,
+              "requires": [],
+              "retries": 0,
+              "timeout": null
+            }
+          ],
+          "join": "all",
+          "subset": [],
+          "when": [
+            {
+              "decision": "n3",
+              "yes": true
+            }
+          ],
+          "needsState": null,
+          "state": "Payment checked",
+          "kind": "decision",
+          "question": "Payment approved?",
+          "shot": "branch",
+          "lines": {
+            "Beginner": "With a valid address, the shop checks whether the bank approved the amount.",
+            "Engineer": "Read the payment result for this order. Write “Payment checked” to the order record.",
+            "Architect": "An unknown bank response requires reconciliation.",
+            "Business": "Finance decides whether packing may begin."
+          }
+        },
+        {
+          "group": "Order / Execution",
+          "jobs": [
+            {
+              "id": "n6",
+              "label": "Order confirmation",
+              "seconds": 5,
+              "role": "document",
+              "undo": null,
+              "requires": [],
+              "retries": 0,
+              "timeout": null
+            }
+          ],
+          "join": "all",
+          "subset": [],
+          "when": [
+            {
+              "decision": "n3",
+              "yes": true
+            },
+            {
+              "decision": "n5",
+              "yes": true
+            }
+          ],
+          "needsState": null,
+          "state": "Confirmed",
+          "kind": "task",
+          "question": null,
+          "shot": "zoom",
+          "lines": {
+            "Beginner": "The shop confirms the sale because both stock and payment are available.",
+            "Engineer": "Commit the reservation. Write “Confirmed” to the order record.",
+            "Architect": "Confirmation must survive a messaging outage.",
+            "Business": "Lee can rely on the promise."
+          }
+        },
+        {
+          "group": "Order / Execution",
+          "jobs": [
+            {
+              "id": "n7",
+              "label": "Warehouse processing",
+              "seconds": 5,
+              "role": "store",
+              "undo": null,
+              "requires": [],
+              "retries": 0,
+              "timeout": null
+            }
+          ],
+          "join": "all",
+          "subset": [],
+          "when": [
+            {
+              "decision": "n3",
+              "yes": true
+            },
+            {
+              "decision": "n5",
+              "yes": true
+            }
+          ],
+          "needsState": null,
+          "state": "Packed",
+          "kind": "task",
+          "question": null,
+          "shot": "slow",
+          "lines": {
+            "Beginner": "A picker scans the item to check it matches Lee’s order before sealing the parcel.",
+            "Engineer": "Match the scan to the reserved variant. Write “Packed” to the order record.",
+            "Architect": "Scanning trades packing speed for accuracy.",
+            "Business": "The warehouse owns packing quality."
+          }
+        },
+        {
+          "group": "Order / Execution",
+          "jobs": [
+            {
+              "id": "n8",
+              "label": "Shipping",
+              "seconds": 5,
+              "role": "vehicle",
+              "undo": null,
+              "requires": [],
+              "retries": 0,
+              "timeout": null
+            }
+          ],
+          "join": "all",
+          "subset": [],
+          "when": [
+            {
+              "decision": "n3",
+              "yes": true
+            },
+            {
+              "decision": "n5",
+              "yes": true
+            }
+          ],
+          "needsState": null,
+          "state": "Shipped",
+          "kind": "task",
+          "question": null,
+          "shot": "focus",
+          "lines": {
+            "Beginner": "The carrier scans the parcel so Lee can follow its progress.",
+            "Engineer": "Attach the tracking reference. Write “Shipped” to the order record.",
+            "Architect": "Carrier updates can arrive out of order.",
+            "Business": "Custody passes to the carrier."
+          }
+        },
+        {
+          "group": "Order / Outcome",
+          "jobs": [
+            {
+              "id": "n9",
+              "label": "Delivery",
+              "seconds": 5,
+              "role": "vehicle",
+              "undo": null,
+              "requires": [],
+              "retries": 0,
+              "timeout": null
+            }
+          ],
+          "join": "all",
+          "subset": [],
+          "when": [
+            {
+              "decision": "n3",
+              "yes": true
+            },
+            {
+              "decision": "n5",
+              "yes": true
+            }
+          ],
+          "needsState": null,
+          "state": "Delivered",
+          "kind": "terminal",
+          "question": null,
+          "shot": "overview",
+          "lines": {
+            "Beginner": "Lee receives the item. The carrier sends proof so the shop can close the order.",
+            "Engineer": "Record the delivery receipt. Write “Delivered” to the order record.",
+            "Architect": "Late scans must not reopen delivered orders.",
+            "Business": "Support has evidence of delivery."
+          }
+        },
+        {
+          "group": "Order / Outcome",
+          "jobs": [
+            {
+              "id": "n10",
+              "label": "Inventory failure",
+              "seconds": 5,
+              "role": "store",
+              "undo": null,
+              "requires": [],
+              "retries": 0,
+              "timeout": null
+            }
+          ],
+          "join": "all",
+          "subset": [],
+          "when": [
+            {
+              "decision": "n3",
+              "yes": false
+            }
+          ],
+          "needsState": null,
+          "state": "Out of stock",
+          "kind": "terminal",
+          "question": null,
+          "shot": "overview",
+          "lines": {
+            "Beginner": "Someone else got the last item. Lee sees a restock option without a card hold.",
+            "Engineer": "Reject before payment. Write “Out of stock” to the order record.",
+            "Architect": "A single stock authority prevents double allocation.",
+            "Business": "Lee avoids an unnecessary charge."
+          }
+        },
+        {
+          "group": "Order / Execution",
+          "jobs": [
+            {
+              "id": "n11",
+              "label": "Payment failure",
+              "seconds": 5,
+              "role": "payment",
+              "undo": null,
+              "requires": [],
+              "retries": 0,
+              "timeout": null
+            }
+          ],
+          "join": "all",
+          "subset": [],
+          "when": [
+            {
+              "decision": "n3",
+              "yes": true
+            },
+            {
+              "decision": "n5",
+              "yes": false
+            }
+          ],
+          "needsState": null,
+          "state": "Cancelled",
+          "kind": "task",
+          "question": null,
+          "shot": "reveal",
+          "lines": {
+            "Beginner": "The bank declines so the shop cancels packing before it starts.",
+            "Engineer": "Block warehouse dispatch. Write “Cancelled” to the order record.",
+            "Architect": "A declined payment differs from a network timeout.",
+            "Business": "No parcel leaves unpaid."
+          }
+        },
+        {
+          "group": "Order / Outcome",
+          "jobs": [
+            {
+              "id": "n12",
+              "label": "Release reservation",
+              "seconds": 5,
+              "role": "service",
+              "undo": "n3",
+              "requires": [],
+              "retries": 0,
+              "timeout": null
+            }
+          ],
+          "join": "all",
+          "subset": [],
+          "when": [
+            {
+              "decision": "n3",
+              "yes": true
+            },
+            {
+              "decision": "n5",
+              "yes": false
+            }
+          ],
+          "needsState": null,
+          "state": "Stock restored",
+          "kind": "terminal",
+          "question": null,
+          "shot": "compare",
+          "lines": {
+            "Beginner": "The shop puts the item back on sale so another shopper can order it.",
+            "Engineer": "Release the original hold once. Write “Stock restored” to the order record.",
+            "Architect": "A compensating write needs its own retry policy.",
+            "Business": "Stock returns to sale."
+          }
+        }
+      ],
+      "version": 3,
+      "source": "Local story",
+      "prompt": "Walk me through buying shoes online",
+      "audience": "Beginner",
+      "choices": []
+    },
+    "repaired": false,
+    "firstPass": true,
+    "ms": 3.84
+  },
+  {
+    "i": 2,
+    "mode": "deterministic",
+    "shape": "linear",
+    "attempts": 0,
+    "usdReserved": 0,
+    "tokens": 0,
+    "success": true,
+    "accepted": true,
+    "edit": null,
+    "covered": 2,
+    "extras": [
+      "producer",
+      "acknowledgment",
+      "redelivery"
+    ],
+    "ordered": true,
+    "valid": true,
+    "structure": "[[\"task\",\"all\",[[false,-1,[],0,false]],[]],[\"task\",\"all\",[[false,-1,[],0,false]],[]],[\"decision\",\"all\",[[false,-1,[],0,false]],[]],[\"terminal\",\"all\",[[false,-1,[],0,false]],[[2,true]]],[\"terminal\",\"all\",[[false,-1,[],0,false]],[[2,false]]]]",
+    "branch": true,
+    "dependency": true,
+    "narrative": true,
+    "terminology": [],
+    "layoutRisk": false,
+    "output": {
+      "title": "Absorbing a burst",
+      "objective": "Absorbing a burst. Follow one message through a typical successful case.",
+      "missing": [
+        "Real implementation and timing"
+      ],
+      "assumptions": [
+        "Illustrative example. Names, fields and timings are fictional. No company internals are verified."
+      ],
+      "unsupported": [
+        "No live transactions or measured simulation."
+      ],
+      "object": {
+        "id": "MES-1042",
+        "name": "Message",
+        "fields": [
+          {
+            "key": "Example",
+            "value": "Absorbing a burst"
+          }
+        ]
+      },
+      "steps": [
+        {
+          "group": "Message / Intake",
+          "jobs": [
+            {
+              "id": "n1",
+              "label": "Producer",
+              "seconds": 5,
+              "role": "service",
+              "undo": null,
+              "requires": [],
+              "retries": 0,
+              "timeout": null
+            }
+          ],
+          "join": "all",
+          "subset": [],
+          "when": [],
+          "needsState": null,
+          "state": "Producer complete",
+          "kind": "task",
+          "question": null,
+          "shot": "establish",
+          "lines": {
+            "Beginner": "Send a print job without waiting for paper.",
+            "Engineer": "Assign a stable job key. Write “Producer complete” to the message record.",
+            "Architect": "A fast handoff adds a second point of failure.",
+            "Business": "The sender can return to work."
+          }
+        },
+        {
+          "group": "Message / Intake",
+          "jobs": [
+            {
+              "id": "n2",
+              "label": "Message queue",
+              "seconds": 5,
+              "role": "message",
+              "undo": null,
+              "requires": [],
+              "retries": 0,
+              "timeout": null
+            }
+          ],
+          "join": "all",
+          "subset": [],
+          "when": [],
+          "needsState": null,
+          "state": "Message queue complete",
+          "kind": "task",
+          "question": null,
+          "shot": "follow",
+          "lines": {
+            "Beginner": "Keep the job until a printer is free so a rush need not block the sender.",
+            "Engineer": "Persist the job before replying. Write “Message queue complete” to the message record.",
+            "Architect": "A bounded queue absorbs bursts but can still fill up.",
+            "Business": "Operations can see the backlog."
+          }
+        },
+        {
+          "group": "Message / Execution",
+          "jobs": [
+            {
+              "id": "n3",
+              "label": "Printer worker",
+              "seconds": 5,
+              "role": "service",
+              "undo": null,
+              "requires": [],
+              "retries": 0,
+              "timeout": null
+            }
+          ],
+          "join": "all",
+          "subset": [],
+          "when": [],
+          "needsState": null,
+          "state": "Printer worker complete",
+          "kind": "decision",
+          "question": "Print complete?",
+          "shot": "branch",
+          "lines": {
+            "Beginner": "Take one job and print the pages.",
+            "Engineer": "Lease one job to a printer. Write “Printer worker complete” to the message record.",
+            "Architect": "A short lease can expire during a large print job.",
+            "Business": "The printer owns the current attempt."
+          }
+        },
+        {
+          "group": "Message / Outcome",
+          "jobs": [
+            {
+              "id": "n4",
+              "label": "Acknowledgment",
+              "seconds": 5,
+              "role": "service",
+              "undo": null,
+              "requires": [],
+              "retries": 0,
+              "timeout": null
+            }
+          ],
+          "join": "all",
+          "subset": [],
+          "when": [
+            {
+              "decision": "n3",
+              "yes": true
+            }
+          ],
+          "needsState": null,
+          "state": "Acknowledgment complete",
+          "kind": "terminal",
+          "question": null,
+          "shot": "overview",
+          "lines": {
+            "Beginner": "Confirm success so the queue can remove the job.",
+            "Engineer": "Acknowledge the lease. Write “Acknowledgment complete” to the message record.",
+            "Architect": "A lost acknowledgment can cause duplicate printing.",
+            "Business": "The operator sees the job leave the backlog."
+          }
+        },
+        {
+          "group": "Message / Outcome",
+          "jobs": [
+            {
+              "id": "n5",
+              "label": "Redelivery",
+              "seconds": 5,
+              "role": "vehicle",
+              "undo": null,
+              "requires": [],
+              "retries": 0,
+              "timeout": null
+            }
+          ],
+          "join": "all",
+          "subset": [],
+          "when": [
+            {
+              "decision": "n3",
+              "yes": false
+            }
+          ],
+          "needsState": null,
+          "state": "Pending retry",
+          "kind": "terminal",
+          "question": null,
+          "shot": "overview",
+          "lines": {
+            "Beginner": "A paper jam stops printing. Without confirmation the queue makes the job available again.",
+            "Engineer": "Requeue the original job key. Write “Pending retry” to the message record.",
+            "Architect": "A retry limit prevents one broken job from monopolizing a printer.",
+            "Business": "Staff can address the jam without losing the request."
+          }
+        }
+      ],
+      "version": 3,
+      "source": "Local story",
+      "prompt": "Teach a novice why a message queue helps during a rush",
+      "audience": "Beginner",
+      "choices": []
+    },
+    "repaired": false,
+    "firstPass": true,
+    "ms": 0.46
+  },
+  {
+    "i": 3,
+    "mode": "deterministic",
+    "shape": "decision",
+    "attempts": 0,
+    "usdReserved": 0,
+    "tokens": 0,
+    "success": true,
+    "accepted": true,
+    "edit": null,
+    "covered": 3,
+    "extras": [
+      "candidates"
+    ],
+    "ordered": true,
+    "valid": true,
+    "structure": "[[\"decision\",\"all\",[[false,-1,[],0,false]],[]],[\"task\",\"all\",[[false,-1,[],0,false]],[[0,true]]],[\"task\",\"all\",[[false,-1,[],0,false]],[[0,true]]],[\"terminal\",\"all\",[[false,-1,[],0,false]],[[0,true]]],[\"terminal\",\"all\",[[false,-1,[],0,false]],[[0,false]]]]",
+    "branch": true,
+    "dependency": true,
+    "narrative": true,
+    "terminology": [],
+    "layoutRisk": false,
+    "repaired": false,
+    "firstPass": true,
+    "ms": 0.749
+  },
+  {
+    "i": 4,
+    "mode": "deterministic",
+    "shape": "linear",
+    "attempts": 0,
+    "usdReserved": 0,
+    "tokens": 0,
+    "success": true,
+    "accepted": true,
+    "edit": null,
+    "covered": 3,
+    "extras": [
+      "purchase match"
+    ],
+    "ordered": true,
+    "valid": true,
+    "structure": "[[\"task\",\"all\",[[false,-1,[],0,false]],[]],[\"task\",\"all\",[[false,-1,[],0,false]],[]],[\"approval\",\"all\",[[false,-1,[],0,false]],[]],[\"terminal\",\"all\",[[false,-1,[],0,false]],[[2,true]]],[\"terminal\",\"all\",[[false,-1,[],0,false]],[[2,false]]]]",
+    "branch": true,
+    "dependency": true,
+    "narrative": true,
+    "terminology": [],
+    "layoutRisk": false,
+    "repaired": false,
+    "firstPass": true,
+    "ms": 0.726
+  },
+  {
+    "i": 5,
+    "mode": "deterministic",
+    "shape": "linear",
+    "attempts": 0,
+    "usdReserved": 0,
+    "tokens": 0,
+    "success": true,
+    "accepted": true,
+    "edit": null,
+    "covered": 4,
+    "extras": [
+      "task planning",
+      "file selection",
+      "proposed changes",
+      "validation"
+    ],
+    "ordered": true,
+    "valid": true,
+    "structure": "[[\"task\",\"all\",[[false,-1,[],0,false]],[]],[\"task\",\"all\",[[false,-1,[],0,false]],[]],[\"task\",\"all\",[[false,-1,[],0,false]],[]],[\"task\",\"all\",[[false,-1,[],0,false]],[]],[\"task\",\"all\",[[false,-1,[],0,false]],[]],[\"task\",\"all\",[[false,-1,[],0,false]],[]],[\"decision\",\"all\",[[false,-1,[],0,false]],[]],[\"approval\",\"all\",[[false,-1,[],0,false]],[[6,true]]],[\"terminal\",\"all\",[[false,-1,[],0,false]],[[6,true],[7,true]]],[\"terminal\",\"all\",[[false,-1,[],0,false]],[[6,false]]],[\"terminal\",\"all\",[[false,-1,[],0,false]],[[6,true],[7,false]]]]",
+    "branch": true,
+    "dependency": true,
+    "narrative": true,
+    "terminology": [],
+    "layoutRisk": false,
+    "repaired": false,
+    "firstPass": true,
+    "ms": 0.58
+  },
+  {
+    "i": 6,
+    "mode": "deterministic",
+    "shape": "linear",
+    "attempts": 0,
+    "usdReserved": 0,
+    "tokens": 0,
+    "success": true,
+    "accepted": true,
+    "edit": null,
+    "covered": 3,
+    "extras": [
+      "ride confirmation",
+      "rematch"
+    ],
+    "ordered": true,
+    "valid": true,
+    "structure": "[[\"task\",\"all\",[[false,-1,[],0,false]],[]],[\"task\",\"all\",[[false,-1,[],0,false]],[]],[\"decision\",\"all\",[[false,-1,[],0,false]],[]],[\"terminal\",\"all\",[[false,-1,[],0,false]],[[2,true]]],[\"terminal\",\"all\",[[false,-1,[],0,false]],[[2,false]]]]",
+    "branch": true,
+    "dependency": true,
+    "narrative": true,
+    "terminology": [],
+    "layoutRisk": false,
+    "repaired": false,
+    "firstPass": true,
+    "ms": 0.659
+  },
+  {
+    "i": 7,
+    "mode": "deterministic",
+    "shape": "linear",
+    "attempts": 0,
+    "usdReserved": 0,
+    "tokens": 0,
+    "success": true,
+    "accepted": true,
+    "edit": null,
+    "covered": 3,
+    "extras": [
+      "knowledge search",
+      "escalation"
+    ],
+    "ordered": true,
+    "valid": true,
+    "structure": "[[\"task\",\"all\",[[false,-1,[],0,false]],[]],[\"decision\",\"all\",[[false,-1,[],0,false]],[]],[\"task\",\"all\",[[false,-1,[],0,false]],[[1,true]]],[\"terminal\",\"all\",[[false,-1,[],0,false]],[[1,true]]],[\"terminal\",\"all\",[[false,-1,[],0,false]],[[1,false]]]]",
+    "branch": true,
+    "dependency": true,
+    "narrative": true,
+    "terminology": [],
+    "layoutRisk": false,
+    "repaired": false,
+    "firstPass": true,
+    "ms": 0.489
+  },
+  {
+    "i": 8,
+    "mode": "deterministic",
+    "shape": "linear",
+    "attempts": 0,
+    "usdReserved": 0,
+    "tokens": 0,
+    "success": true,
+    "accepted": true,
+    "edit": null,
+    "covered": 3,
+    "extras": [
+      "report",
+      "reconciliation"
+    ],
+    "ordered": true,
+    "valid": true,
+    "structure": "[[\"task\",\"all\",[[false,-1,[],0,false]],[]],[\"decision\",\"all\",[[false,-1,[],0,false]],[]],[\"task\",\"all\",[[false,-1,[],0,false]],[[1,true]]],[\"terminal\",\"all\",[[false,-1,[],0,false]],[[1,true]]],[\"terminal\",\"all\",[[false,-1,[],0,false]],[[1,false]]]]",
+    "branch": true,
+    "dependency": true,
+    "narrative": true,
+    "terminology": [],
+    "layoutRisk": false,
+    "repaired": false,
+    "firstPass": true,
+    "ms": 0.499
+  },
+  {
+    "i": 9,
+    "mode": "deterministic",
+    "shape": "linear",
+    "attempts": 0,
+    "usdReserved": 0,
+    "tokens": 0,
+    "success": true,
+    "accepted": true,
+    "edit": null,
+    "covered": 3,
+    "extras": [
+      "release record",
+      "rollback"
+    ],
+    "ordered": true,
+    "valid": true,
+    "structure": "[[\"task\",\"all\",[[false,-1,[],0,false]],[]],[\"task\",\"all\",[[false,-1,[],0,false]],[]],[\"decision\",\"all\",[[false,-1,[],0,false]],[]],[\"terminal\",\"all\",[[false,-1,[],0,false]],[[2,true]]],[\"terminal\",\"all\",[[false,-1,[],0,false]],[[2,false]]]]",
+    "branch": true,
+    "dependency": true,
+    "narrative": true,
+    "terminology": [],
+    "layoutRisk": false,
+    "repaired": false,
+    "firstPass": true,
+    "ms": 0.403
+  },
+  {
+    "i": 10,
+    "mode": "deterministic",
+    "shape": "fork",
+    "attempts": 0,
+    "usdReserved": 0,
+    "tokens": 0,
+    "success": true,
+    "accepted": true,
+    "edit": null,
+    "covered": 3,
+    "extras": [
+      "payment authorization",
+      "food preparation",
+      "courier assignment",
+      "courier availability",
+      "pickup",
+      "live tracking",
+      "notification",
+      "payment failure",
+      "courier unavailable"
+    ],
+    "ordered": true,
+    "valid": true,
+    "structure": "[[\"task\",\"all\",[[false,-1,[],0,false]],[]],[\"task\",\"all\",[[false,-1,[],0,false]],[]],[\"decision\",\"all\",[[false,-1,[],0,false]],[]],[\"decision\",\"all\",[[false,-1,[],0,false]],[[2,true]]],[\"task\",\"all\",[[false,-1,[],0,false],[false,-1,[],0,false]],[[2,true],[3,true]]],[\"decision\",\"all\",[[false,-1,[],0,false]],[[2,true],[3,true]]],[\"task\",\"all\",[[false,-1,[],0,false]],[[2,true],[3,true],[6,true]]],[\"async\",\"all\",[[false,-1,[],0,false]],[[2,true],[3,true],[6,true]]],[\"task\",\"all\",[[false,-1,[],0,false]],[[2,true],[3,true],[6,true]]],[\"terminal\",\"all\",[[false,-1,[],0,false]],[[2,true],[3,true],[6,true]]],[\"terminal\",\"all\",[[false,-1,[],0,false]],[[2,false]]],[\"terminal\",\"all\",[[false,2,[],0,false]],[[2,true],[3,false]]],[\"terminal\",\"all\",[[false,2,[],0,false]],[[2,true],[3,true],[6,false]]]]",
+    "branch": true,
+    "dependency": true,
+    "narrative": true,
+    "terminology": [],
+    "layoutRisk": false,
+    "repaired": false,
+    "firstPass": true,
+    "ms": 2.547
+  },
+  {
+    "i": 11,
+    "mode": "deterministic",
+    "shape": "linear",
+    "attempts": 0,
+    "usdReserved": 0,
+    "tokens": 0,
+    "success": true,
+    "accepted": true,
+    "edit": null,
+    "covered": 3,
+    "extras": [
+      "product selection",
+      "inventory reservation",
+      "payment authorization",
+      "address check",
+      "payment result",
+      "order confirmation",
+      "shipping",
+      "inventory failure",
+      "payment failure",
+      "release reservation"
+    ],
+    "ordered": true,
+    "valid": true,
+    "structure": "[[\"task\",\"all\",[[false,-1,[],0,false]],[]],[\"task\",\"all\",[[false,-1,[],0,false]],[]],[\"decision\",\"all\",[[false,-1,[],0,false]],[]],[\"task\",\"all\",[[false,-1,[],0,false],[false,-1,[],0,false]],[[2,true]]],[\"decision\",\"all\",[[false,-1,[],0,false]],[[2,true]]],[\"task\",\"all\",[[false,-1,[],0,false]],[[2,true],[5,true]]],[\"task\",\"all\",[[false,-1,[],0,false]],[[2,true],[5,true]]],[\"task\",\"all\",[[false,-1,[],0,false]],[[2,true],[5,true]]],[\"terminal\",\"all\",[[false,-1,[],0,false]],[[2,true],[5,true]]],[\"terminal\",\"all\",[[false,-1,[],0,false]],[[2,false]]],[\"task\",\"all\",[[false,-1,[],0,false]],[[2,true],[5,false]]],[\"terminal\",\"all\",[[false,2,[],0,false]],[[2,true],[5,false]]]]",
+    "branch": true,
+    "dependency": true,
+    "narrative": true,
+    "terminology": [],
+    "layoutRisk": false,
+    "repaired": false,
+    "firstPass": true,
+    "ms": 0.867
+  },
+  {
+    "i": 12,
+    "mode": "deterministic",
+    "shape": "linear",
+    "attempts": 0,
+    "usdReserved": 0,
+    "tokens": 0,
+    "success": true,
+    "accepted": true,
+    "edit": null,
+    "covered": 2,
+    "extras": [
+      "producer",
+      "acknowledgment",
+      "redelivery"
+    ],
+    "ordered": true,
+    "valid": true,
+    "structure": "[[\"task\",\"all\",[[false,-1,[],0,false]],[]],[\"task\",\"all\",[[false,-1,[],0,false]],[]],[\"decision\",\"all\",[[false,-1,[],0,false]],[]],[\"terminal\",\"all\",[[false,-1,[],0,false]],[[2,true]]],[\"terminal\",\"all\",[[false,-1,[],0,false]],[[2,false]]]]",
+    "branch": true,
+    "dependency": true,
+    "narrative": true,
+    "terminology": [],
+    "layoutRisk": false,
+    "repaired": false,
+    "firstPass": true,
+    "ms": 0.239
+  },
+  {
+    "i": 13,
+    "mode": "deterministic",
+    "shape": "linear",
+    "attempts": 0,
+    "usdReserved": 0,
+    "tokens": 0,
+    "success": false,
+    "failure": "Which steps should happen in order? Try Request → Review + Pricing → Reply. Local stories use the listed topics or arrows.",
+    "repaired": false,
+    "firstPass": false,
+    "ms": 0.254
+  },
+  {
+    "i": 14,
+    "mode": "deterministic",
+    "shape": "linear",
+    "attempts": 0,
+    "usdReserved": 0,
+    "tokens": 0,
+    "success": false,
+    "failure": "Which steps should happen in order? Try Request → Review + Pricing → Reply. Local stories use the listed topics or arrows.",
+    "repaired": false,
+    "firstPass": false,
+    "ms": 0.102
+  },
+  {
+    "i": 15,
+    "mode": "deterministic",
+    "shape": "linear",
+    "attempts": 0,
+    "usdReserved": 0,
+    "tokens": 0,
+    "success": false,
+    "failure": "Which steps should happen in order? Try Request → Review + Pricing → Reply. Local stories use the listed topics or arrows.",
+    "repaired": false,
+    "firstPass": false,
+    "ms": 0.027
+  },
+  {
+    "i": 16,
+    "mode": "deterministic",
+    "shape": "linear",
+    "attempts": 0,
+    "usdReserved": 0,
+    "tokens": 0,
+    "success": false,
+    "failure": "Which steps should happen in order? Try Request → Review + Pricing → Reply. Local stories use the listed topics or arrows.",
+    "repaired": false,
+    "firstPass": false,
+    "ms": 0.023
+  },
+  {
+    "i": 17,
+    "mode": "deterministic",
+    "shape": "linear",
+    "attempts": 0,
+    "usdReserved": 0,
+    "tokens": 0,
+    "success": false,
+    "failure": "Which steps should happen in order? Try Request → Review + Pricing → Reply. Local stories use the listed topics or arrows.",
+    "repaired": false,
+    "firstPass": false,
+    "ms": 0.016
+  },
+  {
+    "i": 18,
+    "mode": "deterministic",
+    "shape": "linear",
+    "attempts": 0,
+    "usdReserved": 0,
+    "tokens": 0,
+    "success": false,
+    "failure": "Which steps should happen in order? Try Request → Review + Pricing → Reply. Local stories use the listed topics or arrows.",
+    "repaired": false,
+    "firstPass": false,
+    "ms": 0.013
+  },
+  {
+    "i": 19,
+    "mode": "deterministic",
+    "shape": "linear",
+    "attempts": 0,
+    "usdReserved": 0,
+    "tokens": 0,
+    "success": false,
+    "failure": "Which steps should happen in order? Try Request → Review + Pricing → Reply. Local stories use the listed topics or arrows.",
+    "repaired": false,
+    "firstPass": false,
+    "ms": 0.012
+  },
+  {
+    "i": 20,
+    "mode": "structured",
+    "shape": "linear",
+    "attempts": 0,
+    "usdReserved": 0,
+    "tokens": 0,
+    "success": true,
+    "accepted": true,
+    "edit": null,
+    "covered": 4,
+    "extras": [],
+    "ordered": true,
+    "valid": true,
+    "structure": "[[\"task\",\"all\",[[false,-1,[],0,false]],[]],[\"task\",\"all\",[[false,-1,[],0,false]],[]],[\"task\",\"all\",[[false,-1,[],0,false]],[]],[\"terminal\",\"all\",[[false,-1,[],0,false]],[]]]",
+    "branch": true,
+    "dependency": true,
+    "narrative": true,
+    "terminology": [],
+    "layoutRisk": false,
+    "repaired": false,
+    "firstPass": true,
+    "ms": 0.894
+  },
+  {
+    "i": 21,
+    "mode": "structured",
+    "shape": "all",
+    "attempts": 0,
+    "usdReserved": 0,
+    "tokens": 0,
+    "success": true,
+    "accepted": true,
+    "edit": null,
+    "covered": 4,
+    "extras": [],
+    "ordered": true,
+    "valid": true,
+    "structure": "[[\"task\",\"all\",[[false,-1,[],0,false]],[]],[\"task\",\"all\",[[false,-1,[],0,false],[false,-1,[],0,false]],[]],[\"terminal\",\"all\",[[false,-1,[],0,false]],[]]]",
+    "branch": true,
+    "dependency": true,
+    "narrative": true,
+    "terminology": [],
+    "layoutRisk": false,
+    "repaired": false,
+    "firstPass": true,
+    "ms": 0.32
+  },
+  {
+    "i": 22,
+    "mode": "structured",
+    "shape": "any",
+    "attempts": 0,
+    "usdReserved": 0,
+    "tokens": 0,
+    "success": true,
+    "accepted": true,
+    "edit": null,
+    "covered": 4,
+    "extras": [],
+    "ordered": true,
+    "valid": true,
+    "structure": "[[\"task\",\"all\",[[false,-1,[],0,false]],[]],[\"task\",\"any\",[[false,-1,[],0,false],[false,-1,[],0,false]],[]],[\"terminal\",\"all\",[[false,-1,[],0,false]],[]]]",
+    "branch": true,
+    "dependency": true,
+    "narrative": true,
+    "terminology": [],
+    "layoutRisk": false,
+    "repaired": false,
+    "firstPass": true,
+    "ms": 0.336
+  },
+  {
+    "i": 23,
+    "mode": "structured",
+    "shape": "subset",
+    "attempts": 0,
+    "usdReserved": 0,
+    "tokens": 0,
+    "success": true,
+    "accepted": true,
+    "edit": null,
+    "covered": 5,
+    "extras": [],
+    "ordered": true,
+    "valid": true,
+    "structure": "[[\"task\",\"all\",[[false,-1,[],0,false]],[]],[\"task\",\"subset\",[[true,-1,[],0,false],[true,-1,[],0,false],[false,-1,[],0,false]],[]],[\"terminal\",\"all\",[[false,-1,[],0,false]],[]]]",
+    "branch": true,
+    "dependency": true,
+    "narrative": true,
+    "terminology": [],
+    "layoutRisk": false,
+    "output": {
+      "title": "Workflow study",
+      "objective": "Follow one example through the supplied operations and check when each handoff can proceed.",
+      "missing": [
+        "Real implementation and timing"
+      ],
+      "assumptions": [
+        "Illustrative example. Names, fields and timings are fictional. No company internals are verified."
+      ],
+      "unsupported": [
+        "No live transactions or measured simulation."
+      ],
+      "object": {
+        "id": "CAS-1042",
+        "name": "Case",
+        "fields": [
+          {
+            "key": "Example",
+            "value": "Sample record"
+          }
+        ]
+      },
+      "steps": [
+        {
+          "group": "Workflow",
+          "jobs": [
+            {
+              "id": "j0_0",
+              "label": "Kiln intake",
+              "seconds": 5,
+              "role": "service",
+              "undo": null,
+              "requires": [],
+              "retries": 0,
+              "timeout": null
+            }
+          ],
+          "join": "all",
+          "subset": [],
+          "when": [],
+          "needsState": null,
+          "state": "Stage 1 complete",
+          "kind": "task",
+          "question": null,
+          "shot": "establish",
+          "lines": {
+            "Beginner": "Pass the case to Kiln intake to begin.",
+            "Engineer": "At Kiln intake, wait for all results before advancing.",
+            "Architect": "If Kiln intake is unavailable, this sequence stalls.",
+            "Business": "Kiln intake owns the next milestone for this case."
+          }
+        },
+        {
+          "group": "Workflow",
+          "jobs": [
+            {
+              "id": "j1_0",
+              "label": "Kiln inspection",
+              "seconds": 5,
+              "role": "service",
+              "undo": null,
+              "requires": [],
+              "retries": 0,
+              "timeout": null
+            },
+            {
+              "id": "j1_1",
+              "label": "Kiln audit",
+              "seconds": 4,
+              "role": "service",
+              "undo": null,
+              "requires": [],
+              "retries": 0,
+              "timeout": null
+            },
+            {
+              "id": "j1_2",
+              "label": "Kiln clearance",
+              "seconds": 3,
+              "role": "service",
+              "undo": null,
+              "requires": [],
+              "retries": 0,
+              "timeout": null
+            }
+          ],
+          "join": "subset",
+          "subset": [
+            "j1_0",
+            "j1_1"
+          ],
+          "when": [],
+          "needsState": null,
+          "state": "Stage 2 complete",
+          "kind": "task",
+          "question": null,
+          "shot": "split",
+          "lines": {
+            "Beginner": "Start Kiln inspection + Kiln audit + Kiln clearance together and wait only for Kiln inspection and Kiln audit.",
+            "Engineer": "At Kiln inspection + Kiln audit + Kiln clearance, wait only for Kiln inspection and Kiln audit before advancing.",
+            "Architect": "To wait only for Kiln inspection and Kiln audit is to set the cancellation boundary for this fork.",
+            "Business": "Kiln inspection + Kiln audit + Kiln clearance owns the next milestone for this case."
+          }
+        },
+        {
+          "group": "Workflow",
+          "jobs": [
+            {
+              "id": "j2_0",
+              "label": "Kiln release",
+              "seconds": 5,
+              "role": "service",
+              "undo": null,
+              "requires": [],
+              "retries": 0,
+              "timeout": null
+            }
+          ],
+          "join": "all",
+          "subset": [],
+          "when": [],
+          "needsState": null,
+          "state": "Stage 3 complete",
+          "kind": "terminal",
+          "question": null,
+          "shot": "overview",
+          "lines": {
+            "Beginner": "Pass the case to Kiln release after the previous handoff.",
+            "Engineer": "At Kiln release, wait for all results before advancing.",
+            "Architect": "If Kiln release is unavailable, this sequence stalls.",
+            "Business": "Kiln release owns the next milestone for this case."
+          }
+        }
+      ],
+      "version": 3,
+      "source": "Local story",
+      "prompt": "Kiln intake → Kiln inspection + Kiln audit + Kiln clearance → Kiln release (wait only for Kiln inspection and Kiln audit)",
+      "audience": "Beginner",
+      "choices": []
+    },
+    "repaired": false,
+    "firstPass": true,
+    "ms": 0.456
+  },
+  {
+    "i": 24,
+    "mode": "structured",
+    "shape": "nested",
+    "attempts": 0,
+    "usdReserved": 0,
+    "tokens": 0,
+    "success": true,
+    "accepted": true,
+    "edit": null,
+    "covered": 5,
+    "extras": [
+      "approved",
+      "outcome"
+    ],
+    "ordered": true,
+    "valid": true,
+    "structure": "[[\"task\",\"all\",[[false,-1,[],0,false]],[]],[\"decision\",\"all\",[[false,-1,[],0,false]],[]],[\"task\",\"all\",[[false,-1,[],0,false]],[[1,true]]],[\"decision\",\"all\",[[false,-1,[],0,false]],[[1,true]]],[\"task\",\"all\",[[false,-1,[],0,false]],[[1,true],[3,true]]],[\"task\",\"all\",[[false,-1,[],0,false]],[[1,true],[3,false]]],[\"task\",\"all\",[[false,-1,[],0,false]],[[1,false]]],[\"terminal\",\"all\",[[false,-1,[],0,false]],[]]]",
+    "branch": true,
+    "dependency": true,
+    "narrative": true,
+    "terminology": [],
+    "layoutRisk": false,
+    "repaired": false,
+    "firstPass": true,
+    "ms": 4.165
+  },
+  {
+    "i": 25,
+    "mode": "structured",
+    "shape": "compensate",
+    "attempts": 0,
+    "usdReserved": 0,
+    "tokens": 0,
+    "success": true,
+    "accepted": true,
+    "edit": null,
+    "covered": 4,
+    "extras": [
+      "outcome"
+    ],
+    "ordered": true,
+    "valid": true,
+    "structure": "[[\"task\",\"all\",[[false,-1,[],0,false]],[]],[\"decision\",\"all\",[[false,-1,[],0,false]],[]],[\"task\",\"all\",[[false,0,[],0,false]],[[1,true]]],[\"task\",\"all\",[[false,-1,[],0,false]],[[1,false]]],[\"terminal\",\"all\",[[false,-1,[],0,false]],[]]]",
+    "branch": true,
+    "dependency": true,
+    "narrative": true,
+    "terminology": [],
+    "layoutRisk": false,
+    "repaired": false,
+    "firstPass": true,
+    "ms": 0.729
+  },
+  {
+    "i": 26,
+    "mode": "structured",
+    "shape": "linear",
+    "attempts": 0,
+    "usdReserved": 0,
+    "tokens": 0,
+    "success": true,
+    "accepted": true,
+    "edit": true,
+    "covered": 3,
+    "extras": [],
+    "ordered": true,
+    "valid": true,
+    "structure": "[[\"task\",\"all\",[[false,-1,[],0,false]],[]],[\"task\",\"all\",[[false,-1,[],0,false]],[]],[\"terminal\",\"all\",[[false,-1,[],0,false]],[]]]",
+    "branch": true,
+    "dependency": true,
+    "narrative": true,
+    "terminology": [],
+    "layoutRisk": false,
+    "repaired": false,
+    "firstPass": true,
+    "ms": 1.852
+  },
+  {
+    "i": 27,
+    "mode": "structured",
+    "shape": "linear",
+    "attempts": 0,
+    "usdReserved": 0,
+    "tokens": 0,
+    "success": true,
+    "accepted": true,
+    "edit": null,
+    "covered": 4,
+    "extras": [],
+    "ordered": true,
+    "valid": true,
+    "structure": "[[\"task\",\"all\",[[false,-1,[],0,false]],[]],[\"task\",\"all\",[[false,-1,[],0,false]],[]],[\"task\",\"all\",[[false,-1,[],0,false]],[]],[\"terminal\",\"all\",[[false,-1,[],0,false]],[]]]",
+    "branch": true,
+    "dependency": true,
+    "narrative": true,
+    "terminology": [],
+    "layoutRisk": false,
+    "repaired": false,
+    "firstPass": true,
+    "ms": 0.245
+  },
+  {
+    "i": 28,
+    "mode": "structured",
+    "shape": "all",
+    "attempts": 0,
+    "usdReserved": 0,
+    "tokens": 0,
+    "success": true,
+    "accepted": true,
+    "edit": null,
+    "covered": 4,
+    "extras": [],
+    "ordered": true,
+    "valid": true,
+    "structure": "[[\"task\",\"all\",[[false,-1,[],0,false]],[]],[\"task\",\"all\",[[false,-1,[],0,false],[false,-1,[],0,false]],[]],[\"terminal\",\"all\",[[false,-1,[],0,false]],[]]]",
+    "branch": true,
+    "dependency": true,
+    "narrative": true,
+    "terminology": [],
+    "layoutRisk": false,
+    "repaired": false,
+    "firstPass": true,
+    "ms": 0.224
+  },
+  {
+    "i": 29,
+    "mode": "structured",
+    "shape": "any",
+    "attempts": 0,
+    "usdReserved": 0,
+    "tokens": 0,
+    "success": true,
+    "accepted": true,
+    "edit": null,
+    "covered": 4,
+    "extras": [],
+    "ordered": true,
+    "valid": true,
+    "structure": "[[\"task\",\"all\",[[false,-1,[],0,false]],[]],[\"task\",\"any\",[[false,-1,[],0,false],[false,-1,[],0,false]],[]],[\"terminal\",\"all\",[[false,-1,[],0,false]],[]]]",
+    "branch": true,
+    "dependency": true,
+    "narrative": true,
+    "terminology": [],
+    "layoutRisk": false,
+    "repaired": false,
+    "firstPass": true,
+    "ms": 0.167
+  },
+  {
+    "i": 30,
+    "mode": "structured",
+    "shape": "subset",
+    "attempts": 0,
+    "usdReserved": 0,
+    "tokens": 0,
+    "success": true,
+    "accepted": true,
+    "edit": null,
+    "covered": 5,
+    "extras": [],
+    "ordered": true,
+    "valid": true,
+    "structure": "[[\"task\",\"all\",[[false,-1,[],0,false]],[]],[\"task\",\"subset\",[[true,-1,[],0,false],[true,-1,[],0,false],[false,-1,[],0,false]],[]],[\"terminal\",\"all\",[[false,-1,[],0,false]],[]]]",
+    "branch": true,
+    "dependency": true,
+    "narrative": true,
+    "terminology": [],
+    "layoutRisk": true,
+    "repaired": false,
+    "firstPass": true,
+    "ms": 0.305
+  },
+  {
+    "i": 31,
+    "mode": "structured",
+    "shape": "nested",
+    "attempts": 0,
+    "usdReserved": 0,
+    "tokens": 0,
+    "success": true,
+    "accepted": true,
+    "edit": null,
+    "covered": 5,
+    "extras": [
+      "approved",
+      "outcome"
+    ],
+    "ordered": true,
+    "valid": true,
+    "structure": "[[\"task\",\"all\",[[false,-1,[],0,false]],[]],[\"decision\",\"all\",[[false,-1,[],0,false]],[]],[\"task\",\"all\",[[false,-1,[],0,false]],[[1,true]]],[\"decision\",\"all\",[[false,-1,[],0,false]],[[1,true]]],[\"task\",\"all\",[[false,-1,[],0,false]],[[1,true],[3,true]]],[\"task\",\"all\",[[false,-1,[],0,false]],[[1,true],[3,false]]],[\"task\",\"all\",[[false,-1,[],0,false]],[[1,false]]],[\"terminal\",\"all\",[[false,-1,[],0,false]],[]]]",
+    "branch": true,
+    "dependency": true,
+    "narrative": true,
+    "terminology": [],
+    "layoutRisk": false,
+    "repaired": false,
+    "firstPass": true,
+    "ms": 2.46
+  },
+  {
+    "i": 32,
+    "mode": "structured",
+    "shape": "compensate",
+    "attempts": 0,
+    "usdReserved": 0,
+    "tokens": 0,
+    "success": true,
+    "accepted": true,
+    "edit": null,
+    "covered": 4,
+    "extras": [
+      "outcome"
+    ],
+    "ordered": true,
+    "valid": true,
+    "structure": "[[\"task\",\"all\",[[false,-1,[],0,false]],[]],[\"decision\",\"all\",[[false,-1,[],0,false]],[]],[\"task\",\"all\",[[false,0,[],0,false]],[[1,true]]],[\"task\",\"all\",[[false,-1,[],0,false]],[[1,false]]],[\"terminal\",\"all\",[[false,-1,[],0,false]],[]]]",
+    "branch": true,
+    "dependency": true,
+    "narrative": true,
+    "terminology": [],
+    "layoutRisk": false,
+    "repaired": false,
+    "firstPass": true,
+    "ms": 0.526
+  },
+  {
+    "i": 33,
+    "mode": "structured",
+    "shape": "linear",
+    "attempts": 0,
+    "usdReserved": 0,
+    "tokens": 0,
+    "success": true,
+    "accepted": true,
+    "edit": true,
+    "covered": 3,
+    "extras": [],
+    "ordered": true,
+    "valid": true,
+    "structure": "[[\"task\",\"all\",[[false,-1,[],0,false]],[]],[\"task\",\"all\",[[false,-1,[],0,false]],[]],[\"terminal\",\"all\",[[false,-1,[],0,false]],[]]]",
+    "branch": true,
+    "dependency": true,
+    "narrative": true,
+    "terminology": [],
+    "layoutRisk": false,
+    "repaired": false,
+    "firstPass": true,
+    "ms": 1.048
+  },
+  {
+    "i": 34,
+    "mode": "structured",
+    "shape": "linear",
+    "attempts": 0,
+    "usdReserved": 0,
+    "tokens": 0,
+    "success": true,
+    "accepted": true,
+    "edit": null,
+    "covered": 4,
+    "extras": [],
+    "ordered": true,
+    "valid": true,
+    "structure": "[[\"task\",\"all\",[[false,-1,[],0,false]],[]],[\"task\",\"all\",[[false,-1,[],0,false]],[]],[\"task\",\"all\",[[false,-1,[],0,false]],[]],[\"terminal\",\"all\",[[false,-1,[],0,false]],[]]]",
+    "branch": true,
+    "dependency": true,
+    "narrative": true,
+    "terminology": [],
+    "layoutRisk": false,
+    "repaired": false,
+    "firstPass": true,
+    "ms": 0.281
+  },
+  {
+    "i": 35,
+    "mode": "structured",
+    "shape": "all",
+    "attempts": 0,
+    "usdReserved": 0,
+    "tokens": 0,
+    "success": true,
+    "accepted": true,
+    "edit": null,
+    "covered": 4,
+    "extras": [],
+    "ordered": true,
+    "valid": true,
+    "structure": "[[\"task\",\"all\",[[false,-1,[],0,false]],[]],[\"task\",\"all\",[[false,-1,[],0,false],[false,-1,[],0,false]],[]],[\"terminal\",\"all\",[[false,-1,[],0,false]],[]]]",
+    "branch": true,
+    "dependency": true,
+    "narrative": true,
+    "terminology": [],
+    "layoutRisk": false,
+    "repaired": false,
+    "firstPass": true,
+    "ms": 0.157
+  },
+  {
+    "i": 36,
+    "mode": "structured",
+    "shape": "any",
+    "attempts": 0,
+    "usdReserved": 0,
+    "tokens": 0,
+    "success": true,
+    "accepted": true,
+    "edit": null,
+    "covered": 4,
+    "extras": [],
+    "ordered": true,
+    "valid": true,
+    "structure": "[[\"task\",\"all\",[[false,-1,[],0,false]],[]],[\"task\",\"any\",[[false,-1,[],0,false],[false,-1,[],0,false]],[]],[\"terminal\",\"all\",[[false,-1,[],0,false]],[]]]",
+    "branch": true,
+    "dependency": true,
+    "narrative": true,
+    "terminology": [],
+    "layoutRisk": false,
+    "repaired": false,
+    "firstPass": true,
+    "ms": 0.145
+  },
+  {
+    "i": 37,
+    "mode": "structured",
+    "shape": "subset",
+    "attempts": 0,
+    "usdReserved": 0,
+    "tokens": 0,
+    "success": true,
+    "accepted": true,
+    "edit": null,
+    "covered": 5,
+    "extras": [],
+    "ordered": true,
+    "valid": true,
+    "structure": "[[\"task\",\"all\",[[false,-1,[],0,false]],[]],[\"task\",\"subset\",[[true,-1,[],0,false],[true,-1,[],0,false],[false,-1,[],0,false]],[]],[\"terminal\",\"all\",[[false,-1,[],0,false]],[]]]",
+    "branch": true,
+    "dependency": true,
+    "narrative": true,
+    "terminology": [],
+    "layoutRisk": true,
+    "repaired": false,
+    "firstPass": true,
+    "ms": 0.174
+  },
+  {
+    "i": 38,
+    "mode": "structured",
+    "shape": "nested",
+    "attempts": 0,
+    "usdReserved": 0,
+    "tokens": 0,
+    "success": true,
+    "accepted": true,
+    "edit": null,
+    "covered": 5,
+    "extras": [
+      "approved",
+      "outcome"
+    ],
+    "ordered": true,
+    "valid": true,
+    "structure": "[[\"task\",\"all\",[[false,-1,[],0,false]],[]],[\"decision\",\"all\",[[false,-1,[],0,false]],[]],[\"task\",\"all\",[[false,-1,[],0,false]],[[1,true]]],[\"decision\",\"all\",[[false,-1,[],0,false]],[[1,true]]],[\"task\",\"all\",[[false,-1,[],0,false]],[[1,true],[3,true]]],[\"task\",\"all\",[[false,-1,[],0,false]],[[1,true],[3,false]]],[\"task\",\"all\",[[false,-1,[],0,false]],[[1,false]]],[\"terminal\",\"all\",[[false,-1,[],0,false]],[]]]",
+    "branch": true,
+    "dependency": true,
+    "narrative": true,
+    "terminology": [],
+    "layoutRisk": false,
+    "repaired": false,
+    "firstPass": true,
+    "ms": 0.453
+  },
+  {
+    "i": 39,
+    "mode": "structured",
+    "shape": "compensate",
+    "attempts": 0,
+    "usdReserved": 0,
+    "tokens": 0,
+    "success": true,
+    "accepted": true,
+    "edit": null,
+    "covered": 4,
+    "extras": [
+      "outcome"
+    ],
+    "ordered": true,
+    "valid": true,
+    "structure": "[[\"task\",\"all\",[[false,-1,[],0,false]],[]],[\"decision\",\"all\",[[false,-1,[],0,false]],[]],[\"task\",\"all\",[[false,0,[],0,false]],[[1,true]]],[\"task\",\"all\",[[false,-1,[],0,false]],[[1,false]]],[\"terminal\",\"all\",[[false,-1,[],0,false]],[]]]",
+    "branch": true,
+    "dependency": true,
+    "narrative": true,
+    "terminology": [],
+    "layoutRisk": false,
+    "repaired": false,
+    "firstPass": true,
+    "ms": 0.274
+  },
+  {
+    "i": 40,
+    "mode": "structured",
+    "shape": "linear",
+    "attempts": 0,
+    "usdReserved": 0,
+    "tokens": 0,
+    "success": true,
+    "accepted": true,
+    "edit": true,
+    "covered": 3,
+    "extras": [],
+    "ordered": true,
+    "valid": true,
+    "structure": "[[\"task\",\"all\",[[false,-1,[],0,false]],[]],[\"task\",\"all\",[[false,-1,[],0,false]],[]],[\"terminal\",\"all\",[[false,-1,[],0,false]],[]]]",
+    "branch": true,
+    "dependency": true,
+    "narrative": true,
+    "terminology": [],
+    "layoutRisk": false,
+    "repaired": false,
+    "firstPass": true,
+    "ms": 1.121
+  },
+  {
+    "i": 41,
+    "mode": "structured",
+    "shape": "linear",
+    "attempts": 0,
+    "usdReserved": 0,
+    "tokens": 0,
+    "success": true,
+    "accepted": true,
+    "edit": null,
+    "covered": 4,
+    "extras": [],
+    "ordered": true,
+    "valid": true,
+    "structure": "[[\"task\",\"all\",[[false,-1,[],0,false]],[]],[\"task\",\"all\",[[false,-1,[],0,false]],[]],[\"task\",\"all\",[[false,-1,[],0,false]],[]],[\"terminal\",\"all\",[[false,-1,[],0,false]],[]]]",
+    "branch": true,
+    "dependency": true,
+    "narrative": true,
+    "terminology": [],
+    "layoutRisk": false,
+    "repaired": false,
+    "firstPass": true,
+    "ms": 0.187
+  },
+  {
+    "i": 42,
+    "mode": "structured",
+    "shape": "all",
+    "attempts": 0,
+    "usdReserved": 0,
+    "tokens": 0,
+    "success": true,
+    "accepted": true,
+    "edit": null,
+    "covered": 4,
+    "extras": [],
+    "ordered": true,
+    "valid": true,
+    "structure": "[[\"task\",\"all\",[[false,-1,[],0,false]],[]],[\"task\",\"all\",[[false,-1,[],0,false],[false,-1,[],0,false]],[]],[\"terminal\",\"all\",[[false,-1,[],0,false]],[]]]",
+    "branch": true,
+    "dependency": true,
+    "narrative": true,
+    "terminology": [],
+    "layoutRisk": false,
+    "repaired": false,
+    "firstPass": true,
+    "ms": 0.819
+  },
+  {
+    "i": 43,
+    "mode": "structured",
+    "shape": "any",
+    "attempts": 0,
+    "usdReserved": 0,
+    "tokens": 0,
+    "success": true,
+    "accepted": true,
+    "edit": null,
+    "covered": 4,
+    "extras": [],
+    "ordered": true,
+    "valid": true,
+    "structure": "[[\"task\",\"all\",[[false,-1,[],0,false]],[]],[\"task\",\"any\",[[false,-1,[],0,false],[false,-1,[],0,false]],[]],[\"terminal\",\"all\",[[false,-1,[],0,false]],[]]]",
+    "branch": true,
+    "dependency": true,
+    "narrative": true,
+    "terminology": [],
+    "layoutRisk": false,
+    "repaired": false,
+    "firstPass": true,
+    "ms": 0.247
+  },
+  {
+    "i": 44,
+    "mode": "structured",
+    "shape": "subset",
+    "attempts": 0,
+    "usdReserved": 0,
+    "tokens": 0,
+    "success": true,
+    "accepted": true,
+    "edit": null,
+    "covered": 5,
+    "extras": [],
+    "ordered": true,
+    "valid": true,
+    "structure": "[[\"task\",\"all\",[[false,-1,[],0,false]],[]],[\"task\",\"subset\",[[true,-1,[],0,false],[true,-1,[],0,false],[false,-1,[],0,false]],[]],[\"terminal\",\"all\",[[false,-1,[],0,false]],[]]]",
+    "branch": true,
+    "dependency": true,
+    "narrative": true,
+    "terminology": [],
+    "layoutRisk": true,
+    "repaired": false,
+    "firstPass": true,
+    "ms": 0.364
+  },
+  {
+    "i": 45,
+    "mode": "structured",
+    "shape": "nested",
+    "attempts": 0,
+    "usdReserved": 0,
+    "tokens": 0,
+    "success": true,
+    "accepted": true,
+    "edit": null,
+    "covered": 5,
+    "extras": [
+      "approved",
+      "outcome"
+    ],
+    "ordered": true,
+    "valid": true,
+    "structure": "[[\"task\",\"all\",[[false,-1,[],0,false]],[]],[\"decision\",\"all\",[[false,-1,[],0,false]],[]],[\"task\",\"all\",[[false,-1,[],0,false]],[[1,true]]],[\"decision\",\"all\",[[false,-1,[],0,false]],[[1,true]]],[\"task\",\"all\",[[false,-1,[],0,false]],[[1,true],[3,true]]],[\"task\",\"all\",[[false,-1,[],0,false]],[[1,true],[3,false]]],[\"task\",\"all\",[[false,-1,[],0,false]],[[1,false]]],[\"terminal\",\"all\",[[false,-1,[],0,false]],[]]]",
+    "branch": true,
+    "dependency": true,
+    "narrative": true,
+    "terminology": [],
+    "layoutRisk": false,
+    "repaired": false,
+    "firstPass": true,
+    "ms": 0.575
+  },
+  {
+    "i": 46,
+    "mode": "structured",
+    "shape": "compensate",
+    "attempts": 0,
+    "usdReserved": 0,
+    "tokens": 0,
+    "success": true,
+    "accepted": true,
+    "edit": null,
+    "covered": 4,
+    "extras": [
+      "outcome"
+    ],
+    "ordered": true,
+    "valid": true,
+    "structure": "[[\"task\",\"all\",[[false,-1,[],0,false]],[]],[\"decision\",\"all\",[[false,-1,[],0,false]],[]],[\"task\",\"all\",[[false,0,[],0,false]],[[1,true]]],[\"task\",\"all\",[[false,-1,[],0,false]],[[1,false]]],[\"terminal\",\"all\",[[false,-1,[],0,false]],[]]]",
+    "branch": true,
+    "dependency": true,
+    "narrative": true,
+    "terminology": [],
+    "layoutRisk": false,
+    "repaired": false,
+    "firstPass": true,
+    "ms": 0.248
+  },
+  {
+    "i": 47,
+    "mode": "structured",
+    "shape": "linear",
+    "attempts": 0,
+    "usdReserved": 0,
+    "tokens": 0,
+    "success": true,
+    "accepted": true,
+    "edit": true,
+    "covered": 3,
+    "extras": [],
+    "ordered": true,
+    "valid": true,
+    "structure": "[[\"task\",\"all\",[[false,-1,[],0,false]],[]],[\"task\",\"all\",[[false,-1,[],0,false]],[]],[\"terminal\",\"all\",[[false,-1,[],0,false]],[]]]",
+    "branch": true,
+    "dependency": true,
+    "narrative": true,
+    "terminology": [],
+    "layoutRisk": false,
+    "repaired": false,
+    "firstPass": true,
+    "ms": 1.133
+  },
+  {
+    "i": 48,
+    "mode": "structured",
+    "shape": "linear",
+    "attempts": 0,
+    "usdReserved": 0,
+    "tokens": 0,
+    "success": true,
+    "accepted": true,
+    "edit": null,
+    "covered": 4,
+    "extras": [],
+    "ordered": true,
+    "valid": true,
+    "structure": "[[\"task\",\"all\",[[false,-1,[],0,false]],[]],[\"task\",\"all\",[[false,-1,[],0,false]],[]],[\"task\",\"all\",[[false,-1,[],0,false]],[]],[\"terminal\",\"all\",[[false,-1,[],0,false]],[]]]",
+    "branch": true,
+    "dependency": true,
+    "narrative": true,
+    "terminology": [],
+    "layoutRisk": false,
+    "repaired": false,
+    "firstPass": true,
+    "ms": 0.127
+  },
+  {
+    "i": 49,
+    "mode": "structured",
+    "shape": "all",
+    "attempts": 0,
+    "usdReserved": 0,
+    "tokens": 0,
+    "success": true,
+    "accepted": true,
+    "edit": null,
+    "covered": 4,
+    "extras": [],
+    "ordered": true,
+    "valid": true,
+    "structure": "[[\"task\",\"all\",[[false,-1,[],0,false]],[]],[\"task\",\"all\",[[false,-1,[],0,false],[false,-1,[],0,false]],[]],[\"terminal\",\"all\",[[false,-1,[],0,false]],[]]]",
+    "branch": true,
+    "dependency": true,
+    "narrative": true,
+    "terminology": [],
+    "layoutRisk": false,
+    "repaired": false,
+    "firstPass": true,
+    "ms": 0.115
+  },
+  {
+    "i": 50,
+    "mode": "structured",
+    "shape": "any",
+    "attempts": 0,
+    "usdReserved": 0,
+    "tokens": 0,
+    "success": true,
+    "accepted": true,
+    "edit": null,
+    "covered": 4,
+    "extras": [],
+    "ordered": true,
+    "valid": true,
+    "structure": "[[\"task\",\"all\",[[false,-1,[],0,false]],[]],[\"task\",\"any\",[[false,-1,[],0,false],[false,-1,[],0,false]],[]],[\"terminal\",\"all\",[[false,-1,[],0,false]],[]]]",
+    "branch": true,
+    "dependency": true,
+    "narrative": true,
+    "terminology": [],
+    "layoutRisk": false,
+    "repaired": false,
+    "firstPass": true,
+    "ms": 0.201
+  },
+  {
+    "i": 51,
+    "mode": "structured",
+    "shape": "subset",
+    "attempts": 0,
+    "usdReserved": 0,
+    "tokens": 0,
+    "success": true,
+    "accepted": true,
+    "edit": null,
+    "covered": 5,
+    "extras": [],
+    "ordered": true,
+    "valid": true,
+    "structure": "[[\"task\",\"all\",[[false,-1,[],0,false]],[]],[\"task\",\"subset\",[[true,-1,[],0,false],[true,-1,[],0,false],[false,-1,[],0,false]],[]],[\"terminal\",\"all\",[[false,-1,[],0,false]],[]]]",
+    "branch": true,
+    "dependency": true,
+    "narrative": true,
+    "terminology": [],
+    "layoutRisk": true,
+    "repaired": false,
+    "firstPass": true,
+    "ms": 0.274
+  },
+  {
+    "i": 52,
+    "mode": "structured",
+    "shape": "nested",
+    "attempts": 0,
+    "usdReserved": 0,
+    "tokens": 0,
+    "success": true,
+    "accepted": true,
+    "edit": null,
+    "covered": 5,
+    "extras": [
+      "approved",
+      "outcome"
+    ],
+    "ordered": true,
+    "valid": true,
+    "structure": "[[\"task\",\"all\",[[false,-1,[],0,false]],[]],[\"decision\",\"all\",[[false,-1,[],0,false]],[]],[\"task\",\"all\",[[false,-1,[],0,false]],[[1,true]]],[\"decision\",\"all\",[[false,-1,[],0,false]],[[1,true]]],[\"task\",\"all\",[[false,-1,[],0,false]],[[1,true],[3,true]]],[\"task\",\"all\",[[false,-1,[],0,false]],[[1,true],[3,false]]],[\"task\",\"all\",[[false,-1,[],0,false]],[[1,false]]],[\"terminal\",\"all\",[[false,-1,[],0,false]],[]]]",
+    "branch": true,
+    "dependency": true,
+    "narrative": true,
+    "terminology": [],
+    "layoutRisk": false,
+    "repaired": false,
+    "firstPass": true,
+    "ms": 0.64
+  },
+  {
+    "i": 53,
+    "mode": "structured",
+    "shape": "compensate",
+    "attempts": 0,
+    "usdReserved": 0,
+    "tokens": 0,
+    "success": true,
+    "accepted": true,
+    "edit": null,
+    "covered": 4,
+    "extras": [
+      "outcome"
+    ],
+    "ordered": true,
+    "valid": true,
+    "structure": "[[\"task\",\"all\",[[false,-1,[],0,false]],[]],[\"decision\",\"all\",[[false,-1,[],0,false]],[]],[\"task\",\"all\",[[false,0,[],0,false]],[[1,true]]],[\"task\",\"all\",[[false,-1,[],0,false]],[[1,false]]],[\"terminal\",\"all\",[[false,-1,[],0,false]],[]]]",
+    "branch": true,
+    "dependency": true,
+    "narrative": true,
+    "terminology": [],
+    "layoutRisk": false,
+    "repaired": false,
+    "firstPass": true,
+    "ms": 0.414
+  },
+  {
+    "i": 54,
+    "mode": "structured",
+    "shape": "linear",
+    "attempts": 0,
+    "usdReserved": 0,
+    "tokens": 0,
+    "success": true,
+    "accepted": true,
+    "edit": true,
+    "covered": 3,
+    "extras": [],
+    "ordered": true,
+    "valid": true,
+    "structure": "[[\"task\",\"all\",[[false,-1,[],0,false]],[]],[\"task\",\"all\",[[false,-1,[],0,false]],[]],[\"terminal\",\"all\",[[false,-1,[],0,false]],[]]]",
+    "branch": true,
+    "dependency": true,
+    "narrative": true,
+    "terminology": [],
+    "layoutRisk": false,
+    "repaired": false,
+    "firstPass": true,
+    "ms": 3.014
+  },
+  {
+    "i": 55,
+    "mode": "structured",
+    "shape": "linear",
+    "attempts": 0,
+    "usdReserved": 0,
+    "tokens": 0,
+    "success": true,
+    "accepted": true,
+    "edit": null,
+    "covered": 4,
+    "extras": [],
+    "ordered": true,
+    "valid": true,
+    "structure": "[[\"task\",\"all\",[[false,-1,[],0,false]],[]],[\"task\",\"all\",[[false,-1,[],0,false]],[]],[\"task\",\"all\",[[false,-1,[],0,false]],[]],[\"terminal\",\"all\",[[false,-1,[],0,false]],[]]]",
+    "branch": true,
+    "dependency": true,
+    "narrative": true,
+    "terminology": [],
+    "layoutRisk": false,
+    "repaired": false,
+    "firstPass": true,
+    "ms": 0.194
+  },
+  {
+    "i": 56,
+    "mode": "structured",
+    "shape": "all",
+    "attempts": 0,
+    "usdReserved": 0,
+    "tokens": 0,
+    "success": true,
+    "accepted": true,
+    "edit": null,
+    "covered": 4,
+    "extras": [],
+    "ordered": true,
+    "valid": true,
+    "structure": "[[\"task\",\"all\",[[false,-1,[],0,false]],[]],[\"task\",\"all\",[[false,-1,[],0,false],[false,-1,[],0,false]],[]],[\"terminal\",\"all\",[[false,-1,[],0,false]],[]]]",
+    "branch": true,
+    "dependency": true,
+    "narrative": true,
+    "terminology": [],
+    "layoutRisk": false,
+    "repaired": false,
+    "firstPass": true,
+    "ms": 0.159
+  },
+  {
+    "i": 57,
+    "mode": "structured",
+    "shape": "any",
+    "attempts": 0,
+    "usdReserved": 0,
+    "tokens": 0,
+    "success": true,
+    "accepted": true,
+    "edit": null,
+    "covered": 4,
+    "extras": [],
+    "ordered": true,
+    "valid": true,
+    "structure": "[[\"task\",\"all\",[[false,-1,[],0,false]],[]],[\"task\",\"any\",[[false,-1,[],0,false],[false,-1,[],0,false]],[]],[\"terminal\",\"all\",[[false,-1,[],0,false]],[]]]",
+    "branch": true,
+    "dependency": true,
+    "narrative": true,
+    "terminology": [],
+    "layoutRisk": false,
+    "repaired": false,
+    "firstPass": true,
+    "ms": 0.098
+  },
+  {
+    "i": 58,
+    "mode": "structured",
+    "shape": "subset",
+    "attempts": 0,
+    "usdReserved": 0,
+    "tokens": 0,
+    "success": true,
+    "accepted": true,
+    "edit": null,
+    "covered": 5,
+    "extras": [],
+    "ordered": true,
+    "valid": true,
+    "structure": "[[\"task\",\"all\",[[false,-1,[],0,false]],[]],[\"task\",\"subset\",[[true,-1,[],0,false],[true,-1,[],0,false],[false,-1,[],0,false]],[]],[\"terminal\",\"all\",[[false,-1,[],0,false]],[]]]",
+    "branch": true,
+    "dependency": true,
+    "narrative": true,
+    "terminology": [],
+    "layoutRisk": false,
+    "repaired": false,
+    "firstPass": true,
+    "ms": 0.127
+  },
+  {
+    "i": 59,
+    "mode": "structured",
+    "shape": "nested",
+    "attempts": 0,
+    "usdReserved": 0,
+    "tokens": 0,
+    "success": true,
+    "accepted": true,
+    "edit": null,
+    "covered": 5,
+    "extras": [
+      "approved",
+      "outcome"
+    ],
+    "ordered": true,
+    "valid": true,
+    "structure": "[[\"task\",\"all\",[[false,-1,[],0,false]],[]],[\"decision\",\"all\",[[false,-1,[],0,false]],[]],[\"task\",\"all\",[[false,-1,[],0,false]],[[1,true]]],[\"decision\",\"all\",[[false,-1,[],0,false]],[[1,true]]],[\"task\",\"all\",[[false,-1,[],0,false]],[[1,true],[3,true]]],[\"task\",\"all\",[[false,-1,[],0,false]],[[1,true],[3,false]]],[\"task\",\"all\",[[false,-1,[],0,false]],[[1,false]]],[\"terminal\",\"all\",[[false,-1,[],0,false]],[]]]",
+    "branch": true,
+    "dependency": true,
+    "narrative": true,
+    "terminology": [],
+    "layoutRisk": false,
+    "repaired": false,
+    "firstPass": true,
+    "ms": 0.241
+  },
+  {
+    "i": 60,
+    "mode": "structured",
+    "shape": "compensate",
+    "attempts": 0,
+    "usdReserved": 0,
+    "tokens": 0,
+    "success": true,
+    "accepted": true,
+    "edit": null,
+    "covered": 4,
+    "extras": [
+      "outcome"
+    ],
+    "ordered": true,
+    "valid": true,
+    "structure": "[[\"task\",\"all\",[[false,-1,[],0,false]],[]],[\"decision\",\"all\",[[false,-1,[],0,false]],[]],[\"task\",\"all\",[[false,0,[],0,false]],[[1,true]]],[\"task\",\"all\",[[false,-1,[],0,false]],[[1,false]]],[\"terminal\",\"all\",[[false,-1,[],0,false]],[]]]",
+    "branch": true,
+    "dependency": true,
+    "narrative": true,
+    "terminology": [],
+    "layoutRisk": false,
+    "repaired": false,
+    "firstPass": true,
+    "ms": 0.382
+  },
+  {
+    "i": 61,
+    "mode": "structured",
+    "shape": "linear",
+    "attempts": 0,
+    "usdReserved": 0,
+    "tokens": 0,
+    "success": true,
+    "accepted": true,
+    "edit": true,
+    "covered": 3,
+    "extras": [],
+    "ordered": true,
+    "valid": true,
+    "structure": "[[\"task\",\"all\",[[false,-1,[],0,false]],[]],[\"task\",\"all\",[[false,-1,[],0,false]],[]],[\"terminal\",\"all\",[[false,-1,[],0,false]],[]]]",
+    "branch": true,
+    "dependency": true,
+    "narrative": true,
+    "terminology": [],
+    "layoutRisk": false,
+    "repaired": false,
+    "firstPass": true,
+    "ms": 1.613
+  },
+  {
+    "i": 62,
+    "mode": "structured",
+    "shape": "linear",
+    "attempts": 0,
+    "usdReserved": 0,
+    "tokens": 0,
+    "success": true,
+    "accepted": true,
+    "edit": null,
+    "covered": 4,
+    "extras": [],
+    "ordered": true,
+    "valid": true,
+    "structure": "[[\"task\",\"all\",[[false,-1,[],0,false]],[]],[\"task\",\"all\",[[false,-1,[],0,false]],[]],[\"task\",\"all\",[[false,-1,[],0,false]],[]],[\"terminal\",\"all\",[[false,-1,[],0,false]],[]]]",
+    "branch": true,
+    "dependency": true,
+    "narrative": true,
+    "terminology": [],
+    "layoutRisk": false,
+    "repaired": false,
+    "firstPass": true,
+    "ms": 0.22
+  },
+  {
+    "i": 63,
+    "mode": "structured",
+    "shape": "all",
+    "attempts": 0,
+    "usdReserved": 0,
+    "tokens": 0,
+    "success": true,
+    "accepted": true,
+    "edit": null,
+    "covered": 4,
+    "extras": [],
+    "ordered": true,
+    "valid": true,
+    "structure": "[[\"task\",\"all\",[[false,-1,[],0,false]],[]],[\"task\",\"all\",[[false,-1,[],0,false],[false,-1,[],0,false]],[]],[\"terminal\",\"all\",[[false,-1,[],0,false]],[]]]",
+    "branch": true,
+    "dependency": true,
+    "narrative": true,
+    "terminology": [],
+    "layoutRisk": false,
+    "repaired": false,
+    "firstPass": true,
+    "ms": 0.185
+  },
+  {
+    "i": 64,
+    "mode": "structured",
+    "shape": "any",
+    "attempts": 0,
+    "usdReserved": 0,
+    "tokens": 0,
+    "success": true,
+    "accepted": true,
+    "edit": null,
+    "covered": 4,
+    "extras": [],
+    "ordered": true,
+    "valid": true,
+    "structure": "[[\"task\",\"all\",[[false,-1,[],0,false]],[]],[\"task\",\"any\",[[false,-1,[],0,false],[false,-1,[],0,false]],[]],[\"terminal\",\"all\",[[false,-1,[],0,false]],[]]]",
+    "branch": true,
+    "dependency": true,
+    "narrative": true,
+    "terminology": [],
+    "layoutRisk": false,
+    "repaired": false,
+    "firstPass": true,
+    "ms": 0.098
+  },
+  {
+    "i": 65,
+    "mode": "structured",
+    "shape": "subset",
+    "attempts": 0,
+    "usdReserved": 0,
+    "tokens": 0,
+    "success": true,
+    "accepted": true,
+    "edit": null,
+    "covered": 5,
+    "extras": [],
+    "ordered": true,
+    "valid": true,
+    "structure": "[[\"task\",\"all\",[[false,-1,[],0,false]],[]],[\"task\",\"subset\",[[true,-1,[],0,false],[true,-1,[],0,false],[false,-1,[],0,false]],[]],[\"terminal\",\"all\",[[false,-1,[],0,false]],[]]]",
+    "branch": true,
+    "dependency": true,
+    "narrative": true,
+    "terminology": [],
+    "layoutRisk": true,
+    "repaired": false,
+    "firstPass": true,
+    "ms": 0.118
+  },
+  {
+    "i": 66,
+    "mode": "structured",
+    "shape": "nested",
+    "attempts": 0,
+    "usdReserved": 0,
+    "tokens": 0,
+    "success": true,
+    "accepted": true,
+    "edit": null,
+    "covered": 5,
+    "extras": [
+      "approved",
+      "outcome"
+    ],
+    "ordered": true,
+    "valid": true,
+    "structure": "[[\"task\",\"all\",[[false,-1,[],0,false]],[]],[\"decision\",\"all\",[[false,-1,[],0,false]],[]],[\"task\",\"all\",[[false,-1,[],0,false]],[[1,true]]],[\"decision\",\"all\",[[false,-1,[],0,false]],[[1,true]]],[\"task\",\"all\",[[false,-1,[],0,false]],[[1,true],[3,true]]],[\"task\",\"all\",[[false,-1,[],0,false]],[[1,true],[3,false]]],[\"task\",\"all\",[[false,-1,[],0,false]],[[1,false]]],[\"terminal\",\"all\",[[false,-1,[],0,false]],[]]]",
+    "branch": true,
+    "dependency": true,
+    "narrative": true,
+    "terminology": [],
+    "layoutRisk": false,
+    "repaired": false,
+    "firstPass": true,
+    "ms": 0.647
+  },
+  {
+    "i": 67,
+    "mode": "structured",
+    "shape": "compensate",
+    "attempts": 0,
+    "usdReserved": 0,
+    "tokens": 0,
+    "success": true,
+    "accepted": true,
+    "edit": null,
+    "covered": 4,
+    "extras": [
+      "outcome"
+    ],
+    "ordered": true,
+    "valid": true,
+    "structure": "[[\"task\",\"all\",[[false,-1,[],0,false]],[]],[\"decision\",\"all\",[[false,-1,[],0,false]],[]],[\"task\",\"all\",[[false,0,[],0,false]],[[1,true]]],[\"task\",\"all\",[[false,-1,[],0,false]],[[1,false]]],[\"terminal\",\"all\",[[false,-1,[],0,false]],[]]]",
+    "branch": true,
+    "dependency": true,
+    "narrative": true,
+    "terminology": [],
+    "layoutRisk": false,
+    "repaired": false,
+    "firstPass": true,
+    "ms": 0.407
+  },
+  {
+    "i": 68,
+    "mode": "structured",
+    "shape": "linear",
+    "attempts": 0,
+    "usdReserved": 0,
+    "tokens": 0,
+    "success": true,
+    "accepted": true,
+    "edit": true,
+    "covered": 3,
+    "extras": [],
+    "ordered": true,
+    "valid": true,
+    "structure": "[[\"task\",\"all\",[[false,-1,[],0,false]],[]],[\"task\",\"all\",[[false,-1,[],0,false]],[]],[\"terminal\",\"all\",[[false,-1,[],0,false]],[]]]",
+    "branch": true,
+    "dependency": true,
+    "narrative": true,
+    "terminology": [],
+    "layoutRisk": false,
+    "repaired": false,
+    "firstPass": true,
+    "ms": 1.654
+  },
+  {
+    "i": 69,
+    "mode": "structured",
+    "shape": "linear",
+    "attempts": 0,
+    "usdReserved": 0,
+    "tokens": 0,
+    "success": true,
+    "accepted": true,
+    "edit": null,
+    "covered": 4,
+    "extras": [],
+    "ordered": true,
+    "valid": true,
+    "structure": "[[\"task\",\"all\",[[false,-1,[],0,false]],[]],[\"task\",\"all\",[[false,-1,[],0,false]],[]],[\"task\",\"all\",[[false,-1,[],0,false]],[]],[\"terminal\",\"all\",[[false,-1,[],0,false]],[]]]",
+    "branch": true,
+    "dependency": true,
+    "narrative": true,
+    "terminology": [],
+    "layoutRisk": false,
+    "repaired": false,
+    "firstPass": true,
+    "ms": 0.229
+  },
+  {
+    "i": 70,
+    "mode": "structured",
+    "shape": "all",
+    "attempts": 0,
+    "usdReserved": 0,
+    "tokens": 0,
+    "success": true,
+    "accepted": true,
+    "edit": null,
+    "covered": 4,
+    "extras": [],
+    "ordered": true,
+    "valid": true,
+    "structure": "[[\"task\",\"all\",[[false,-1,[],0,false]],[]],[\"task\",\"all\",[[false,-1,[],0,false],[false,-1,[],0,false]],[]],[\"terminal\",\"all\",[[false,-1,[],0,false]],[]]]",
+    "branch": true,
+    "dependency": true,
+    "narrative": true,
+    "terminology": [],
+    "layoutRisk": false,
+    "repaired": false,
+    "firstPass": true,
+    "ms": 0.204
+  },
+  {
+    "i": 71,
+    "mode": "structured",
+    "shape": "any",
+    "attempts": 0,
+    "usdReserved": 0,
+    "tokens": 0,
+    "success": true,
+    "accepted": true,
+    "edit": null,
+    "covered": 4,
+    "extras": [],
+    "ordered": true,
+    "valid": true,
+    "structure": "[[\"task\",\"all\",[[false,-1,[],0,false]],[]],[\"task\",\"any\",[[false,-1,[],0,false],[false,-1,[],0,false]],[]],[\"terminal\",\"all\",[[false,-1,[],0,false]],[]]]",
+    "branch": true,
+    "dependency": true,
+    "narrative": true,
+    "terminology": [],
+    "layoutRisk": false,
+    "repaired": false,
+    "firstPass": true,
+    "ms": 0.314
+  },
+  {
+    "i": 72,
+    "mode": "structured",
+    "shape": "subset",
+    "attempts": 0,
+    "usdReserved": 0,
+    "tokens": 0,
+    "success": true,
+    "accepted": true,
+    "edit": null,
+    "covered": 5,
+    "extras": [],
+    "ordered": true,
+    "valid": true,
+    "structure": "[[\"task\",\"all\",[[false,-1,[],0,false]],[]],[\"task\",\"subset\",[[true,-1,[],0,false],[true,-1,[],0,false],[false,-1,[],0,false]],[]],[\"terminal\",\"all\",[[false,-1,[],0,false]],[]]]",
+    "branch": true,
+    "dependency": true,
+    "narrative": true,
+    "terminology": [],
+    "layoutRisk": true,
+    "repaired": false,
+    "firstPass": true,
+    "ms": 0.278
+  },
+  {
+    "i": 73,
+    "mode": "structured",
+    "shape": "nested",
+    "attempts": 0,
+    "usdReserved": 0,
+    "tokens": 0,
+    "success": true,
+    "accepted": true,
+    "edit": null,
+    "covered": 5,
+    "extras": [
+      "approved",
+      "outcome"
+    ],
+    "ordered": true,
+    "valid": true,
+    "structure": "[[\"task\",\"all\",[[false,-1,[],0,false]],[]],[\"decision\",\"all\",[[false,-1,[],0,false]],[]],[\"task\",\"all\",[[false,-1,[],0,false]],[[1,true]]],[\"decision\",\"all\",[[false,-1,[],0,false]],[[1,true]]],[\"task\",\"all\",[[false,-1,[],0,false]],[[1,true],[3,true]]],[\"task\",\"all\",[[false,-1,[],0,false]],[[1,true],[3,false]]],[\"task\",\"all\",[[false,-1,[],0,false]],[[1,false]]],[\"terminal\",\"all\",[[false,-1,[],0,false]],[]]]",
+    "branch": true,
+    "dependency": true,
+    "narrative": true,
+    "terminology": [],
+    "layoutRisk": false,
+    "repaired": false,
+    "firstPass": true,
+    "ms": 0.482
+  },
+  {
+    "i": 74,
+    "mode": "structured",
+    "shape": "compensate",
+    "attempts": 0,
+    "usdReserved": 0,
+    "tokens": 0,
+    "success": true,
+    "accepted": true,
+    "edit": null,
+    "covered": 4,
+    "extras": [
+      "outcome"
+    ],
+    "ordered": true,
+    "valid": true,
+    "structure": "[[\"task\",\"all\",[[false,-1,[],0,false]],[]],[\"decision\",\"all\",[[false,-1,[],0,false]],[]],[\"task\",\"all\",[[false,0,[],0,false]],[[1,true]]],[\"task\",\"all\",[[false,-1,[],0,false]],[[1,false]]],[\"terminal\",\"all\",[[false,-1,[],0,false]],[]]]",
+    "branch": true,
+    "dependency": true,
+    "narrative": true,
+    "terminology": [],
+    "layoutRisk": false,
+    "repaired": false,
+    "firstPass": true,
+    "ms": 0.376
+  },
+  {
+    "i": 75,
+    "mode": "structured",
+    "shape": "linear",
+    "attempts": 0,
+    "usdReserved": 0,
+    "tokens": 0,
+    "success": true,
+    "accepted": true,
+    "edit": true,
+    "covered": 3,
+    "extras": [],
+    "ordered": true,
+    "valid": true,
+    "structure": "[[\"task\",\"all\",[[false,-1,[],0,false]],[]],[\"task\",\"all\",[[false,-1,[],0,false]],[]],[\"terminal\",\"all\",[[false,-1,[],0,false]],[]]]",
+    "branch": true,
+    "dependency": true,
+    "narrative": true,
+    "terminology": [],
+    "layoutRisk": false,
+    "repaired": false,
+    "firstPass": true,
+    "ms": 1.714
+  },
+  {
+    "i": 76,
+    "mode": "structured",
+    "shape": "linear",
+    "attempts": 0,
+    "usdReserved": 0,
+    "tokens": 0,
+    "success": true,
+    "accepted": true,
+    "edit": null,
+    "covered": 4,
+    "extras": [],
+    "ordered": true,
+    "valid": true,
+    "structure": "[[\"task\",\"all\",[[false,-1,[],0,false]],[]],[\"task\",\"all\",[[false,-1,[],0,false]],[]],[\"task\",\"all\",[[false,-1,[],0,false]],[]],[\"terminal\",\"all\",[[false,-1,[],0,false]],[]]]",
+    "branch": true,
+    "dependency": true,
+    "narrative": true,
+    "terminology": [],
+    "layoutRisk": false,
+    "repaired": false,
+    "firstPass": true,
+    "ms": 0.292
+  },
+  {
+    "i": 77,
+    "mode": "structured",
+    "shape": "all",
+    "attempts": 0,
+    "usdReserved": 0,
+    "tokens": 0,
+    "success": true,
+    "accepted": true,
+    "edit": null,
+    "covered": 4,
+    "extras": [],
+    "ordered": true,
+    "valid": true,
+    "structure": "[[\"task\",\"all\",[[false,-1,[],0,false]],[]],[\"task\",\"all\",[[false,-1,[],0,false],[false,-1,[],0,false]],[]],[\"terminal\",\"all\",[[false,-1,[],0,false]],[]]]",
+    "branch": true,
+    "dependency": true,
+    "narrative": true,
+    "terminology": [],
+    "layoutRisk": false,
+    "repaired": false,
+    "firstPass": true,
+    "ms": 0.193
+  },
+  {
+    "i": 78,
+    "mode": "structured",
+    "shape": "any",
+    "attempts": 0,
+    "usdReserved": 0,
+    "tokens": 0,
+    "success": true,
+    "accepted": true,
+    "edit": null,
+    "covered": 4,
+    "extras": [],
+    "ordered": true,
+    "valid": true,
+    "structure": "[[\"task\",\"all\",[[false,-1,[],0,false]],[]],[\"task\",\"any\",[[false,-1,[],0,false],[false,-1,[],0,false]],[]],[\"terminal\",\"all\",[[false,-1,[],0,false]],[]]]",
+    "branch": true,
+    "dependency": true,
+    "narrative": true,
+    "terminology": [],
+    "layoutRisk": false,
+    "repaired": false,
+    "firstPass": true,
+    "ms": 0.213
+  },
+  {
+    "i": 79,
+    "mode": "structured",
+    "shape": "subset",
+    "attempts": 0,
+    "usdReserved": 0,
+    "tokens": 0,
+    "success": true,
+    "accepted": true,
+    "edit": null,
+    "covered": 5,
+    "extras": [],
+    "ordered": true,
+    "valid": true,
+    "structure": "[[\"task\",\"all\",[[false,-1,[],0,false]],[]],[\"task\",\"subset\",[[true,-1,[],0,false],[true,-1,[],0,false],[false,-1,[],0,false]],[]],[\"terminal\",\"all\",[[false,-1,[],0,false]],[]]]",
+    "branch": true,
+    "dependency": true,
+    "narrative": true,
+    "terminology": [],
+    "layoutRisk": true,
+    "repaired": false,
+    "firstPass": true,
+    "ms": 0.277
+  },
+  {
+    "i": 80,
+    "mode": "structured",
+    "shape": "nested",
+    "attempts": 0,
+    "usdReserved": 0,
+    "tokens": 0,
+    "success": true,
+    "accepted": true,
+    "edit": null,
+    "covered": 5,
+    "extras": [
+      "approved",
+      "outcome"
+    ],
+    "ordered": true,
+    "valid": true,
+    "structure": "[[\"task\",\"all\",[[false,-1,[],0,false]],[]],[\"decision\",\"all\",[[false,-1,[],0,false]],[]],[\"task\",\"all\",[[false,-1,[],0,false]],[[1,true]]],[\"decision\",\"all\",[[false,-1,[],0,false]],[[1,true]]],[\"task\",\"all\",[[false,-1,[],0,false]],[[1,true],[3,true]]],[\"task\",\"all\",[[false,-1,[],0,false]],[[1,true],[3,false]]],[\"task\",\"all\",[[false,-1,[],0,false]],[[1,false]]],[\"terminal\",\"all\",[[false,-1,[],0,false]],[]]]",
+    "branch": true,
+    "dependency": true,
+    "narrative": true,
+    "terminology": [],
+    "layoutRisk": false,
+    "repaired": false,
+    "firstPass": true,
+    "ms": 0.784
+  },
+  {
+    "i": 81,
+    "mode": "structured",
+    "shape": "compensate",
+    "attempts": 0,
+    "usdReserved": 0,
+    "tokens": 0,
+    "success": true,
+    "accepted": true,
+    "edit": null,
+    "covered": 4,
+    "extras": [
+      "outcome"
+    ],
+    "ordered": true,
+    "valid": true,
+    "structure": "[[\"task\",\"all\",[[false,-1,[],0,false]],[]],[\"decision\",\"all\",[[false,-1,[],0,false]],[]],[\"task\",\"all\",[[false,0,[],0,false]],[[1,true]]],[\"task\",\"all\",[[false,-1,[],0,false]],[[1,false]]],[\"terminal\",\"all\",[[false,-1,[],0,false]],[]]]",
+    "branch": true,
+    "dependency": true,
+    "narrative": true,
+    "terminology": [],
+    "layoutRisk": false,
+    "repaired": false,
+    "firstPass": true,
+    "ms": 0.888
+  },
+  {
+    "i": 82,
+    "mode": "structured",
+    "shape": "linear",
+    "attempts": 0,
+    "usdReserved": 0,
+    "tokens": 0,
+    "success": true,
+    "accepted": true,
+    "edit": true,
+    "covered": 3,
+    "extras": [],
+    "ordered": true,
+    "valid": true,
+    "structure": "[[\"task\",\"all\",[[false,-1,[],0,false]],[]],[\"task\",\"all\",[[false,-1,[],0,false]],[]],[\"terminal\",\"all\",[[false,-1,[],0,false]],[]]]",
+    "branch": true,
+    "dependency": true,
+    "narrative": true,
+    "terminology": [],
+    "layoutRisk": false,
+    "repaired": false,
+    "firstPass": true,
+    "ms": 1.579
+  },
+  {
+    "i": 83,
+    "mode": "structured",
+    "shape": "linear",
+    "attempts": 0,
+    "usdReserved": 0,
+    "tokens": 0,
+    "success": true,
+    "accepted": true,
+    "edit": null,
+    "covered": 4,
+    "extras": [],
+    "ordered": true,
+    "valid": true,
+    "structure": "[[\"task\",\"all\",[[false,-1,[],0,false]],[]],[\"task\",\"all\",[[false,-1,[],0,false]],[]],[\"task\",\"all\",[[false,-1,[],0,false]],[]],[\"terminal\",\"all\",[[false,-1,[],0,false]],[]]]",
+    "branch": true,
+    "dependency": true,
+    "narrative": true,
+    "terminology": [],
+    "layoutRisk": false,
+    "repaired": false,
+    "firstPass": true,
+    "ms": 0.438
+  },
+  {
+    "i": 84,
+    "mode": "structured",
+    "shape": "all",
+    "attempts": 0,
+    "usdReserved": 0,
+    "tokens": 0,
+    "success": true,
+    "accepted": true,
+    "edit": null,
+    "covered": 4,
+    "extras": [],
+    "ordered": true,
+    "valid": true,
+    "structure": "[[\"task\",\"all\",[[false,-1,[],0,false]],[]],[\"task\",\"all\",[[false,-1,[],0,false],[false,-1,[],0,false]],[]],[\"terminal\",\"all\",[[false,-1,[],0,false]],[]]]",
+    "branch": true,
+    "dependency": true,
+    "narrative": true,
+    "terminology": [],
+    "layoutRisk": false,
+    "repaired": false,
+    "firstPass": true,
+    "ms": 0.403
+  },
+  {
+    "i": 85,
+    "mode": "structured",
+    "shape": "any",
+    "attempts": 0,
+    "usdReserved": 0,
+    "tokens": 0,
+    "success": true,
+    "accepted": true,
+    "edit": null,
+    "covered": 4,
+    "extras": [],
+    "ordered": true,
+    "valid": true,
+    "structure": "[[\"task\",\"all\",[[false,-1,[],0,false]],[]],[\"task\",\"any\",[[false,-1,[],0,false],[false,-1,[],0,false]],[]],[\"terminal\",\"all\",[[false,-1,[],0,false]],[]]]",
+    "branch": true,
+    "dependency": true,
+    "narrative": true,
+    "terminology": [],
+    "layoutRisk": false,
+    "repaired": false,
+    "firstPass": true,
+    "ms": 0.375
+  },
+  {
+    "i": 86,
+    "mode": "structured",
+    "shape": "subset",
+    "attempts": 0,
+    "usdReserved": 0,
+    "tokens": 0,
+    "success": true,
+    "accepted": true,
+    "edit": null,
+    "covered": 5,
+    "extras": [],
+    "ordered": true,
+    "valid": true,
+    "structure": "[[\"task\",\"all\",[[false,-1,[],0,false]],[]],[\"task\",\"subset\",[[true,-1,[],0,false],[true,-1,[],0,false],[false,-1,[],0,false]],[]],[\"terminal\",\"all\",[[false,-1,[],0,false]],[]]]",
+    "branch": true,
+    "dependency": true,
+    "narrative": true,
+    "terminology": [],
+    "layoutRisk": true,
+    "repaired": false,
+    "firstPass": true,
+    "ms": 0.428
+  },
+  {
+    "i": 87,
+    "mode": "structured",
+    "shape": "nested",
+    "attempts": 0,
+    "usdReserved": 0,
+    "tokens": 0,
+    "success": true,
+    "accepted": true,
+    "edit": null,
+    "covered": 5,
+    "extras": [
+      "approved",
+      "outcome"
+    ],
+    "ordered": true,
+    "valid": true,
+    "structure": "[[\"task\",\"all\",[[false,-1,[],0,false]],[]],[\"decision\",\"all\",[[false,-1,[],0,false]],[]],[\"task\",\"all\",[[false,-1,[],0,false]],[[1,true]]],[\"decision\",\"all\",[[false,-1,[],0,false]],[[1,true]]],[\"task\",\"all\",[[false,-1,[],0,false]],[[1,true],[3,true]]],[\"task\",\"all\",[[false,-1,[],0,false]],[[1,true],[3,false]]],[\"task\",\"all\",[[false,-1,[],0,false]],[[1,false]]],[\"terminal\",\"all\",[[false,-1,[],0,false]],[]]]",
+    "branch": true,
+    "dependency": true,
+    "narrative": true,
+    "terminology": [],
+    "layoutRisk": false,
+    "repaired": false,
+    "firstPass": true,
+    "ms": 1.365
+  },
+  {
+    "i": 88,
+    "mode": "structured",
+    "shape": "compensate",
+    "attempts": 0,
+    "usdReserved": 0,
+    "tokens": 0,
+    "success": true,
+    "accepted": true,
+    "edit": null,
+    "covered": 4,
+    "extras": [
+      "outcome"
+    ],
+    "ordered": true,
+    "valid": true,
+    "structure": "[[\"task\",\"all\",[[false,-1,[],0,false]],[]],[\"decision\",\"all\",[[false,-1,[],0,false]],[]],[\"task\",\"all\",[[false,0,[],0,false]],[[1,true]]],[\"task\",\"all\",[[false,-1,[],0,false]],[[1,false]]],[\"terminal\",\"all\",[[false,-1,[],0,false]],[]]]",
+    "branch": true,
+    "dependency": true,
+    "narrative": true,
+    "terminology": [],
+    "layoutRisk": false,
+    "repaired": false,
+    "firstPass": true,
+    "ms": 0.628
+  },
+  {
+    "i": 89,
+    "mode": "structured",
+    "shape": "linear",
+    "attempts": 0,
+    "usdReserved": 0,
+    "tokens": 0,
+    "success": true,
+    "accepted": true,
+    "edit": true,
+    "covered": 3,
+    "extras": [],
+    "ordered": true,
+    "valid": true,
+    "structure": "[[\"task\",\"all\",[[false,-1,[],0,false]],[]],[\"task\",\"all\",[[false,-1,[],0,false]],[]],[\"terminal\",\"all\",[[false,-1,[],0,false]],[]]]",
+    "branch": true,
+    "dependency": true,
+    "narrative": true,
+    "terminology": [],
+    "layoutRisk": false,
+    "repaired": false,
+    "firstPass": true,
+    "ms": 1.906
+  },
+  {
+    "i": 90,
+    "mode": "deterministic",
+    "shape": "abstain",
+    "attempts": 0,
+    "usdReserved": 0,
+    "tokens": 0,
+    "success": true,
+    "failure": "Which steps should happen in order? Try Request → Review + Pricing → Reply. Local stories use the listed topics or arrows.",
+    "repaired": false,
+    "firstPass": false,
+    "ms": 0.072
+  },
+  {
+    "i": 91,
+    "mode": "deterministic",
+    "shape": "abstain",
+    "attempts": 0,
+    "usdReserved": 0,
+    "tokens": 0,
+    "success": true,
+    "failure": "Which steps should happen in order? Try Request → Review + Pricing → Reply. Local stories use the listed topics or arrows.",
+    "repaired": false,
+    "firstPass": false,
+    "ms": 0.028
+  },
+  {
+    "i": 92,
+    "mode": "deterministic",
+    "shape": "abstain",
+    "attempts": 0,
+    "usdReserved": 0,
+    "tokens": 0,
+    "success": true,
+    "failure": "Which steps should happen in order? Try Request → Review + Pricing → Reply. Local stories use the listed topics or arrows.",
+    "repaired": false,
+    "firstPass": false,
+    "ms": 0.022
+  },
+  {
+    "i": 93,
+    "mode": "deterministic",
+    "shape": "abstain",
+    "attempts": 0,
+    "usdReserved": 0,
+    "tokens": 0,
+    "success": true,
+    "failure": "Which steps should happen in order? Try Request → Review + Pricing → Reply. Local stories use the listed topics or arrows.",
+    "repaired": false,
+    "firstPass": false,
+    "ms": 0.033
+  },
+  {
+    "i": 94,
+    "mode": "deterministic",
+    "shape": "abstain",
+    "attempts": 0,
+    "usdReserved": 0,
+    "tokens": 0,
+    "success": true,
+    "failure": "Which steps should happen in order? Try Request → Review + Pricing → Reply. Local stories use the listed topics or arrows.",
+    "repaired": false,
+    "firstPass": false,
+    "ms": 0.033
+  },
+  {
+    "i": 95,
+    "mode": "deterministic",
+    "shape": "abstain",
+    "attempts": 0,
+    "usdReserved": 0,
+    "tokens": 0,
+    "success": true,
+    "failure": "Which steps should happen in order? Try Request → Review + Pricing → Reply. Local stories use the listed topics or arrows.",
+    "repaired": false,
+    "firstPass": false,
+    "ms": 0.022
+  },
+  {
+    "i": 96,
+    "mode": "deterministic",
+    "shape": "abstain",
+    "attempts": 0,
+    "usdReserved": 0,
+    "tokens": 0,
+    "success": true,
+    "failure": "Which steps should happen in order? Try Request → Review + Pricing → Reply. Local stories use the listed topics or arrows.",
+    "repaired": false,
+    "firstPass": false,
+    "ms": 0.023
+  },
+  {
+    "i": 97,
+    "mode": "deterministic",
+    "shape": "abstain",
+    "attempts": 0,
+    "usdReserved": 0,
+    "tokens": 0,
+    "success": true,
+    "failure": "Which steps should happen in order? Try Request → Review + Pricing → Reply. Local stories use the listed topics or arrows.",
+    "repaired": false,
+    "firstPass": false,
+    "ms": 0.029
+  },
+  {
+    "i": 98,
+    "mode": "deterministic",
+    "shape": "abstain",
+    "attempts": 0,
+    "usdReserved": 0,
+    "tokens": 0,
+    "success": true,
+    "failure": "Which steps should happen in order? Try Request → Review + Pricing → Reply. Local stories use the listed topics or arrows.",
+    "repaired": false,
+    "firstPass": false,
+    "ms": 0.022
+  },
+  {
+    "i": 99,
+    "mode": "deterministic",
+    "shape": "abstain",
+    "attempts": 0,
+    "usdReserved": 0,
+    "tokens": 0,
+    "success": true,
+    "failure": "Which steps should happen in order? Try Request → Review + Pricing → Reply. Local stories use the listed topics or arrows.",
+    "repaired": false,
+    "firstPass": false,
+    "ms": 0.022
+  }
+]
